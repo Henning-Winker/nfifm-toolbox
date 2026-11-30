@@ -1,0 +1,61 @@
+---
+title: "Data simulation"
+pagetitle: "Data simulation · NFIFM Toolbox"
+toc: false
+sidebar: false
+page-layout: full
+title-block-style: none
+code-tools: false
+css:
+  - ../assets/toolbox.css
+  - ../assets/toolbox-start.css
+  - ../assets/toolbox-mse.css
+---
+
+:::::: {.column-screen}
+
+```{=html}
+<div class="tbx p-home p-mse p-sim">
+<div class="hero"><h1>Data simulation<span class="pill">Draft</span></h1>
+<p class="lead">Data simulation is optional. It creates fisheries data with a known truth, so users can practise with the tools, test how methods perform, or produce example data for any other step of the toolbox. Because the true stock status is known, users can always check whether a tool recovers it.</p>
+<div class="jump"><span class="label">On this page</span><a href="#how">How simulation works</a><a href="#uses">What it is for</a><a href="#steps">Where data enter the steps</a><a href="#tools">Tools</a><a href="#care">Use with care</a></div></div>
+
+<div class="band" id="how"><h2>How simulation works</h2>
+<p class="sub">A simulator builds a stock and fishery whose dynamics are fully known, samples data from it in the way a real fishery would be sampled, and exports the result. Nothing in the process depends on real data.</p>
+<div class="ms-flow"><div class="st" style="--c:#2b6fd6"><b>Operating model</b><p>A simulated stock and fishery with known biology, fleets, and effort, so the true stock status is known in every year.</p></div><div class="st" style="--c:#b84e0b"><b>Sampling</b><p>Data are drawn from the true fishery with realistic error, and problems such as under-reporting or effort creep can be planted.</p></div><div class="st" style="--c:#0f766e"><b>Simulated dataset</b><p>Catch, effort, CPUE, survey, length, and biological data are exported as files, with an optional answer key.</p></div><div class="st" style="--c:#8e44ad"><b>Use in any step</b><p>Users pass the dataset to another step and compare what it finds with the known truth.</p></div></div></div>
+
+<div class="band tint" id="uses"><h2>What simulated data are for</h2>
+<p class="sub">Real stocks never reveal their true status, which makes it hard to know whether an analysis went well. Simulated stocks do, and that makes two uses possible.</p>
+<div class="ms-two">
+<div class="col" style="--c:#b8540c"><h3>Learning the tools</h3><ul>
+<li>Users with no dataset of their own can practise exploring, cleaning, and modelling data.</li>
+<li>Trainers can plant data problems for trainees to find and explain, and check them against an answer key.</li>
+<li>Users can predict how settings change the data before simulating, then check whether the prediction held.</li></ul></div>
+<div class="col" style="--c:#0f766e"><h3>Testing methods</h3><ul>
+<li>Users can run several methods on one simulated dataset and see which recovers the true status.</li>
+<li>Users can test how a method behaves when a data problem is present, such as effort creep or a missing season.</li>
+<li>Users can build an operating model for MSE, to test how a harvest rule performs.</li></ul></div></div></div>
+
+<div class="band" id="steps"><h2>Where simulated data enter the steps</h2>
+<p class="sub">Simulation is not a numbered step. Its output can enter the workflow at any point, as the dotted arrows on the Start here figure show.</p>
+<div class="bg">
+<a class="br" href="../data-tools/index.qmd"><span class="bs">Practise cleaning</span><span class="ba">&rarr;</span><span class="bd"><b>1 Data preparation</b>Users practise exploring and cleaning data that contain planted problems, then check their findings against the answer key.</span></a>
+<a class="br" href="../methods/index.qmd"><span class="bs">Test methods</span><span class="ba">&rarr;</span><span class="bd"><b>2 Assessment methods</b>Users run several methods on data with a known truth and compare how closely each recovers true stock status.</span></a>
+<a class="br" href="../mse/index.qmd"><span class="bs">Condition an MSE</span><span class="ba">&rarr;</span><span class="bd"><b>3 Advice › MSE</b>Simulated data can condition an operating model, either to practise MSE or to test how a rule performs.</span></a>
+</div></div>
+
+<div class="band tint" id="tools"><h2>Tools</h2>
+<p class="sub">Both tools produce simulated data, and each lists the data it needs, what it produces, and the resources available. Items marked as to be added are still being completed.</p>
+<div class="ms-gh" style="--c:#b8540c"><h3>Data simulation tools</h3></div><div class="ms-tg"><div class="ms-tc" style="--c:#b8540c"><div class="tn">FLOSS<span>Shiny app</span></div><p>Simulates fisheries whose true dynamics are known, for one or more species and fleets, and samples observer-style data from them, with data problems planted on request. FLOSS is standalone, so its output can feed any other tool.</p><dl><dt>Data</dt><dd>Fishery, species, and operating model settings</dd><dt>Output</dt><dd>Simulated catch, effort, CPUE, survey, length, and biological data, with the true stock status</dd></dl><div class="rs"><b>Available resources</b><ul><li><span class="off">Shiny app</span></li><li><span class="off">Manual</span></li><li><span class="off">Training materials</span></li><li><a href="https://github.com/Henning-Winker/FLOSS">Code on GitHub</a></li></ul></div></div><div class="ms-tc pl" style="--c:#b8540c"><div class="tn">casimir<span>Planned</span></div><p>A second simulation tool. Details are to follow.</p><dl><dt>Data</dt><dd>To be confirmed</dd><dt>Output</dt><dd>Simulated data</dd></dl></div></div></div>
+
+<div class="band" id="care"><h2>Use with care</h2>
+<ul class="ms-care">
+<li><b>Not real data.</b> Results show how a method behaves under the assumptions of the simulation. They cannot give scientific advice on a real stock.</li>
+<li><b>Hide the truth when practising.</b> Users learn most by predicting or diagnosing first and checking the truth afterwards.</li>
+<li><b>Simplified problems.</b> Planted problems are simpler than real ones, because real fisheries combine several errors that also differ between years and fleets.</li>
+<li><b>One run is one history.</b> Each simulated history is one random draw, so users should test methods on many iterations. The FLOSS guide recommends 100 or more in practice.</li></ul>
+<div class="ms-next"><div><b>Next step</b><p>Simulated datasets can enter step 1 like any other dataset, and the answer key shows what exploration should find.</p></div><a href="../data-tools/index.qmd">Go to 1 Data preparation &rarr;</a><a class="b" href="../index.qmd">Back to Start here</a></div></div>
+</div>
+```
+
+::::::

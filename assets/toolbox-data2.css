@@ -1,0 +1,8 @@
+.tbx.p-data .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:22px}
+.tbx.p-data .col h3{font-size:21px;margin:0 0 6px;padding-bottom:6px;border-bottom:3px solid var(--c,#1f6a8a);color:#12364d}
+.tbx.p-data .cl{font-size:17.5px;line-height:1.55;color:#22313c;margin:10px 0 8px}
+.tbx.p-data .col ul{margin:4px 0 12px;padding-left:22px;font-size:17.5px;line-height:1.55;color:#22313c}
+.tbx.p-data .col li{margin-bottom:12px}
+.tbx.p-data .col li::marker{color:var(--c)}
+.tbx.p-data .col b{color:#12364d}
+@media (max-width:1000px){.tbx.p-data .three{grid-template-columns:1fr;gap:30px}}

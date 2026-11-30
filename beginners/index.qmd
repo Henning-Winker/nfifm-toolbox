@@ -1,0 +1,53 @@
+---
+title: "For Beginners"
+pagetitle: "For Beginners · NFIFM Toolbox"
+toc: false
+sidebar: false
+page-layout: full
+title-block-style: none
+code-tools: false
+css:
+  - ../assets/toolbox.css
+  - ../assets/toolbox-start.css
+  - ../assets/toolbox-mse.css
+  - ../assets/toolbox-beginners.css
+---
+
+:::::: {.column-screen}
+
+```{=html}
+<div class="tbx p-home p-mse p-beg">
+<div class="hero"><h1>For Beginners<span class="pill">Draft</span></h1>
+<p class="lead">A guided first run through the toolbox for users new to stock assessment. Users start from a template dataset, follow four stages with a worked example, and finish with a short scientific advice document of their own. The toolbox gives scientific advice, not management advice: it supports the scientific basis for decisions by describing the status of a stock, how that status was estimated, and how certain it is, while decisions themselves rest with managers and their bodies.</p>
+<div class="jump"><span class="label">On this page</span><a href="#route">The route</a><a href="#steps">Stage by stage</a><a href="#document">The finished document</a><a href="#wording">Wording guide</a><a href="#next">Where to go next</a></div></div>
+
+<div class="band" id="route"><h2>Four stages from data to a scientific advice document</h2>
+<p class="sub">Each stage has a short explanation, a worked example, and a practice task, and users can stop after any stage and return later. The stages map onto the toolbox steps: stages 1 and 2 to 1 Data preparation, stage 3 to 2 Assessment methods, and stage 4 to 3 Advice. Timings are estimates, to be confirmed after testing with first users.</p>
+<div class="ms-flow"><div class="st" style="--c:#1f6a8a"><b>1 Collect</b><p>Enter catch, effort, and length samples into the data template.</p></div><div class="st" style="--c:#2f7d4f"><b>2 Explore and clean</b><p>Plot the data, find gaps and errors, and save a clean file.</p></div><div class="st" style="--c:#6b4fa0"><b>3 Model with FLicc</b><p>Run a length-based model to estimate stock status.</p></div><div class="st" style="--c:#b84e0b"><b>4 Write the advice</b><p>Summarise results, evidence level, and caveats in one document.</p></div></div></div>
+
+<div class="band tint" id="steps"><h2>What users do at each stage</h2>
+<div class="bn-step" style="--c:#1f6a8a"><div><span class="bn-badge">Stage 1</span><h3>Collect</h3><p>Data enter in the toolbox data standard, so every later tool reads them without reformatting.</p><small>About 30 minutes</small></div><ul><li>Download the data template and read its column guide.</li><li>Enter catch, fishing effort, and length samples for one species and area.</li><li>Record how and where the data were gathered.</li></ul><div class="bn-try"><span class="bn-lab">Try it</span><ul><li><span class="off">Data template, link to add</span></li><li><span class="off">Example dataset, link to add</span></li><li>Users compare the example with the empty template to see a finished entry.</li></ul></div></div><div class="bn-step" style="--c:#2f7d4f"><div><span class="bn-badge">Stage 2</span><h3>Explore and clean</h3><p>Problems found here cost less to fix than problems found in model results.</p><small>About 45 minutes</small></div><ul><li>Plot catch, effort, and length data with <a href="../data-tools/fishualizer.qmd">FishualizeR</a>.</li><li>Check how targeting changes affect catch rates with <a href="../data-tools/cpuetargeting.qmd">cpueTargeting</a>.</li><li>Correct errors, document each change, and save a clean file.</li></ul><div class="bn-try"><span class="bn-lab">Try it</span><ul><li>The example dataset contains planted errors, which users find and fix.</li><li><span class="off">Answer key, link to add</span></li></ul></div></div><div class="bn-step" style="--c:#6b4fa0"><div><span class="bn-badge">Stage 3</span><h3>Model with FLicc</h3><p>A length-based model for data-limited stocks, which needs length samples and basic life-history values.</p><small>About 45 minutes</small></div><ul><li>Load the clean length data and life-history values into <a href="../methods/dynamic-pool/flicc.qmd">FLicc</a>.</li><li>Run the model and read two outputs: spawning potential ratio (SPR) and fishing pressure relative to a reference point (F/Fspr).</li><li>Save the output tables and figures for the document.</li></ul><div class="bn-try"><span class="bn-lab">Try it</span><ul><li><span class="off">FLicc walk-through, link to add</span></li><li><span class="off">Expected results, link to add</span></li></ul></div></div><div class="bn-step" style="--c:#b84e0b"><div><span class="bn-badge">Stage 4</span><h3>Write the scientific advice</h3><p>Users turn model output into a short document stating what the science supports, and how strongly.</p><small>About 60 minutes</small></div><ul><li>Compare SPR and F/Fspr with their reference points.</li><li>Describe the direction of the evidence, state its level, and list the main caveats.</li><li>Complete the document template, following <a href="../advice/index.qmd">3 Advice</a>.</li></ul><div class="bn-try"><span class="bn-lab">Try it</span><ul><li><span class="off">Advice template, link to add</span></li><li><span class="off">Finished example, link to add</span></li></ul></div></div></div>
+
+<div class="band" id="document"><h2>What the finished document looks like</h2>
+<p class="sub">A two-page template that users complete, in which every section traces back to an earlier step. Section names are drafts for the project team to agree.</p>
+<div class="bn-docrow"><div class="bn-doc"><div class="t">Scientific advice: [Species], [Area]</div><div class="s">Prepared by [author] · [date] · Example stock</div><h5>1. Summary of scientific findings</h5><p>Estimated SPR is <span class="bn-ph">value</span> against a reference point of <span class="bn-ph">value</span>. Fishing pressure is <span class="bn-ph">above / below</span> the reference level.</p><h5>2. Data used</h5><p>Length samples from <span class="bn-ph">years</span>; catch and effort from <span class="bn-ph">source</span>.</p><h5>3. Method</h5><p>FLicc, a length-based model, with life-history values from <span class="bn-ph">source</span>.</p><h5>4. Results</h5><table><tr><th>Indicator</th><th>Estimate</th><th>Reference</th></tr><tr><td>SPR</td><td>[ ]</td><td>[ ]</td></tr><tr><td>F/Fspr</td><td>[ ]</td><td>[ ]</td></tr></table><h5>5. Level of evidence and caveats</h5><p><span class="bn-ph">Level</span> because <span class="bn-ph">reason</span>. Main caveats: <span class="bn-ph">list</span>.</p></div>
+<ol class="bn-sec"><li><b>Findings first.</b> Readers get the result before the detail.</li><li><b>Data and method.</b> Anyone can see what the result rests on.</li><li><b>Results against references.</b> SPR and F/Fspr come from stage 3.</li><li><b>Evidence level and caveats.</b> The document says how far the science can be trusted.</li></ol></div></div>
+
+<div class="band tint" id="wording"><h2>Keeping to scientific advice</h2>
+<p class="sub">A short wording guide sits beside the template, so users describe the science without prescribing management action.</p>
+<div class="ms-two">
+<div class="col" style="--c:#2f7d4f"><h3>Say</h3><ul><li>&ldquo;SPR is estimated at [value], below the reference point of [value].&rdquo;</li><li>&ldquo;Results indicate fishing pressure above the reference level.&rdquo;</li><li>&ldquo;Evidence is limited because only [n] years of length data were available.&rdquo;</li></ul></div>
+<div class="col" style="--c:#b84e0b"><h3>Avoid</h3><ul><li>&ldquo;Catches must be reduced by [x]%.&rdquo;</li><li>&ldquo;The fishery should be closed.&rdquo;</li><li>&ldquo;Managers should adopt a minimum size of [x] cm.&rdquo;</li></ul></div></div></div>
+
+<div class="band" id="next"><h2>Where to go next</h2>
+<p class="sub">After the first run, users can move on in four directions.</p>
+<div class="bg">
+<a class="br" href="../data-tools/index.qmd"><span class="bs">Use own data</span><span class="ba">&rarr;</span><span class="bd"><b>1 Data preparation</b>Users repeat the four stages with a stock they know. Each tool links to templates and instructions, and the Data Standards Guide describes the format in full.</span></a>
+<a class="br" href="../select/index.qmd"><span class="bs">Try another method</span><span class="ba">&rarr;</span><span class="bd"><b>Method selector</b>Methods suit different data, and the selector helps users find those that fit the data they hold.</span></a>
+<a class="br" href="../training/index.qmd"><span class="bs">Join training</span><span class="ba">&rarr;</span><span class="bd"><b>Resources and training</b>Training sessions and regional hubs support users at all levels, from a first run to work on their own stocks.</span></a>
+<a class="br" href="../contributing.qmd"><span class="bs">Share feedback</span><span class="ba">&rarr;</span><span class="bd"><b>Contribute</b>Users can report problems with a template or guide, suggest improvements, or offer examples and methods to add.</span></a>
+</div></div>
+</div>
+```
+
+::::::

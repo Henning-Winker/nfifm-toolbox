@@ -1,0 +1,13 @@
+/* top navigation: main bar and sub-tab strip share one type scale and one active style */
+.navbar,#quarto-header .navbar{background:#1b4965!important;border-bottom:0!important;min-height:56px}
+.navbar .navbar-brand,.navbar .navbar-title{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:17px;font-weight:800;letter-spacing:.01em;color:#fff!important}
+.navbar .navbar-nav .nav-link{font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:14.5px;font-weight:600;line-height:1.2;color:#cfe0ea!important;padding:19px 12px 16px!important;border-bottom:3px solid transparent;white-space:nowrap}
+.navbar .navbar-nav .nav-link:hover,.navbar .navbar-nav .nav-link:focus{color:#fff!important;border-bottom-color:rgba(255,255,255,.45)}
+.navbar .navbar-nav .nav-link.active,.navbar .navbar-nav .active>.nav-link{color:#fff!important;font-weight:700;border-bottom-color:#fff}
+.navbar .me-auto>.nav-item:nth-child(5){margin-left:10px;padding-left:10px;border-left:1px solid rgba(255,255,255,.28)}
+.navbar .navbar-nav .nav-link .menu-text{font:inherit}
+.navbar .quarto-navbar-tools .bi,.navbar .bi{color:#cfe0ea}
+.tbx .subnav{background:#fff;border-bottom:1px solid #dde4ea;height:48px;gap:6px;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:14.5px;align-items:stretch}
+.tbx .subnav a{display:flex;align-items:center;color:#4a5d6c;font-weight:600;line-height:1.2;padding:0 12px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tbx .subnav a:hover{color:#12364d;border-bottom-color:#b9cddb}
+.tbx .subnav a.on{color:#1b4965;font-weight:700;border-bottom-color:#1b4965}

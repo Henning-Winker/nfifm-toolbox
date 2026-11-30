@@ -9,6 +9,7 @@ code-tools: false
 css:
   - ../assets/toolbox.css
   - ../assets/toolbox-data.css
+  - ../assets/toolbox-data2.css
 ---
 
 :::::: {.column-screen}
@@ -17,30 +18,16 @@ css:
 <div class="tbx p-data">
 <div class="head">
 <h1>Data preparation</h1>
-<span class="badge">Draft</span>
-<p class="lead">Data preparation precedes any assessment, indicator or harvest-strategy analysis, and consists of inventorying, cleaning and exploring fishery data so methods chosen later receive input fit for purpose. This page explains why preparation matters, how the workflow operates as an iterative cycle, and which toolbox tools support each stage.</p>
-<div class="jump"><span class="label" style="margin:0">On this page</span><a href="#why">Why it matters</a><a href="#workflow">Workflow</a><a href="#tools">Tools</a><a href="#next">Next step</a></div>
+<span class="badge">Step 1</span>
+<p class="lead">Data preparation comes before any assessment, indicator, or harvest-strategy analysis. It consists of inventorying, exploring, and cleaning fishery data so that methods chosen later receive input fit for purpose. This page shows the workflow first, then explains why preparation matters, and ends with the tools that support each stage.</p>
+<div class="jump"><span class="label" style="margin:0">On this page</span><a href="#workflow">Workflow</a><a href="#why">Why it matters</a><a href="#tools">Tools</a><a href="#next">Next step</a></div>
 
 </div>
 <div class="band">
-<section id="why">
-<h2>Why data preparation matters</h2>
-<p class="sub">Assessment methods inherit every weakness in data supplied to them: unstandardised CPUE, incomplete catches and unrepresentative length samples bias results from any method, whereas well-prepared data can feed several methods and support consistent advice across them. Time invested at this point therefore reduces risk in every later step.</p>
-<div class="label">Checks most likely to change an assessment</div>
-<div class="checks">
-<div class="chk"><h4>Gaps in coverage</h4><p>Missing years, areas or gears leave estimates resting on partial evidence.</p></div>
-<div class="chk"><h4>Hidden shifts in the timeline</h4><p>New gear, regulations or reporting systems can look like abundance change when none has occurred.</p></div>
-<div class="chk"><h4>Weak length samples</h4><p>Too few fish or bins per gear and year, inconsistent units, or fish far beyond L∞ undermine length-based methods.</p></div>
-<div class="chk"><h4>Missing catch</h4><p>Under-reported catch, absent fleets and "nei" species aggregates distort total removals.</p></div>
-<div class="chk"><h4>Nominal CPUE</h4><p>Raw catch rates used without standardisation reflect changes in fishing behaviour as much as in abundance.</p></div>
-<div class="chk"><h4>Short series, long histories</h4><p>Brief index series paired with long exploitation histories can hide early depletion, which local knowledge may reveal.</p></div>
-</div>
-</section>
-</div>
-<div class="band white">
 <section id="workflow">
 <h2>Workflow: an iterative cycle</h2>
-<p class="sub">Six stages usually repeat several times, since exploration often reveals errors or gaps that send users back to earlier stages. Each pass leaves data better understood, or their limits better documented.</p>
+<p class="sub">Six stages usually repeat several times, because exploration often reveals errors or gaps that send users back to earlier stages. Each pass leaves data better understood, or their limits better documented.</p>
+<p class="sub" style="margin-top:10px">If users do not yet have a dataset but want to learn to use the tools, they can <a href="../simulation/index.qmd"><u>simulate a dataset for practice</u></a> on the Data simulation tab.</p>
 <div class="flowW"><div class="flow">
 <svg width="1320" height="850" viewBox="0 0 1320 850">
 <defs><marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#3a9fd9"/></marker><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#2273ae"/></marker><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#1d7a94"/></marker><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#2a9a84"/></marker><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#2e8b57"/></marker><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="15" markerHeight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#e08a1e"/></marker></defs>
@@ -59,10 +46,33 @@ css:
 <div class="card" style="left:940px;top:360px"><div class="ch"><span class="num" style="background:#2273ae">4</span><h3>Cleaning and outliers</h3></div><p>Standardises names, codes and units, checks numbers and dates, and reviews outliers, retaining those that carry real signal.</p><div class="chips"><a class="chip oth plain">Excel</a><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
 <div class="card" style="left:490px;top:360px"><div class="ch"><span class="num" style="background:#1d7a94">5</span><h3>Exploratory analysis</h3></div><p>Examines coverage over time and space, quality of length compositions, catch and effort trends, and representativeness of indices.</p><div class="chips"><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
 <div class="card" style="left:40px;top:360px"><div class="ch"><span class="num" style="background:#2a9a84">6</span><h3>Data-type tools</h3></div><p>Standardises CPUE, combines indices and prepares length compositions by gear and year, depending on data held.</p><div class="chips"><a class="chip cpue" href="cpuetargeting.qmd">cpueTargeting</a><a class="chip jara" href="jara.qmd">JARA</a><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
-<div class="card" style="left:40px;top:720px;height:110px;border:2px solid #2e8b57"><div class="ch"><span class="num" style="background:#2e8b57">&#8594;</span><h3>Method selector*</h3></div><p style="margin:0">Uses the completed inventory to show which methods data can support.</p></div>
+<div class="card" style="left:40px;top:720px;height:110px;border:2px solid #2e8b57"><div class="ch"><span class="num" style="background:#2e8b57">&#8594;</span><h3>Method selector (step 2)*</h3></div><p style="margin:0">Uses the completed inventory to show which methods data can support.</p></div>
 </div></div>
 <p class="fnote">* <b>No dataset is perfect.</b> Whatever cannot be corrected is recorded as a caveat and carried into the next tool, so later advice reflects real limits of the data rather than an assumption of completeness.</p>
 <div class="legend"><span>Chips are links:</span><a class="chip fish" href="fishualizer.qmd">Tool</a><a class="chip tpl"><b>XLSX</b>Template</a></div>
+</section>
+</div>
+<div class="band white">
+<section id="why">
+<h2>Why data preparation matters</h2>
+<p class="sub">Assessment methods inherit every weakness in data supplied to them. Well-prepared data can feed several methods and support consistent advice across them, so time invested here reduces risk in every later step. Preparation has two parts, which users repeat as the workflow above shows.</p>
+<div class="three"><div class="col" style="--c:#1d7a94"><h3>Exploring data</h3><p class="cl">Exploration establishes what data represent before any method uses them.</p>
+<ul>
+<li><b>History.</b> New gear, regulations, closures, or reporting systems can look like a change in abundance when none has occurred.</li>
+<li><b>Sampling design.</b> Where, when, and how samples were taken decides whether they represent the stock or only part of the fishery.</li>
+<li><b>Methods.</b> Different collection and measurement methods, such as logbooks and observers, or total and fork length, cannot be combined until their comparability is checked.</li>
+<li><b>Coverage.</b> Missing years, areas, gears, or fleets leave estimates resting on partial evidence.</li></ul></div><div class="col" style="--c:#2a9a84"><h3>Cleaning data</h3><p class="cl">Cleaning makes data consistent and correct enough to be compared and combined.</p>
+<ul>
+<li><b>Standardisation.</b> Names, codes, units, and dates differ between sources, and raw catch rates reflect changes in fishing behaviour as much as in abundance until they are standardised.</li>
+<li><b>Errors.</b> Typing mistakes, duplicate records, and impossible values, such as fish far beyond L∞, distort results. Outliers are reviewed, and those carrying real signal are retained.</li></ul></div><div class="col" style="--c:#b84e0b"><h3>What poor data can cause</h3>
+<p class="cl">Weak data do not only reduce precision. They can change the scientific advice that people rely on, in either direction. Illustrative cases include:</p>
+<ul>
+<li>A stock appears to be recovering when only reporting improved, so advice becomes more optimistic than the stock warrants.</li>
+<li>Rising effort hides falling catch rates, so depletion is detected late, when recovery is slow and costly.</li>
+<li>Length samples from one gear suggest healthy fish sizes while other gears take smaller fish, which overstates spawning potential.</li>
+<li>Unit or species-code mistakes inflate or deflate catches and can move a stock from one status category to another.</li>
+<li>Under-reported catch understates total removals, so mortality and productivity are misestimated.</li></ul>
+</div></div>
 </section>
 </div>
 <div class="band">
@@ -123,7 +133,7 @@ css:
 </section>
 
 <div class="next" id="next">
-<div><h3>Data prepared and ready?</h3><p>Use the method selector to see which methods the completed inventory can support, and which additional data would open further options.</p></div>
+<div><h3>Data prepared and ready?</h3><p>Go to step 2, Assessment methods, where the method selector shows which methods the completed inventory can support, and which additional data would open further options.</p></div>
 <a href="../select/index.qmd">Open the method selector &#8594;</a>
 </div>
 

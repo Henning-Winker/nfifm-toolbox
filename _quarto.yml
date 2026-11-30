@@ -17,7 +17,7 @@ execute:
 
 website:
   title: "NFIFM Toolbox"
-  description: "Shared method library and code for stock assessment, from data to management advice (development version)"
+  description: "Shared method library and code for stock assessment, from data to scientific advice (development version)"
   site-url: https://henning-winker.github.io/nfifm-toolbox
   repo-url: https://github.com/Henning-Winker/nfifm-toolbox
   repo-actions: [edit, source, issue]
@@ -28,16 +28,18 @@ website:
     type: overlay
   navbar:
     left:
-      - text: "NFIFM Toolbox"
+      - text: "Start here"
         href: index.qmd
-      - text: "Data preparation"
+      - text: "1 Data preparation"
         href: data-tools/index.qmd
-      - text: "Method selector"
-        href: select/index.qmd
-      - text: "Assessment methods"
+      - text: "2 Assessment methods"
         href: methods/index.qmd
-      - text: "Advice and MSE"
+      - text: "3 Advice"
         href: advice/index.qmd
+      - text: "Data simulation"
+        href: simulation/index.qmd
+      - text: "For Beginners"
+        href: beginners/index.qmd
       - text: "Regional hubs"
         href: regions/index.qmd
       - text: "Resources and training"
@@ -133,7 +135,9 @@ format:
     theme:
       light: cosmo
       dark: darkly
-    css: assets/styles.css
+    css:
+      - assets/styles.css
+      - assets/toolbox-nav.css
     html-math-method:
       method: mathjax
       url: "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml-full.js"
