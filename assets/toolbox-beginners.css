@@ -1,0 +1,27 @@
+.tbx.p-beg .bn-step{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:32px;padding:26px 0;border-top:1px solid var(--line)}
+.tbx.p-beg .bn-step:first-of-type{border-top:0}
+.tbx.p-beg .bn-badge{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--c);border-radius:999px;padding:1px 12px;margin-bottom:8px}
+.tbx.p-beg .bn-step h3{font-size:21px;margin:0 0 6px;color:#12364d}
+.tbx.p-beg .bn-step p{font-size:17px;line-height:1.5;color:#33444f;margin:0 0 6px}
+.tbx.p-beg .bn-step small{font-size:14px;color:var(--muted)}
+.tbx.p-beg .bn-step ul{margin:0;padding-left:22px;font-size:18px;line-height:1.55;color:#22313c}
+.tbx.p-beg .bn-step li{margin-bottom:8px}
+.tbx.p-beg .bn-step li::marker{color:var(--c)}
+.tbx.p-beg .bn-step a{color:#1f6a8a;text-decoration:underline}
+.tbx.p-beg .bn-try{border-left:4px solid var(--c);padding-left:18px}
+.tbx.p-beg .bn-try ul{font-size:17px}
+.tbx.p-beg .bn-lab{display:block;font-size:13.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.tbx.p-beg .off{color:#5b6b78}
+.tbx.p-beg .bn-docrow{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:48px;margin-top:22px;align-items:start}
+.tbx.p-beg .bn-doc{background:#fff;border:1px solid #c5d0d8;box-shadow:0 4px 16px rgba(31,74,99,.14);padding:30px 34px;font-family:"Times New Roman",Times,serif;font-size:16px;line-height:1.5;color:#1a1a1a}
+.tbx.p-beg .bn-doc .t{font-size:21px;font-weight:700;text-align:center;margin-bottom:2px}
+.tbx.p-beg .bn-doc .s{text-align:center;color:#555;font-size:14px;margin-bottom:14px}
+.tbx.p-beg .bn-doc h5{margin:12px 0 2px;font-size:16px;font-weight:700;border-bottom:1px solid #ccc;color:#1a1a1a}
+.tbx.p-beg .bn-doc p{font-size:15.5px;margin:0 0 4px;color:#1a1a1a}
+.tbx.p-beg .bn-doc table{border-collapse:collapse;width:100%;font-size:15px;margin:4px 0}
+.tbx.p-beg .bn-doc td,.tbx.p-beg .bn-doc th{border:1px solid #bbb;padding:3px 8px;text-align:left}
+.tbx.p-beg .bn-ph{background:#faf7ff;border:1px dashed #8e6fd0;color:#5b3f95;padding:0 6px;font-family:Inter,Arial,sans-serif;font-size:13.5px}
+.tbx.p-beg .bn-sec{margin:0;padding-left:26px;font-size:18.5px;line-height:1.55;color:#22313c}
+.tbx.p-beg .bn-sec li{margin-bottom:14px}
+.tbx.p-beg .bn-sec b{color:#12364d}
+@media (max-width:1100px){.tbx.p-beg .bn-step,.tbx.p-beg .bn-docrow{grid-template-columns:1fr;gap:16px}}

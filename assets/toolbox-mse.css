@@ -1,0 +1,41 @@
+.tbx.p-mse .pill{display:inline-block;font-size:12.5px;font-weight:700;color:#7a5200;background:#fff4dc;border:1px solid #e6c36e;border-radius:999px;padding:1px 12px;margin-left:14px;vertical-align:middle;letter-spacing:.04em;text-transform:uppercase}
+.tbx.p-mse .ms-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:46px;margin-top:26px}
+.tbx.p-mse .ms-flow .st{position:relative;border:2px solid var(--c);border-top-width:7px;border-radius:12px;background:#fff;padding:14px 18px 16px}
+.tbx.p-mse .ms-flow .st:not(:last-child)::after{content:"\2192";position:absolute;right:-37px;top:22px;font-size:30px;font-weight:700;color:#4a5d6c;line-height:1}
+.tbx.p-mse .ms-flow b{display:block;font-size:20px;color:var(--c);margin-bottom:6px}
+.tbx.p-mse .ms-flow p{margin:0;font-size:17.5px;line-height:1.5;color:#22313c}
+.tbx.p-mse .ms-two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:22px}
+.tbx.p-mse .col h3{font-size:21px;margin:0 0 8px;padding-bottom:6px;border-bottom:3px solid var(--c);color:#12364d}
+.tbx.p-mse .col ul,.tbx.p-mse .ms-care{margin:6px 0 0;padding-left:24px;font-size:18px;line-height:1.55;color:#22313c}
+.tbx.p-mse .col li,.tbx.p-mse .ms-care li{margin-bottom:12px}
+.tbx.p-mse .col li::marker{color:var(--c)}
+.tbx.p-mse .ms-care li::marker{color:#b84e0b}
+.tbx.p-mse .ms-care b{color:#12364d}
+.tbx.p-mse .ms-gh{display:flex;align-items:baseline;gap:14px;margin:26px 0 0;padding-bottom:8px;border-bottom:3px solid var(--c)}
+.tbx.p-mse .ms-gh h3{font-size:18.9px;color:#12364d;margin:0}
+.tbx.p-mse .ms-tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.tbx.p-mse .ms-tc{border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;background:#fff;padding:14px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.tbx.p-mse .ms-tc.pl{border-style:dashed;border-top-style:solid;background:#fbf9ff}
+.tbx.p-mse .ms-tc .tn{font-size:16.4px;font-weight:800;color:#12364d;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px}
+.tbx.p-mse .ms-tc .tn span{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c);border:1px solid var(--c);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.tbx.p-mse .ms-tc p{margin:0;font-size:13.1px;color:#33444f;line-height:1.5}
+.tbx.p-mse .ms-tc dl{margin:0;display:grid;grid-template-columns:78px 1fr;gap:3px 10px;font-size:12.7px;line-height:1.45}
+.tbx.p-mse .ms-tc dt{font-weight:700;color:var(--muted);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;padding-top:2px}
+.tbx.p-mse .ms-tc dd{margin:0;color:#33444f}
+.tbx.p-mse .ms-tc .rs{margin-top:auto;border-top:1px solid var(--line);padding-top:8px}
+.tbx.p-mse .ms-tc .rs b{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tbx.p-mse .ms-tc .rs ul{margin:4px 0 0;padding-left:18px;font-size:12.7px;line-height:1.55}
+.tbx.p-mse .ms-tc .rs a{color:#1f6a8a;font-weight:600;text-decoration:underline}
+.tbx.p-mse .ms-tc .rs .off{color:#5b6b78}
+.tbx.p-mse .ms-rt{width:100%;border-collapse:collapse;font-size:17.5px;margin-top:10px}
+.tbx.p-mse .ms-rt th{text-align:left;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 12px;border-bottom:2px solid var(--line)}
+.tbx.p-mse .ms-rt td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45;color:#22313c}
+.tbx.p-mse .ms-rt td:nth-child(3){font-weight:700;color:#12364d}
+.tbx.p-mse .ms-next{margin-top:34px;border:2px solid #8e44ad;border-radius:14px;background:#f8f2fc;padding:18px 26px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.tbx.p-mse .ms-next>div{flex:1 1 420px}
+.tbx.p-mse .ms-next b{font-size:19.5px;color:#4a1f6a}
+.tbx.p-mse .ms-next p{margin:4px 0 0;font-size:17.5px;color:#33444f}
+.tbx.p-mse .ms-next a{font-weight:700;font-size:17px;color:#6b2f93}
+.tbx.p-mse .ms-next a.b{color:#33444f}
+.tbx.p-mse .ms-next a:hover{text-decoration:underline}
+@media (max-width:1000px){.tbx.p-mse .ms-flow{grid-template-columns:1fr 1fr;gap:26px}.tbx.p-mse .ms-flow .st::after{display:none}.tbx.p-mse .ms-tg{grid-template-columns:repeat(2,minmax(0,1fr))}.tbx.p-mse .ms-two{grid-template-columns:1fr}.tbx.p-mse .ms-rt{display:block;overflow-x:auto}}

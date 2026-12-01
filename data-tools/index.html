@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-62341341a3bd1c5a4b29066455df023e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-40878361a1e1eef6773465f72c3396e3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-62341341a3bd1c5a4b29066455df023e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-9d46d3dbec77bfecb516e4b74401a113.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-78ad8211fa2868fbb196dd9b2eb13eba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-9d46d3dbec77bfecb516e4b74401a113.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -82,8 +82,10 @@ ul.task-list li input[type="checkbox"] {
 
 
 <link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/toolbox-nav.css">
 <link rel="stylesheet" href="../assets/toolbox.css">
 <link rel="stylesheet" href="../assets/toolbox-data.css">
+<link rel="stylesheet" href="../assets/toolbox-data2.css">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -273,24 +275,24 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
-<span class="menu-text">NFIFM Toolbox</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link active" href="../data-tools/index.html" aria-current="page"> 
-<span class="menu-text">Data preparation</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../select/index.html"> 
-<span class="menu-text">Method selector</span></a>
+<span class="menu-text">1 Data preparation</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../methods/index.html"> 
-<span class="menu-text">Assessment methods</span></a>
+<span class="menu-text">2 Methods</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../advice/index.html"> 
-<span class="menu-text">Advice and MSE</span></a>
+<span class="menu-text">3 Advice and MSE</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../simulation/index.html"> 
+<span class="menu-text">Data simulation</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../beginners/index.html"> 
+<span class="menu-text">For Beginners</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../regions/index.html"> 
@@ -344,30 +346,16 @@ ul.task-list li input[type="checkbox"] {
 <div class="tbx p-data">
 <div class="head">
 <h1>Data preparation</h1>
-<span class="badge">Draft</span>
-<p class="lead">Data preparation precedes any assessment, indicator or harvest-strategy analysis, and consists of inventorying, cleaning and exploring fishery data so methods chosen later receive input fit for purpose. This page explains why preparation matters, how the workflow operates as an iterative cycle, and which toolbox tools support each stage.</p>
-<div class="jump"><span class="label" style="margin:0">On this page</span><a href="#why">Why it matters</a><a href="#workflow">Workflow</a><a href="#tools">Tools</a><a href="#next">Next step</a></div>
+<span class="badge">Step 1</span>
+<p class="lead">Data preparation comes before any assessment, indicator, or harvest-strategy analysis. It consists of inventorying, exploring, and cleaning fishery data so that methods chosen later receive input fit for purpose. This page shows the workflow first, then explains why preparation matters, and ends with the tools that support each stage.</p>
+<div class="jump"><span class="label" style="margin:0">On this page</span><a href="#workflow">Workflow</a><a href="#why">Why it matters</a><a href="#tools">Tools</a><a href="#next">Next step</a></div>
 
 </div>
 <div class="band">
-<section id="why">
-<h2 class="anchored">Why data preparation matters</h2>
-<p class="sub">Assessment methods inherit every weakness in data supplied to them: unstandardised CPUE, incomplete catches and unrepresentative length samples bias results from any method, whereas well-prepared data can feed several methods and support consistent advice across them. Time invested at this point therefore reduces risk in every later step.</p>
-<div class="label">Checks most likely to change an assessment</div>
-<div class="checks">
-<div class="chk"><h4 class="anchored">Gaps in coverage</h4><p>Missing years, areas or gears leave estimates resting on partial evidence.</p></div>
-<div class="chk"><h4 class="anchored">Hidden shifts in the timeline</h4><p>New gear, regulations or reporting systems can look like abundance change when none has occurred.</p></div>
-<div class="chk"><h4 class="anchored">Weak length samples</h4><p>Too few fish or bins per gear and year, inconsistent units, or fish far beyond L∞ undermine length-based methods.</p></div>
-<div class="chk"><h4 class="anchored">Missing catch</h4><p>Under-reported catch, absent fleets and "nei" species aggregates distort total removals.</p></div>
-<div class="chk"><h4 class="anchored">Nominal CPUE</h4><p>Raw catch rates used without standardisation reflect changes in fishing behaviour as much as in abundance.</p></div>
-<div class="chk"><h4 class="anchored">Short series, long histories</h4><p>Brief index series paired with long exploitation histories can hide early depletion, which local knowledge may reveal.</p></div>
-</div>
-</section>
-</div>
-<div class="band white">
 <section id="workflow">
 <h2 class="anchored">Workflow: an iterative cycle</h2>
-<p class="sub">Six stages usually repeat several times, since exploration often reveals errors or gaps that send users back to earlier stages. Each pass leaves data better understood, or their limits better documented.</p>
+<p class="sub">Six stages usually repeat several times, because exploration often reveals errors or gaps that send users back to earlier stages. Each pass leaves data better understood, or their limits better documented.</p>
+<p class="sub" style="margin-top:10px">If users do not yet have a dataset but want to learn to use the tools, they can <a href="../simulation/index.html"><u>simulate a dataset for practice</u></a> on the Data simulation tab.</p>
 <div class="flowW"><div class="flow">
 <svg width="1320" height="850" viewbox="0 0 1320 850">
 <defs><marker id="a1" viewbox="0 0 10 10" refx="8" refy="5" markerunits="userSpaceOnUse" markerwidth="15" markerheight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#3a9fd9"></path></marker><marker id="a2" viewbox="0 0 10 10" refx="8" refy="5" markerunits="userSpaceOnUse" markerwidth="15" markerheight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#2273ae"></path></marker><marker id="a3" viewbox="0 0 10 10" refx="8" refy="5" markerunits="userSpaceOnUse" markerwidth="15" markerheight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#1d7a94"></path></marker><marker id="a4" viewbox="0 0 10 10" refx="8" refy="5" markerunits="userSpaceOnUse" markerwidth="15" markerheight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#2a9a84"></path></marker><marker id="a5" viewbox="0 0 10 10" refx="8" refy="5" markerunits="userSpaceOnUse" markerwidth="15" markerheight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#2e8b57"></path></marker><marker id="a6" viewbox="0 0 10 10" refx="8" refy="5" markerunits="userSpaceOnUse" markerwidth="15" markerheight="15" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#e08a1e"></path></marker></defs>
@@ -386,10 +374,33 @@ ul.task-list li input[type="checkbox"] {
 <div class="card" style="left:940px;top:360px"><div class="ch"><span class="num" style="background:#2273ae">4</span><h3 class="anchored">Cleaning and outliers</h3></div><p>Standardises names, codes and units, checks numbers and dates, and reviews outliers, retaining those that carry real signal.</p><div class="chips"><a class="chip oth plain">Excel</a><a class="chip fish" href="../data-tools/fishualizer.html">FishualizeR</a></div></div>
 <div class="card" style="left:490px;top:360px"><div class="ch"><span class="num" style="background:#1d7a94">5</span><h3 class="anchored">Exploratory analysis</h3></div><p>Examines coverage over time and space, quality of length compositions, catch and effort trends, and representativeness of indices.</p><div class="chips"><a class="chip fish" href="../data-tools/fishualizer.html">FishualizeR</a></div></div>
 <div class="card" style="left:40px;top:360px"><div class="ch"><span class="num" style="background:#2a9a84">6</span><h3 class="anchored">Data-type tools</h3></div><p>Standardises CPUE, combines indices and prepares length compositions by gear and year, depending on data held.</p><div class="chips"><a class="chip cpue" href="../data-tools/cpuetargeting.html">cpueTargeting</a><a class="chip jara" href="../data-tools/jara.html">JARA</a><a class="chip fish" href="../data-tools/fishualizer.html">FishualizeR</a></div></div>
-<div class="card" style="left:40px;top:720px;height:110px;border:2px solid #2e8b57"><div class="ch"><span class="num" style="background:#2e8b57">→</span><h3 class="anchored">Method selector*</h3></div><p style="margin:0">Uses the completed inventory to show which methods data can support.</p></div>
+<div class="card" style="left:40px;top:720px;height:110px;border:2px solid #2e8b57"><div class="ch"><span class="num" style="background:#2e8b57">→</span><h3 class="anchored">Method selector (step 2)*</h3></div><p style="margin:0">Uses the completed inventory to show which methods data can support.</p></div>
 </div></div>
 <p class="fnote">* <b>No dataset is perfect.</b> Whatever cannot be corrected is recorded as a caveat and carried into the next tool, so later advice reflects real limits of the data rather than an assumption of completeness.</p>
 <div class="legend"><span>Chips are links:</span><a class="chip fish" href="../data-tools/fishualizer.html">Tool</a><a class="chip tpl"><b>XLSX</b>Template</a></div>
+</section>
+</div>
+<div class="band white">
+<section id="why">
+<h2 class="anchored">Why data preparation matters</h2>
+<p class="sub">Assessment methods inherit every weakness in data supplied to them. Well-prepared data can feed several methods and support consistent advice across them, so time invested here reduces risk in every later step. Preparation has two parts, which users repeat as the workflow above shows.</p>
+<div class="three"><div class="col" style="--c:#1d7a94"><h3 class="anchored">Exploring data</h3><p class="cl">Exploration establishes what data represent before any method uses them.</p>
+<ul>
+<li><b>History.</b> New gear, regulations, closures, or reporting systems can look like a change in abundance when none has occurred.</li>
+<li><b>Sampling design.</b> Where, when, and how samples were taken decides whether they represent the stock or only part of the fishery.</li>
+<li><b>Methods.</b> Different collection and measurement methods, such as logbooks and observers, or total and fork length, cannot be combined until their comparability is checked.</li>
+<li><b>Coverage.</b> Missing years, areas, gears, or fleets leave estimates resting on partial evidence.</li></ul></div><div class="col" style="--c:#2a9a84"><h3 class="anchored">Cleaning data</h3><p class="cl">Cleaning makes data consistent and correct enough to be compared and combined.</p>
+<ul>
+<li><b>Standardisation.</b> Names, codes, units, and dates differ between sources, and raw catch rates reflect changes in fishing behaviour as much as in abundance until they are standardised.</li>
+<li><b>Errors.</b> Typing mistakes, duplicate records, and impossible values, such as fish far beyond L∞, distort results. Outliers are reviewed, and those carrying real signal are retained.</li></ul></div><div class="col" style="--c:#b84e0b"><h3 class="anchored">What poor data can cause</h3>
+<p class="cl">Weak data do not only reduce precision. They can change the scientific advice that people rely on, in either direction. Illustrative cases include:</p>
+<ul>
+<li>A stock appears to be recovering when only reporting improved, so advice becomes more optimistic than the stock warrants.</li>
+<li>Rising effort hides falling catch rates, so depletion is detected late, when recovery is slow and costly.</li>
+<li>Length samples from one gear suggest healthy fish sizes while other gears take smaller fish, which overstates spawning potential.</li>
+<li>Unit or species-code mistakes inflate or deflate catches and can move a stock from one status category to another.</li>
+<li>Under-reported catch understates total removals, so mortality and productivity are misestimated.</li></ul>
+</div></div>
 </section>
 </div>
 <div class="band">
@@ -402,7 +413,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="th"><h3 class="anchored">Database set-up</h3><span class="tag">Guide</span></div>
 <div class="tb">
 <p class="obj">Supports users starting without a digital dataset, whether by digitising existing records such as logbooks, landing sheets and survey forms or by designing a new collection, and sets out how to store data in long format, with one record per observation, validation rules and a change log, so every tool in the toolbox can read results.</p>
-<dl><dt>Works on</dt><dd>Paper or spreadsheet records, or no existing records</dd><dt>Feeds into</dt><dd>Every tool and method in the toolbox</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">2</span><span class="sn">3</span></dd></dl>
+<dl><dt>Use when</dt><dd>No digital dataset exists yet, or records sit on paper or in inconsistent spreadsheets. Users start here, before any exploration.</dd><dt>Works on</dt><dd>Paper or spreadsheet records, or no existing records</dd><dt>Feeds into</dt><dd>Every tool and method in the toolbox</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">2</span><span class="sn">3</span></dd></dl>
 <div class="links">
 <a class="btn">Start building a dataset ↗</a>
 <a class="lk off">Data Standards Guide <i>Soon</i></a>
@@ -414,7 +425,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="th"><h3 class="anchored">FishualizeR</h3><span class="tag">Shiny app</span></div>
 <div class="tb">
 <p class="obj">Guides users through visualisation and quality control of fisheries length data, from fixing unit inconsistencies and examining raw distributions to assessing coverage and aggregating samples into length compositions; developed as companion app to FAO Technical Paper 706.</p>
-<dl><dt>Works on</dt><dd>Length data in CSV format, as individual measurements or counts per bin</dd><dt>Feeds into</dt><dd>FLicc, LBSPR and LBB</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">2</span><span class="sn">4</span><span class="sn">5</span><span class="sn">6</span></dd></dl>
+<dl><dt>Use when</dt><dd>Length data are held and need unit checks, quality control, and a coverage review before any length-based method is run.</dd><dt>Works on</dt><dd>Length data in CSV format, as individual measurements or counts per bin</dd><dt>Feeds into</dt><dd>FLicc, LBSPR and LBB</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">2</span><span class="sn">4</span><span class="sn">5</span><span class="sn">6</span></dd></dl>
 <div class="links">
 <a class="btn">Open the app ↗</a>
 <a class="lk off">Shiny app user guide <i>Soon</i></a>
@@ -426,7 +437,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="th"><h3 class="anchored">cpueTargeting</h3><span class="tag">R package</span></div>
 <div class="tb">
 <p class="obj">Standardises real catch and effort data from multispecies and multi-tactic fisheries where targeting changes over time, and tests through simulated operating models how well standardisation copes with such changes.</p>
-<dl><dt>Works on</dt><dd>Commercial logbook or observer CPUE</dd><dt>Feeds into</dt><dd>SPiCT, JABBA, BSM or empirical rules</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
+<dl><dt>Use when</dt><dd>CPUE comes from logbooks or observers in a fishery where targeting changes over time, and must be standardised before it serves as an index.</dd><dt>Works on</dt><dd>Commercial logbook or observer CPUE</dd><dt>Feeds into</dt><dd>SPiCT, JABBA, BSM or empirical rules</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
 <div class="links">
 <a class="btn">Open project page ↗</a>
 <a class="lk" href="../data-tools/cpuetargeting.html">Real-data guide <span>→</span></a>
@@ -439,7 +450,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="th"><h3 class="anchored">JARA</h3><span class="tag">R package</span></div>
 <div class="tb">
 <p class="obj">Combines several noisy abundance indices, including series with missing years, into a joint index using a Bayesian state-space model, and estimates population trends and rates of decline with uncertainty.</p>
-<dl><dt>Works on</dt><dd>One or more abundance indices</dd><dt>Feeds into</dt><dd>Trend status and input data for assessment</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
+<dl><dt>Use when</dt><dd>Several abundance indices exist, possibly with missing years, and users need one joint trend with its uncertainty.</dd><dt>Works on</dt><dd>One or more abundance indices</dd><dt>Feeds into</dt><dd>Trend status and input data for assessment</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
 <div class="links">
 <a class="btn">Open on GitHub ↗</a>
 <a class="lk off">Manual <i>To be added</i></a>
@@ -450,7 +461,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 
 <div class="next" id="next">
-<div><h3 class="anchored">Data prepared and ready?</h3><p>Use the method selector to see which methods the completed inventory can support, and which additional data would open further options.</p></div>
+<div><h3 class="anchored">Data prepared and ready?</h3><p>Go to step 2, Methods, where the method selector shows which methods the completed inventory can support, and which additional data would open further options.</p></div>
 <a href="../select/index.html">Open the method selector →</a>
 </div>
 
