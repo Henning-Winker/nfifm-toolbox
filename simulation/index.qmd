@@ -40,8 +40,8 @@ css:
 <p class="sub">Simulation is not a numbered step. Its output can enter the workflow at any point, as the dotted arrows on the Start here figure show.</p>
 <div class="bg">
 <a class="br" href="../data-tools/index.qmd"><span class="bs">Practise cleaning</span><span class="ba">&rarr;</span><span class="bd"><b>1 Data preparation</b>Users practise exploring and cleaning data that contain planted problems, then check their findings against the answer key.</span></a>
-<a class="br" href="../methods/index.qmd"><span class="bs">Test methods</span><span class="ba">&rarr;</span><span class="bd"><b>2 Assessment methods</b>Users run several methods on data with a known truth and compare how closely each recovers true stock status.</span></a>
-<a class="br" href="../mse/index.qmd"><span class="bs">Condition an MSE</span><span class="ba">&rarr;</span><span class="bd"><b>3 Advice › MSE</b>Simulated data can condition an operating model, either to practise MSE or to test how a rule performs.</span></a>
+<a class="br" href="../methods/index.qmd"><span class="bs">Test methods</span><span class="ba">&rarr;</span><span class="bd"><b>2 Methods</b>Users run several methods on data with a known truth and compare how closely each recovers true stock status.</span></a>
+<a class="br" href="../mse/index.qmd"><span class="bs">Condition an MSE</span><span class="ba">&rarr;</span><span class="bd"><b>3 Advice and MSE › MSE</b>Simulated data can condition an operating model, either to practise MSE or to test how a rule performs.</span></a>
 </div></div>
 
 <div class="band tint" id="tools"><h2>Tools</h2>

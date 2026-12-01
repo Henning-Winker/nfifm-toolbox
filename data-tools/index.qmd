@@ -85,7 +85,7 @@ css:
 <div class="th"><h3>Database set-up</h3><span class="tag">Guide</span></div>
 <div class="tb">
 <p class="obj">Supports users starting without a digital dataset, whether by digitising existing records such as logbooks, landing sheets and survey forms or by designing a new collection, and sets out how to store data in long format, with one record per observation, validation rules and a change log, so every tool in the toolbox can read results.</p>
-<dl><dt>Works on</dt><dd>Paper or spreadsheet records, or no existing records</dd><dt>Feeds into</dt><dd>Every tool and method in the toolbox</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">2</span><span class="sn">3</span></dd></dl>
+<dl><dt>Use when</dt><dd>No digital dataset exists yet, or records sit on paper or in inconsistent spreadsheets. Users start here, before any exploration.</dd><dt>Works on</dt><dd>Paper or spreadsheet records, or no existing records</dd><dt>Feeds into</dt><dd>Every tool and method in the toolbox</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">2</span><span class="sn">3</span></dd></dl>
 <div class="links">
 <a class="btn">Start building a dataset &#8599;</a>
 <a class="lk off">Data Standards Guide <i>Soon</i></a>
@@ -97,7 +97,7 @@ css:
 <div class="th"><h3>FishualizeR</h3><span class="tag">Shiny app</span></div>
 <div class="tb">
 <p class="obj">Guides users through visualisation and quality control of fisheries length data, from fixing unit inconsistencies and examining raw distributions to assessing coverage and aggregating samples into length compositions; developed as companion app to FAO Technical Paper 706.</p>
-<dl><dt>Works on</dt><dd>Length data in CSV format, as individual measurements or counts per bin</dd><dt>Feeds into</dt><dd>FLicc, LBSPR and LBB</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">2</span><span class="sn">4</span><span class="sn">5</span><span class="sn">6</span></dd></dl>
+<dl><dt>Use when</dt><dd>Length data are held and need unit checks, quality control, and a coverage review before any length-based method is run.</dd><dt>Works on</dt><dd>Length data in CSV format, as individual measurements or counts per bin</dd><dt>Feeds into</dt><dd>FLicc, LBSPR and LBB</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">2</span><span class="sn">4</span><span class="sn">5</span><span class="sn">6</span></dd></dl>
 <div class="links">
 <a class="btn">Open the app &#8599;</a>
 <a class="lk off">Shiny app user guide <i>Soon</i></a>
@@ -109,7 +109,7 @@ css:
 <div class="th"><h3>cpueTargeting</h3><span class="tag">R package</span></div>
 <div class="tb">
 <p class="obj">Standardises real catch and effort data from multispecies and multi-tactic fisheries where targeting changes over time, and tests through simulated operating models how well standardisation copes with such changes.</p>
-<dl><dt>Works on</dt><dd>Commercial logbook or observer CPUE</dd><dt>Feeds into</dt><dd>SPiCT, JABBA, BSM or empirical rules</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
+<dl><dt>Use when</dt><dd>CPUE comes from logbooks or observers in a fishery where targeting changes over time, and must be standardised before it serves as an index.</dd><dt>Works on</dt><dd>Commercial logbook or observer CPUE</dd><dt>Feeds into</dt><dd>SPiCT, JABBA, BSM or empirical rules</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
 <div class="links">
 <a class="btn">Open project page &#8599;</a>
 <a class="lk" href="cpuetargeting.qmd">Real-data guide <span>&#8594;</span></a>
@@ -122,7 +122,7 @@ css:
 <div class="th"><h3>JARA</h3><span class="tag">R package</span></div>
 <div class="tb">
 <p class="obj">Combines several noisy abundance indices, including series with missing years, into a joint index using a Bayesian state-space model, and estimates population trends and rates of decline with uncertainty.</p>
-<dl><dt>Works on</dt><dd>One or more abundance indices</dd><dt>Feeds into</dt><dd>Trend status and input data for assessment</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
+<dl><dt>Use when</dt><dd>Several abundance indices exist, possibly with missing years, and users need one joint trend with its uncertainty.</dd><dt>Works on</dt><dd>One or more abundance indices</dd><dt>Feeds into</dt><dd>Trend status and input data for assessment</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
 <div class="links">
 <a class="btn">Open on GitHub &#8599;</a>
 <a class="lk off">Manual <i>To be added</i></a>
@@ -133,7 +133,7 @@ css:
 </section>
 
 <div class="next" id="next">
-<div><h3>Data prepared and ready?</h3><p>Go to step 2, Assessment methods, where the method selector shows which methods the completed inventory can support, and which additional data would open further options.</p></div>
+<div><h3>Data prepared and ready?</h3><p>Go to step 2, Methods, where the method selector shows which methods the completed inventory can support, and which additional data would open further options.</p></div>
 <a href="../select/index.qmd">Open the method selector &#8594;</a>
 </div>
 

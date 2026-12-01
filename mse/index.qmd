@@ -18,7 +18,7 @@ css:
 <div class="tbx p-home p-mse">
 <div class="subnav"><a href="../advice/index.qmd">Advice</a><a class="on" href="index.qmd">MSE</a></div>
 <div class="hero"><h1>MSE<span class="pill">Draft</span></h1>
-<p class="lead">Management strategy evaluation (MSE) tests, in simulation, how candidate harvest rules and measures would perform for risk, yield, and stability before any is adopted, so scientific advice on options rests on tested evidence. MSE is a subtab of step 3, Advice. It is part of the main workflow but optional, because it needs data and models that not every stock has.</p>
+<p class="lead">Management strategy evaluation (MSE) tests, in simulation, how candidate harvest rules and measures would perform for risk, yield, and stability before any is adopted, so scientific advice on options rests on tested evidence. MSE is the second subtab of step 3, Advice and MSE. It is part of the main workflow but optional, because it needs data and models that not every stock has.</p>
 <div class="jump"><span class="label">On this page</span><a href="#how">How MSE works</a><a href="#when">Is MSE needed?</a><a href="#tools">Tools</a><a href="#care">Use with care</a></div></div>
 
 <div class="band" id="how"><h2>How MSE works</h2>
@@ -50,7 +50,7 @@ css:
 <li><b>Sensitivities.</b> FPAT App results depend on starting depletion (fixed at 1), natural mortality and steepness, reporting bias, effort creep, and index behaviour.</li>
 <li><b>Software status.</b> The FPAT R package (version 0.2.0, on openMSE) was last updated in September 2023. Availability of the hosted app should be confirmed with Blue Matter Science before use in training.</li>
 <li><b>Still to complete.</b> Data needs, assumptions, sensitivity demonstrations, and case studies for several tools are to be added.</li></ul>
-<div class="ms-next"><div><b>Next step</b><p>MSE results go to the Advice subtab of step 3, where they are presented with their caveats and limitations.</p></div><a href="../advice/index.qmd">Go to Advice &rarr;</a><a class="b" href="../methods/index.qmd">Back to 2 Assessment methods</a></div></div>
+<div class="ms-next"><div><b>Next step</b><p>MSE results go to the Advice subtab of step 3, where they are presented with their caveats and limitations.</p></div><a href="../advice/index.qmd">Go to Advice &rarr;</a><a class="b" href="../methods/index.qmd">Back to 2 Methods</a></div></div>
 </div>
 ```
 

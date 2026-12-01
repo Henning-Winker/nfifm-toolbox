@@ -1,6 +1,6 @@
 ---
-title: "3 Advice"
-pagetitle: "3 Advice · NFIFM Toolbox"
+title: "Advice"
+pagetitle: "Advice · NFIFM Toolbox"
 toc: false
 sidebar: false
 page-layout: full
@@ -18,7 +18,7 @@ css:
 ```{=html}
 <div class="tbx p-home p-mse p-adv">
 <div class="subnav"><a class="on" href="index.qmd">Advice</a><a href="../mse/index.qmd">MSE</a></div>
-<div class="hero"><h1>3 Advice<span class="pill">Draft</span></h1>
+<div class="hero"><h1>Advice<span class="pill">Draft</span></h1>
 <p class="lead">Step 3 turns the outputs of assessment tools into scientific advice. This page sets out what each tool category produces, the figures and values scientists should present, and what to compile before a stock assessment discussion. Advice is only as good as the data and methods behind it, and data are not the only factor. The toolbox gives scientific advice, not management advice.</p>
 <div class="jump"><span class="label">On this page</span><a href="#limits">Data and other limits</a><a href="#map">Outputs map</a><a href="#compile">What to compile</a><a href="#present">Presenting advice</a><a href="#care">Caveats</a></div></div>
 
@@ -58,7 +58,7 @@ css:
 <li><b>Catchability and effort change over time.</b> Effort creep or changes in targeting can make an index misleading about abundance.</li>
 <li><b>Advice covers a defined stock and period.</b> It should not be extended to other areas, species, or years without evidence.</li>
 <li><b>Harvest strategy testing has its own caveats.</b> These are set out on the <a href="../mse/index.qmd">MSE</a> subtab.</li></ul>
-<div class="ms-next"><div><b>Next step</b><p>Where stocks have suitable data, MSE tests how harvest rules would perform before any is adopted.</p></div><a href="../mse/index.qmd">Go to MSE &rarr;</a><a class="b" href="../methods/index.qmd">Back to 2 Assessment methods</a></div></div>
+<div class="ms-next"><div><b>Next step</b><p>Where stocks have suitable data, MSE tests how harvest rules would perform before any is adopted.</p></div><a href="../mse/index.qmd">Go to MSE &rarr;</a><a class="b" href="../methods/index.qmd">Back to 2 Methods</a></div></div>
 </div>
 ```
 

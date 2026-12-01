@@ -39,3 +39,7 @@
 .tbx .mp-key i{display:inline-block;width:42px;height:18px;box-sizing:border-box;border-radius:5px;border:2px solid #1f6fb5}
 .tbx .mp-key i.p{border-style:dashed;border-color:#6b4fa0}
 .tbx .mp-key i.l{height:0;border:0;border-top:3.5px solid #b8540c;border-radius:0}
+
+.tbx.p-methods #figure{padding-left:var(--gut);padding-right:var(--gut)}
+.tbx.p-methods #figure>h2,.tbx.p-methods #figure>.sub{margin-left:0;margin-right:0}
+.tbx.p-sel code{font-family:inherit;font-size:inherit;background:none;border:0;color:inherit;padding:0;white-space:normal}

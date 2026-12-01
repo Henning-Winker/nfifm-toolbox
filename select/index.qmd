@@ -34,8 +34,8 @@ css:
 </div>
 <div class="how">
 <div class="hs"><span class="hn" style="background:#4db3e6">1</span><div><b>Users answer</b><span>Seventeen questions in four groups, with defaults pre-selected so results appear straight away.</span></div></div>
-<div class="hs"><span class="hn" style="background:#2b8ac7">2</span><div><b>Requirements are checked</b><span>Each method's data needs, recorded in <code>methods.csv</code>, are compared with the answers.</span></div></div>
-<div class="hs"><span class="hn" style="background:#1d7a94">3</span><div><b>Rules are matched</b><span>Misuse rules in <code>misuse_rules.csv</code> raise cautions or stops, so contributors can add a rule without touching code.</span></div></div>
+<div class="hs"><span class="hn" style="background:#2b8ac7">2</span><div><b>Requirements are checked</b><span>Each method's data needs, recorded in methods.csv, are compared with the answers.</span></div></div>
+<div class="hs"><span class="hn" style="background:#1d7a94">3</span><div><b>Rules are matched</b><span>Misuse rules in misuse_rules.csv raise cautions or stops, so contributors can add a rule without touching code.</span></div></div>
 <div class="hs"><span class="hn" style="background:#2a9a84">4</span><div><b>Results are ranked</b><span>Usable methods first, model-based before indicators, then by how much of the available data each one uses.</span></div></div>
 </div>
 </div>

@@ -28,13 +28,11 @@ website:
     type: overlay
   navbar:
     left:
-      - text: "Start here"
-        href: index.qmd
       - text: "1 Data preparation"
         href: data-tools/index.qmd
-      - text: "2 Assessment methods"
+      - text: "2 Methods"
         href: methods/index.qmd
-      - text: "3 Advice"
+      - text: "3 Advice and MSE"
         href: advice/index.qmd
       - text: "Data simulation"
         href: simulation/index.qmd
