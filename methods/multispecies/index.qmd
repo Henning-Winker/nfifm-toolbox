@@ -3,7 +3,9 @@ title: "Multispecies and mixed fisheries"
 subtitle: "Workstream 1: multispecies MSY, gear interactions and effort allocation"
 ---
 
-Many fisheries in the programme's regions are multispecies trawl and multigear fisheries, where single-stock reference points cannot all be achieved at once. This branch collects methods for multispecies MSY and mixed approaches, gear interactions, and effort allocation and fleet capacity.
+Many fisheries in the programme's regions are multispecies trawl and multigear fisheries, where single-stock reference points cannot all be achieved at once. This branch collects tools for multispecies MSY and mixed approaches, gear interactions, and effort allocation and fleet capacity.
+
+The toolbox has no multispecies assessment tool yet, so these are **harvest strategy evaluation** tools, not assessment methods, and the [method selector](../../select/index.qmd) does not offer them. The main stocks are first assessed one by one with single-stock methods; the tools below then evaluate joint reference points and effort or closure rules for the fishery as a whole.
 
 | Tool | Purpose | Status |
 |---|---|---|

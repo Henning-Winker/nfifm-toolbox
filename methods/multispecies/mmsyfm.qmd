@@ -22,6 +22,7 @@ method_attributes("mmsyfm")
 | Field | Entry |
 |---|---|
 | **Family / class** | Multispecies and mixed fisheries → multispecies MSY and harvest strategies |
+| **Place in the toolbox** | Harvest strategy evaluation (step 3), not assessment: it takes productivity and status from single-stock assessments of the main stocks, so it is not offered by the [method selector](../../select/index.qmd). |
 | **Method name** | mmsyFM, multispecies MSY fleet model (R + Shiny): [Henning-Winker/mmsyFM](https://github.com/Henning-Winker/mmsyFM) · [documentation](https://henning-winker.github.io/mmsyFM/) |
 | **Short description** | Simulates mixed fisheries in which fleet segments allocate fishing days across métiers by expected profit, on Schaefer stocks with seasonal availability. Finds the multispecies MSY with a safeguard for every stock and tunes and tests effort- and closure-based harvest strategies under uncertainty. |
 | **Main outputs** | Equilibrium effort by segment and métier; yield curves (shared q, profit-blind and profit-seeking fleets, closures); safeguarded MMSY for yield, revenue, profit or one stock; harvest-strategy comparisons with projections, trade-offs and colour-coded decision tables. |

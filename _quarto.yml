@@ -89,10 +89,6 @@ website:
               - methods/empirical/psa.qmd
               - methods/empirical/fpi.qmd
           - methods/age-structured/age-structured.qmd
-          - section: "Multispecies"
-            contents:
-              - methods/multispecies/index.qmd
-              - methods/multispecies/mmsyfm.qmd
       - section: "Data preparation and tools"
         contents:
           - data-tools/index.qmd
@@ -106,6 +102,10 @@ website:
           - advice/flref.qmd
           - advice/mse.qmd
           - advice/fpat.qmd
+          - section: "Multispecies and mixed fisheries"
+            contents:
+              - methods/multispecies/index.qmd
+              - methods/multispecies/mmsyfm.qmd
       - section: "Guidance"
         contents:
           - guidance/misuse.qmd
