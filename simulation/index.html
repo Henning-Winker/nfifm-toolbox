@@ -282,7 +282,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../advice/index.html"> 
-<span class="menu-text">3 Advice and MSE</span></a>
+<span class="menu-text">3 Advice and harvest strategies</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="../simulation/index.html" aria-current="page"> 
@@ -360,19 +360,19 @@ ul.task-list li input[type="checkbox"] {
 <div class="col" style="--c:#0f766e"><h3 class="anchored">Testing methods</h3><ul>
 <li>Users can run several methods on one simulated dataset and see which recovers the true status.</li>
 <li>Users can test how a method behaves when a data problem is present, such as effort creep or a missing season.</li>
-<li>Users can build an operating model for MSE, to test how a harvest rule performs.</li></ul></div></div></div>
+<li>Users can build an operating model for harvest strategy evaluation, to test how a harvest rule performs in closed-loop simulation.</li></ul></div></div></div>
 
 <div class="band" id="steps"><h2 class="anchored">Where simulated data enter the steps</h2>
 <p class="sub">Simulation is not a numbered step. Its output can enter the workflow at any point, as the dotted arrows on the Start here figure show.</p>
 <div class="bg">
 <a class="br" href="../data-tools/index.html"><span class="bs">Practise cleaning</span><span class="ba">→</span><span class="bd"><b>1 Data preparation</b>Users practise exploring and cleaning data that contain planted problems, then check their findings against the answer key.</span></a>
 <a class="br" href="../methods/index.html"><span class="bs">Test methods</span><span class="ba">→</span><span class="bd"><b>2 Methods</b>Users run several methods on data with a known truth and compare how closely each recovers true stock status.</span></a>
-<a class="br" href="../mse/index.html"><span class="bs">Condition an MSE</span><span class="ba">→</span><span class="bd"><b>3 Advice and MSE › MSE</b>Simulated data can condition an operating model, either to practise MSE or to test how a rule performs.</span></a>
+<a class="br" href="../mse/index.html"><span class="bs">Condition an operating model</span><span class="ba">→</span><span class="bd"><b>3 Advice and harvest strategies › Harvest strategy evaluation</b>Simulated data can condition an operating model, either to practise closed-loop simulation or to test how a rule performs.</span></a>
 </div></div>
 
 <div class="band tint" id="tools"><h2 class="anchored">Tools</h2>
-<p class="sub">Both tools produce simulated data, and each lists the data it needs, what it produces, and the resources available. Items marked as to be added are still being completed.</p>
-<div class="ms-gh" style="--c:#b8540c"><h3 class="anchored">Data simulation tools</h3></div><div class="ms-tg"><div class="ms-tc" style="--c:#b8540c"><div class="tn">FLOSS<span>Shiny app</span></div><p>Simulates fisheries whose true dynamics are known, for one or more species and fleets, and samples observer-style data from them, with data problems planted on request. FLOSS is standalone, so its output can feed any other tool.</p><dl><dt>Data</dt><dd>Fishery, species, and operating model settings</dd><dt>Output</dt><dd>Simulated catch, effort, CPUE, survey, length, and biological data, with the true stock status</dd></dl><div class="rs"><b>Available resources</b><ul><li><span class="off">Shiny app</span></li><li><span class="off">Manual</span></li><li><span class="off">Training materials</span></li><li><a href="https://github.com/Henning-Winker/FLOSS">Code on GitHub</a></li></ul></div></div><div class="ms-tc pl" style="--c:#b8540c"><div class="tn">casimir<span>Planned</span></div><p>A second simulation tool. Details are to follow.</p><dl><dt>Data</dt><dd>To be confirmed</dd><dt>Output</dt><dd>Simulated data</dd></dl></div></div></div>
+<p class="sub">Both tools simulate a fishery with a known truth. FLOSS samples biological and length data at sea, casimir samples catch and effort at landing sites. Both tools produce simulated data, and each lists the data it needs, what it produces, and the resources available. Items marked as to be added are still being completed.</p>
+<div class="ms-gh" style="--c:#b8540c"><h3 class="anchored">Data simulation tools</h3></div><div class="ms-tg"><div class="ms-tc" style="--c:#b8540c"><div class="tn">FLOSS<span>Shiny app</span></div><p>Simulates fisheries whose true dynamics are known, for one or more species and fleets, and samples observer-style data from them, with data problems planted on request. FLOSS is standalone, so its output can feed any other tool.</p><dl><dt>Data</dt><dd>Fishery, species, and operating model settings</dd><dt>Output</dt><dd>Simulated catch, effort, CPUE, survey, length, and biological data, with the true stock status</dd></dl><div class="rs"><b>Available resources</b><ul><li><span class="off">Shiny app</span></li><li><span class="off">Manual</span></li><li><span class="off">Training materials</span></li><li><a href="https://github.com/Henning-Winker/FLOSS">Code on GitHub</a></li></ul></div></div><div class="ms-tc" style="--c:#b8540c"><div class="tn">casimir<span>Shiny app, prototype</span></div><p>Simulates an island fishery with landing sites, fleets and a known true catch (Island X), then runs a catch assessment survey on it: design, sample, raise to total catch and effort, and repeat the survey many times (Spin x1000) to measure bias, precision and the cost of each design. Planted field problems, such as sampling only the easy sites or an out-of-date frame survey, show how each biases the totals. Its main home is step 1, under data collection.</p><dl><dt>Data</dt><dd>Island and fleet settings, survey design and budget in field hours</dd><dt>Output</dt><dd>Field forms, catch and effort estimates by species with SE and CV, a five-year survey series, and a long table of estimates against the truth</dd></dl><div class="rs"><b>Available resources</b><ul><li><a href="https://henning-winker.github.io/casimir/">Project page and guides</a></li><li><a href="https://henning-winker.github.io/casimir/articles/casimir-03-teaching.html">Teaching cards</a></li><li><a href="../data-tools/index.html">Step 1 tool card</a></li><li><a href="https://github.com/Henning-Winker/casimir">Code on GitHub</a></li></ul></div></div></div></div>
 
 <div class="band" id="care"><h2 class="anchored">Use with care</h2>
 <ul class="ms-care">

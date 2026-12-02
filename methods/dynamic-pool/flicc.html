@@ -347,7 +347,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../advice/index.html"> 
-<span class="menu-text">3 Advice and MSE</span></a>
+<span class="menu-text">3 Advice and harvest strategies</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../simulation/index.html"> 
@@ -675,7 +675,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Advice and MSE</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Advice and harvest strategies</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -930,7 +930,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><strong>Typical use case</strong></td>
-<td>Length-frequency data by gear and year with life-history information and no reliable index or age data; multi-gear fisheries with asymptotic and dome-shaped selectivity; estimation model in an FLR MSE.</td>
+<td>Length-frequency data by gear and year with life-history information and no reliable index or age data; multi-gear fisheries with asymptotic and dome-shaped selectivity; estimation model in closed-loop simulation with FLR msE.</td>
 </tr>
 </tbody>
 </table>
@@ -976,7 +976,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The complete <a href="../../resources/guides/FLicc_user_guide.html">FLicc user guide</a> (H. Winker, FAO-NFI, October 2026) covers the assessment step by step (Part I), the technical options (Part II) and use in MSE (Part III).</p>
+<p>The complete <a href="../../resources/guides/FLicc_user_guide.html">FLicc user guide</a> (H. Winker, FAO-NFI, October 2026) covers the assessment step by step (Part I), the technical options (Part II) and use in closed-loop simulation (Part III).</p>
 </div>
 </div>
 </section>
@@ -1078,7 +1078,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><strong>Software / tools</strong></td>
-<td>R package <code>FLicc</code> (<a href="https://github.com/henning-winker/FLicc">henning-winker/FLicc</a>); depends on <code>FLCore</code>, <code>ggplotFL</code>, <code>TMB</code>. MSE: <code>flicc.sa()</code>, <code>lbi.hcr()</code>, <code>rfb.flicc.hcr()</code>.</td>
+<td>R package <code>FLicc</code> (<a href="https://github.com/henning-winker/FLicc">henning-winker/FLicc</a>); depends on <code>FLCore</code>, <code>ggplotFL</code>, <code>TMB</code>. Closed-loop simulation: <code>flicc.sa()</code>, <code>lbi.hcr()</code>, <code>rfb.flicc.hcr()</code>.</td>
 </tr>
 <tr class="even">
 <td><strong>Implementation notes</strong></td>
@@ -1275,7 +1275,7 @@ window.Quarto = {
 <td>SPR at the year’s F; <code>s</code> for <span class="math inline">\(B/B_{tgt}\)</span> under Beverton–Holt; <code>plot_LBAdvice(flicc2FLStockR(fit))</code></td>
 </tr>
 <tr class="odd">
-<td>MSE</td>
+<td>Closed-loop simulation</td>
 <td>Fixed <code>sigmaF</code>, absolute tail cut, <code>se = FALSE</code>; tune with the HCR</td>
 </tr>
 </tbody>
@@ -1325,7 +1325,7 @@ window.Quarto = {
 <li><strong>Caution:</strong> when <em>length = some</em>: Check sample size per gear-year: fewer than about 50 fish or 10 length bins is a red flag. Pool or drop poorly sampled years.</li>
 <li><strong>Caution:</strong> when <em>goal = catch advice</em>: Length-based per-recruit methods give status relative to F reference points, not biomass or catch levels. Catch advice needs an additional step (e.g.&nbsp;an indicator-based HCR).</li>
 <li><strong>Caution:</strong> when <em>species = mixed</em>: Single-stock per-recruit reference points ignore technical interactions between species caught together.</li>
-<li><strong>Caution:</strong> when <em>goal = HCR testing</em>: An assessment fit alone does not test a harvest control rule. Use the assessment as the estimation model in an MSE (see FLR mse).</li>
+<li><strong>Caution:</strong> when <em>goal = HCR testing</em>: An assessment fit alone does not test a harvest control rule. Use the assessment as the estimation model in closed-loop simulation with feedback control (harvest strategy evaluation; see FLR mse).</li>
 <li><strong>Caution:</strong> when <em>goal = management options</em>: An assessment fit alone does not compare management options. Use it to condition an operating model and compare options in simulation (FPAT App for screening, FLR mse for HCR testing).</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
@@ -1361,7 +1361,7 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><strong>Advice suitability</strong></td>
-<td>Status relative to <span class="math inline">\(F_{SPR}\)</span>; indicator-based HCRs; estimation model in MSE (<code>flicc.sa()</code>).</td>
+<td>Status relative to <span class="math inline">\(F_{SPR}\)</span>; indicator-based HCRs; estimation model in harvest strategy evaluation (<code>flicc.sa()</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -2027,7 +2027,7 @@ window.Quarto = {
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Method name** <span class="pp">|</span> FLicc (R/FLR/TMB): length-interval catch curves <span class="pp">|</span></span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Short description** <span class="pp">|</span> Equilibrium length-interval catch curve that explains the length composition of the catch by growth, natural mortality, fishing mortality and gear selectivity, integrated over length bins. LBSPR, LBB and fishblicc are each a configuration of FLicc. <span class="pp">|</span></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Main outputs** <span class="pp">|</span> SPR by year with CI, $F_{SPR}$ reference points, exploitable potential ratio (EPR, the LBB $B/B_0$), steepness-corrected $B/B_{tgt}$, selectivity by gear, length-based indicators (LBIspr, LBImean), yield/SPR contours over selectivity and F. <span class="pp">|</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Typical use case** <span class="pp">|</span> Length-frequency data by gear and year with life-history information and no reliable index or age data; multi-gear fisheries with asymptotic and dome-shaped selectivity; estimation model in an FLR MSE. <span class="pp">|</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Typical use case** <span class="pp">|</span> Length-frequency data by gear and year with life-history information and no reliable index or age data; multi-gear fisheries with asymptotic and dome-shaped selectivity; estimation model in closed-loop simulation with FLR msE. <span class="pp">|</span></span>
 <span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>FLicc brings the main lines of length-based per-recruit assessment into one framework, built on FLR and fitted with TMB:</span>
 <span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
@@ -2042,7 +2042,7 @@ window.Quarto = {
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
 <span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="fu">## Full documentation</span></span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>The complete <span class="co">[</span><span class="ot">FLicc user guide</span><span class="co">](../../resources/guides/FLicc_user_guide.html)</span> (H. Winker, FAO-NFI, October 2026) covers the assessment step by step (Part I), the technical options (Part II) and use in MSE (Part III).</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>The complete <span class="co">[</span><span class="ot">FLicc user guide</span><span class="co">](../../resources/guides/FLicc_user_guide.html)</span> (H. Winker, FAO-NFI, October 2026) covers the assessment step by step (Part I), the technical options (Part II) and use in closed-loop simulation (Part III).</span>
 <span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
@@ -2102,7 +2102,7 @@ window.Quarto = {
 <span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Entry <span class="pp">|</span></span>
 <span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> R package <span class="in">`FLicc`</span> (<span class="co">[</span><span class="ot">henning-winker/FLicc</span><span class="co">](https://github.com/henning-winker/FLicc)</span>); depends on <span class="in">`FLCore`</span>, <span class="in">`ggplotFL`</span>, <span class="in">`TMB`</span>. MSE: <span class="in">`flicc.sa()`</span>, <span class="in">`lbi.hcr()`</span>, <span class="in">`rfb.flicc.hcr()`</span>. <span class="pp">|</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> R package <span class="in">`FLicc`</span> (<span class="co">[</span><span class="ot">henning-winker/FLicc</span><span class="co">](https://github.com/henning-winker/FLicc)</span>); depends on <span class="in">`FLCore`</span>, <span class="in">`ggplotFL`</span>, <span class="in">`TMB`</span>. Closed-loop simulation: <span class="in">`flicc.sa()`</span>, <span class="in">`lbi.hcr()`</span>, <span class="in">`rfb.flicc.hcr()`</span>. <span class="pp">|</span></span>
 <span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Implementation notes** <span class="pp">|</span> Default: <span class="in">`pop_model = "gtg"`</span>, <span class="in">`obs_model = "dm"`</span>, <span class="in">`dm_theta = "saturating"`</span>, all years fitted jointly. <span class="in">`pop_model = "gamma"`</span> + <span class="in">`obs_model = "nb"`</span> reproduces fishblicc; <span class="in">`lbb_flicc()`</span> reproduces LBB. <span class="pp">|</span></span>
 <span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Key parameters** <span class="pp">|</span> F by year (random walk, <span class="in">`sigmaF`</span>), selectivity parameters per gear, Dirichlet-multinomial precision; fixed $L_\infty$, CVL, $M$, $k$. <span class="pp">|</span></span>
 <span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Priors / fixed inputs** <span class="pp">|</span> Growth ($L_\infty$, CVL) and M fixed by default; optional priors (<span class="in">`linf.sd`</span>); <span class="in">`sigmaF`</span> fixed at 0.3 by default. <span class="pp">|</span></span>
@@ -2148,7 +2148,7 @@ window.Quarto = {
 <span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Tail <span class="pp">|</span> <span class="in">`tail_cut`</span> at about 0.80–0.85 × $L_\infty$, as a length <span class="pp">|</span></span>
 <span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Missing data <span class="pp">|</span> Keep zeros, rely on the random walk <span class="pp">|</span></span>
 <span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Status <span class="pp">|</span> SPR at the year's F; <span class="in">`s`</span> for $B/B_{tgt}$ under Beverton–Holt; <span class="in">`plot_LBAdvice(flicc2FLStockR(fit))`</span> <span class="pp">|</span></span>
-<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> MSE <span class="pp">|</span> Fixed <span class="in">`sigmaF`</span>, absolute tail cut, <span class="in">`se = FALSE`</span>; tune with the HCR <span class="pp">|</span></span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Closed-loop simulation <span class="pp">|</span> Fixed <span class="in">`sigmaF`</span>, absolute tail cut, <span class="in">`se = FALSE`</span>; tune with the HCR <span class="pp">|</span></span>
 <span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>See also the general <span class="co">[</span><span class="ot">diagnostics</span><span class="co">](../../guidance/diagnostics.qmd)</span> and <span class="co">[</span><span class="ot">sensitivity</span><span class="co">](../../guidance/sensitivity.qmd)</span> guidance.</span>
 <span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a></span>
@@ -2194,7 +2194,7 @@ window.Quarto = {
 <span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Do not use when** <span class="pp">|</span> Length samples are not representative of the catch; $L_\infty$ is inconsistent with the largest fish; strong recruitment pulses dominate the compositions and are read as F. <span class="pp">|</span></span>
 <span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Common misuses** <span class="pp">|</span> Unsupported dome-shaped selectivity that inflates SPR; using raw counts in the thousands with a multinomial likelihood; treating equilibrium SPR as current status during rebuilding. <span class="pp">|</span></span>
 <span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Pre-use checklist** <span class="pp">|</span> The 10 FLicc checks (sample size, consistency, largest fish vs $L_\infty$, catch curves, life history, selectivity, convergence, fit, retrospective, indicators). <span class="pp">|</span></span>
-<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Advice suitability** <span class="pp">|</span> Status relative to $F_{SPR}$; indicator-based HCRs; estimation model in MSE (<span class="in">`flicc.sa()`</span>). <span class="pp">|</span></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Advice suitability** <span class="pp">|</span> Status relative to $F_{SPR}$; indicator-based HCRs; estimation model in harvest strategy evaluation (<span class="in">`flicc.sa()`</span>). <span class="pp">|</span></span>
 <span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a><span class="fu">## Case studies and references {#case-studies-and-references}</span></span>
 <span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a></span>

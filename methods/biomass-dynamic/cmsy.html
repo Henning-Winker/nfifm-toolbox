@@ -347,7 +347,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../advice/index.html"> 
-<span class="menu-text">3 Advice and MSE</span></a>
+<span class="menu-text">3 Advice and harvest strategies</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../simulation/index.html"> 
@@ -675,7 +675,7 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-8-label">Advice and MSE</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Advice and harvest strategies</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
@@ -1173,7 +1173,7 @@ window.Quarto = {
 <li><strong>Do not use:</strong> when <em>catch = incomplete</em>: Catch-only methods assume the catch series is complete. Under-reported or missing catches bias productivity and depletion directly.</li>
 <li><strong>Caution:</strong> when <em>goal = catch advice</em>: Catch-only status is driven largely by priors on depletion and resilience. It should not be the sole basis for catch advice.</li>
 <li><strong>Caution:</strong> when <em>lifehistory = short-lived</em>: Short-lived, recruitment-driven stocks fluctuate strongly; catch-only depletion priors are rarely informative for them.</li>
-<li><strong>Caution:</strong> when <em>goal = HCR testing</em>: An assessment fit alone does not test a harvest control rule. Use the assessment as the estimation model in an MSE (see FLR mse).</li>
+<li><strong>Caution:</strong> when <em>goal = HCR testing</em>: An assessment fit alone does not test a harvest control rule. Use the assessment as the estimation model in closed-loop simulation with feedback control (harvest strategy evaluation; see FLR mse).</li>
 <li><strong>Do not use:</strong> when <em>catch_pattern = short</em>: Catch-only methods need at least about 20 years of catch covering development, peak and decline; shorter or flat series contain too little information on productivity (Gutierrez and Kleisner, 2018).</li>
 <li><strong>Do not use:</strong> when <em>catch_pattern = increasing</em>: In a developing fishery with still-increasing catches the peak has not been reached, so carrying capacity cannot be bounded from the catch.</li>
 <li><strong>Do not use:</strong> when <em>catch_pattern = light</em>: Lightly exploited stocks: the catch series carries almost no information on productivity.</li>
@@ -1198,7 +1198,7 @@ window.Quarto = {
 <li><strong>Caution:</strong> when <em>index_length = short</em>: A short index relative to the catch history weakly identifies depletion and productivity. Use informative priors and test initial-depletion sensitivity.</li>
 <li><strong>Caution:</strong> when <em>index_type = commercial</em>: Commercial CPUE may be hyperstable or affected by changing targeting. Standardise it (see cpueTargeting) before use.</li>
 <li><strong>Caution:</strong> when <em>species = mixed</em>: Single-species production models ignore technical interactions; reference points may not be jointly achievable in mixed fisheries.</li>
-<li><strong>Caution:</strong> when <em>goal = HCR testing</em>: An assessment fit alone does not test a harvest control rule. Use the assessment as the estimation model in an MSE (see FLR mse).</li>
+<li><strong>Caution:</strong> when <em>goal = HCR testing</em>: An assessment fit alone does not test a harvest control rule. Use the assessment as the estimation model in closed-loop simulation with feedback control (harvest strategy evaluation; see FLR mse).</li>
 <li><strong>Caution:</strong> when <em>catch_pattern = increasing</em>: With catches still increasing and little contrast, productivity and depletion are weakly identified; rely on the index and informative priors, and test initial depletion.</li>
 <li><strong>Caution:</strong> when <em>index_behaviour = hyperstable</em>: A hyperstable index (catch rates stay high while the stock declines, e.g.&nbsp;aggregating species or targeting on hotspots) hides depletion. Standardise for targeting (cpueTargeting) and run a hyperstability sensitivity, or down-weight the index.</li>
 <li><strong>Caution:</strong> when <em>index_behaviour = hyperdepletion</em>: A hyperdepleting index exaggerates declines and gives pessimistic status. Check spatial coverage and gear changes, and run a sensitivity with a non-linear index–biomass relationship.</li>
