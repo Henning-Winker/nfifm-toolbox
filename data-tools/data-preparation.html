@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-497586e0d2c03a13d3eeeb5726b27947.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-497586e0d2c03a13d3eeeb5726b27947.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-757d10af6ff715a99c46a0941ba45002.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-0d92cbbb03ce6491c7726e12373bf1ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-757d10af6ff715a99c46a0941ba45002.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -580,6 +580,12 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../methods/empirical/jara2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">JARA2: trend analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../methods/empirical/lbi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Length-based indicators (LBI)</span></a>
   </div>
@@ -640,12 +646,6 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../data-tools/fishualizer.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">FishualizeR</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../data-tools/jara.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">JARA2</span></a>
   </div>
 </li>
       </ul>
@@ -784,6 +784,12 @@ window.Quarto = {
  <span class="menu-text">FLicc user guide</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/guides/FLOSS_to_FLicc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">From FLOSS to FLicc (walkthrough)</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -804,7 +810,10 @@ window.Quarto = {
   <ul>
   <li><a href="#checks-that-most-often-change-the-assessment" id="toc-checks-that-most-often-change-the-assessment" class="nav-link active" data-scroll-target="#checks-that-most-often-change-the-assessment">Checks that most often change the assessment</a></li>
   <li><a href="#socio-economic-and-management-data-fao-tp-737" id="toc-socio-economic-and-management-data-fao-tp-737" class="nav-link" data-scroll-target="#socio-economic-and-management-data-fao-tp-737">Socio-economic and management data (FAO TP 737)</a></li>
-  <li><a href="#method-data-templates" id="toc-method-data-templates" class="nav-link" data-scroll-target="#method-data-templates">Method data templates</a></li>
+  <li><a href="#method-data-templates" id="toc-method-data-templates" class="nav-link" data-scroll-target="#method-data-templates">Method data templates</a>
+  <ul class="collapse">
+  <li><a href="#readers-and-converters" id="toc-readers-and-converters" class="nav-link" data-scroll-target="#readers-and-converters">Readers and converters</a></li>
+  </ul></li>
   <li><a href="#reference" id="toc-reference" class="nav-link" data-scroll-target="#reference">Reference</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/edit/main/data-tools/data-preparation.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/blob/main/data-tools/data-preparation.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
@@ -880,8 +889,8 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><strong>6. Data-type tools</strong></td>
-<td>Standardise CPUE, combine indices, prepare length compositions by gear and year.</td>
-<td><a href="../data-tools/cpuetargeting.html">cpueTargeting</a>, <a href="../data-tools/jara.html">JARA2</a>, <a href="../data-tools/fishualizer.html">FishualizeR</a></td>
+<td>Standardise CPUE, prepare length compositions by gear and year, and put each dataset into the method templates; simulated data in the same formats for practice. Indices are combined at the start of step 2 (JABBA3, JARA2).</td>
+<td><a href="../data-tools/cpuetargeting.html">cpueTargeting</a>, <a href="../data-tools/fishualizer.html">FishualizeR</a>, <a href="../simulation/index.html">FLOSS</a></td>
 <td>Standardised index with SE; length compositions; joint index</td>
 </tr>
 </tbody>
@@ -916,31 +925,115 @@ window.Quarto = {
 <tr class="odd">
 <td><a href="../data/templates/length_long.csv"><code>length_long.csv</code></a></td>
 <td>FLicc, LBSPR, LBB, fishblicc</td>
-<td><code>len</code> (bin lower bound), <code>year</code>, <code>data</code> (count), <code>qname</code> (gear)</td>
+<td><code>gear</code>, <code>year</code>, <code>len</code> (lower class limit in cm), <code>n</code> (count); optional <code>sex</code> (F, M, U). One species per file.</td>
 </tr>
 <tr class="even">
-<td><a href="../data/templates/catch_index.csv"><code>catch_index.csv</code></a></td>
-<td>SPiCT, JABBA, BSM</td>
-<td><code>year</code>, <code>catch</code>, <code>index_1</code>, <code>se_1</code> (add <code>index_2</code>, <code>se_2</code> …)</td>
+<td><a href="../data/templates/alk_long.csv"><code>alk_long.csv</code></a></td>
+<td>FLicc (growth from age-length keys)</td>
+<td><code>gear</code>, <code>year</code>, <code>age</code>, <code>len</code> (cm), <code>n</code>; or one row per fish with <code>age</code> empty for unaged fish; optional <code>sex</code></td>
 </tr>
 <tr class="odd">
+<td><a href="../data/templates/catch_index.csv"><code>catch_index.csv</code></a></td>
+<td>JABBA3, SPiCT, BSM</td>
+<td><code>year</code>, <code>catch</code>, <code>index_1</code>, <code>se_1</code> (add <code>index_2</code>, <code>se_2</code> …)</td>
+</tr>
+<tr class="even">
 <td><a href="../data/templates/logbook_long.csv"><code>logbook_long.csv</code></a></td>
 <td>cpueTargeting</td>
 <td><code>trip</code>, <code>vessel</code>, <code>year</code>, <code>month</code>, <code>lat</code>, <code>lon</code>, <code>effort</code>, <code>species</code>, <code>catch</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="https://github.com/Blue-Matter/FPAT/tree/master/inst/shiny_apps/FPAT/Data">FPAT workbook</a> (Excel, external)</td>
 <td>FPAT App, FPI</td>
 <td>Sheets “Fishery Data” (metadata, biology, selectivity, time series, CAA, CAL, reference points) and “FPAT App Questions”; FPI and governance scoresheets</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="../data/templates/life_history.csv"><code>life_history.csv</code></a></td>
 <td>All length-based and per-recruit methods</td>
 <td><code>parameter</code>, <code>value</code>, <code>sd</code>, <code>sex</code>, <code>area</code>, <code>source</code></td>
 </tr>
 </tbody>
 </table>
+<section id="readers-and-converters" class="level3">
+<h3 class="anchored" data-anchor-id="readers-and-converters">Readers and converters</h3>
+<p>Two routes now have common readers, so real and simulated data go into the methods the same way: catch, indices and effort into JABBA3, and length and age data into FLicc. FLOSS writes simulated data straight into both.</p>
+<p><strong>Catch, indices and effort → JABBA3</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Package</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>jb3_data()</code></td>
+<td>JABBA3</td>
+<td>Collects catch (<code>FLQuant</code>, <code>FLQuants</code> by fleet, or a table of year and catch) and indices (<code>FLIndices</code> with the log-scale SE in <code>index.var</code>, or tables of index and SE by year), plus auxiliary series such as effort, into the assessment data object.</td>
+</tr>
+<tr class="even">
+<td><code>jb3_data_jabba()</code>, <code>jbdat2flr()</code>, <code>flr2jbdat()</code></td>
+<td>JABBA3</td>
+<td>Read classic JABBA input tables, and convert between those tables and FLR objects.</td>
+</tr>
+<tr class="odd">
+<td><code>as_flr()</code></td>
+<td>FLOSS</td>
+<td>Returns, for one species and dataset, catch by fleet, <code>FLIndices</code> for the fleet CPUE and survey with SEs from the sampling CV, and effort by fleet: <code>jb3_data(f$catch, f$indices, auxiliary = f$effort)</code>. Also writes <code>floss_flr.rds</code> with <code>export_data()</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Length frequencies, age-length keys and life history → FLicc</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Package</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>lfd_flicc()</code></td>
+<td>FLicc</td>
+<td>Reads length frequencies from a CSV file, a long or wide table, <code>FLQuants</code> or LBSPR objects. Accepts <code>qname</code>, <code>fleet</code> or <code>source</code> for the gear and <code>data</code>, <code>count</code> or <code>freq</code> for the counts; converts mm to cm; sums extra columns such as season; stops when several species are pooled; flags survey gears; checks lengths against <span class="math inline">\(L_\infty\)</span>.</td>
+</tr>
+<tr class="even">
+<td><code>lhpar_flicc()</code></td>
+<td>FLicc</td>
+<td>Reads life history (FLOSS <code>lhpars.csv</code>, generic tables, LBSPR <code>LB_pars</code>) into an <code>FLPar</code>, with the length-weight <code>a</code> in kg.</td>
+</tr>
+<tr class="odd">
+<td><code>alk_flicc()</code></td>
+<td>FLicc</td>
+<td>Reads age-length keys from per-fish tables, count tables, <code>FLPar</code> or <code>FLPars</code> by year, and lists by sex.</td>
+</tr>
+<tr class="even">
+<td><code>raise_lfd()</code>, <code>lbspr_flicc()</code></td>
+<td>FLicc</td>
+<td>Raise samples to the catch by gear; convert LBSPR inputs and settings.</td>
+</tr>
+<tr class="odd">
+<td><code>write_flicc()</code>, <code>flicc_inputs()</code></td>
+<td>FLOSS</td>
+<td>Write FLicc-ready files, one folder per species, or return them as tables or FLR objects.</td>
+</tr>
+</tbody>
+</table>
+<p>Walkthrough: <a href="../resources/guides/FLOSS_to_FLicc.html">From FLOSS to FLicc</a>, eleven steps from a simulated fishery to a fit, including age-length keys, raising, sexed data and LBSPR inputs. The JABBA3 route is available in the released packages. The FLicc readers are on the FLicc <code>floss-io</code> and FLOSS <code>flicc-io</code> branches and become available on R-universe once merged. Logbooks (cpueTargeting) are next.</p>
 <p><span class="todo">Templates are first drafts; method owners to confirm.</span></p>
+</section>
 </section>
 <section id="reference" class="level2">
 <h2 class="anchored" data-anchor-id="reference">Reference</h2>
@@ -1560,7 +1653,7 @@ window.Quarto = {
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **3. Database set-up and formats** <span class="pp">|</span> Organise data in long format, one record per observation, with validation rules and a log of every change. <span class="pp">|</span> Excel data validation; CSV <span class="pp">|</span> Inputs in the <span class="co">[</span><span class="ot">method templates</span><span class="co">](#method-data-templates)</span> <span class="pp">|</span></span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **4. Cleaning and outliers** <span class="pp">|</span> Clean text and categories (species names, gear codes, units), check numbers and dates, identify outliers (IQR, MAD, plots) and decide how to handle them, keeping "interesting" outliers that carry real signal. <span class="pp">|</span> Excel; <span class="co">[</span><span class="ot">FishualizeR</span><span class="co">](fishualizer.qmd)</span> <span class="pp">|</span> Corrected dataset plus change log <span class="pp">|</span></span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **5. Exploratory data analysis** <span class="pp">|</span> Data coverage over time and space; information content of length compositions (selectivity, sample size, representativeness); catch and effort trends; abundance indices (representativeness, short series versus exploitation history). <span class="pp">|</span> <span class="co">[</span><span class="ot">FishualizeR</span><span class="co">](fishualizer.qmd)</span> <span class="pp">|</span> Decisions on which years, gears and areas can be used <span class="pp">|</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **6. Data-type tools** <span class="pp">|</span> Standardise CPUE, combine indices, prepare length compositions by gear and year. <span class="pp">|</span> <span class="co">[</span><span class="ot">cpueTargeting</span><span class="co">](cpuetargeting.qmd)</span>, <span class="co">[</span><span class="ot">JARA2</span><span class="co">](jara.qmd)</span>, <span class="co">[</span><span class="ot">FishualizeR</span><span class="co">](fishualizer.qmd)</span> <span class="pp">|</span> Standardised index with SE; length compositions; joint index <span class="pp">|</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **6. Data-type tools** <span class="pp">|</span> Standardise CPUE, prepare length compositions by gear and year, and put each dataset into the method templates; simulated data in the same formats for practice. Indices are combined at the start of step 2 (JABBA3, JARA2). <span class="pp">|</span> <span class="co">[</span><span class="ot">cpueTargeting</span><span class="co">](cpuetargeting.qmd)</span>, <span class="co">[</span><span class="ot">FishualizeR</span><span class="co">](fishualizer.qmd)</span>, <span class="co">[</span><span class="ot">FLOSS</span><span class="co">](../simulation/index.qmd)</span> <span class="pp">|</span> Standardised index with SE; length compositions; joint index <span class="pp">|</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Checks that most often change the assessment</span></span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
@@ -1581,19 +1674,44 @@ window.Quarto = {
 <span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Template <span class="pp">|</span> For <span class="pp">|</span> Columns <span class="pp">|</span></span>
 <span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`length_long.csv`</span><span class="co">](../data/templates/length_long.csv)</span> <span class="pp">|</span> FLicc, LBSPR, LBB, fishblicc <span class="pp">|</span> <span class="in">`len`</span> (bin lower bound), <span class="in">`year`</span>, <span class="in">`data`</span> (count), <span class="in">`qname`</span> (gear) <span class="pp">|</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`catch_index.csv`</span><span class="co">](../data/templates/catch_index.csv)</span> <span class="pp">|</span> SPiCT, JABBA, BSM <span class="pp">|</span> <span class="in">`year`</span>, <span class="in">`catch`</span>, <span class="in">`index_1`</span>, <span class="in">`se_1`</span> (add <span class="in">`index_2`</span>, <span class="in">`se_2`</span> …) <span class="pp">|</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`logbook_long.csv`</span><span class="co">](../data/templates/logbook_long.csv)</span> <span class="pp">|</span> cpueTargeting <span class="pp">|</span> <span class="in">`trip`</span>, <span class="in">`vessel`</span>, <span class="in">`year`</span>, <span class="in">`month`</span>, <span class="in">`lat`</span>, <span class="in">`lon`</span>, <span class="in">`effort`</span>, <span class="in">`species`</span>, <span class="in">`catch`</span> <span class="pp">|</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">FPAT workbook</span><span class="co">](https://github.com/Blue-Matter/FPAT/tree/master/inst/shiny_apps/FPAT/Data)</span> (Excel, external) <span class="pp">|</span> FPAT App, FPI <span class="pp">|</span> Sheets "Fishery Data" (metadata, biology, selectivity, time series, CAA, CAL, reference points) and "FPAT App Questions"; FPI and governance scoresheets <span class="pp">|</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`life_history.csv`</span><span class="co">](../data/templates/life_history.csv)</span> <span class="pp">|</span> All length-based and per-recruit methods <span class="pp">|</span> <span class="in">`parameter`</span>, <span class="in">`value`</span>, <span class="in">`sd`</span>, <span class="in">`sex`</span>, <span class="in">`area`</span>, <span class="in">`source`</span> <span class="pp">|</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Templates are first drafts; method owners to confirm.</span><span class="co">]</span>{.todo}</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reference</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>Amoroso, R., Lomonico, S., Snouffer, B. &amp; Gutierrez, N.L. 2024. *Data preparation to inform assessment and management approaches in data-limited fisheries – A practical manual.* FAO Fisheries and Aquaculture Technical Paper 706. Rome, FAO. <span class="ot">&lt;https://doi.org/10.4060/cd0366en&gt;</span>. The Excel templates and mock datasets (<span class="in">`Mock_length_freq.csv`</span> and others) are distributed with the manual.</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>De Alessi, M., Anderson, C., Carruthers, T., Hordyk, A., Sock, F. &amp; Gutierrez, N.L. 2026. *The Fisheries Performance Assessment Toolkit (FPAT): a practical manual.* FAO Fisheries and Aquaculture Technical Paper 737. Rome, FAO (in press).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`length_long.csv`</span><span class="co">](../data/templates/length_long.csv)</span> <span class="pp">|</span> FLicc, LBSPR, LBB, fishblicc <span class="pp">|</span> <span class="in">`gear`</span>, <span class="in">`year`</span>, <span class="in">`len`</span> (lower class limit in cm), <span class="in">`n`</span> (count); optional <span class="in">`sex`</span> (F, M, U). One species per file. <span class="pp">|</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`alk_long.csv`</span><span class="co">](../data/templates/alk_long.csv)</span> <span class="pp">|</span> FLicc (growth from age-length keys) <span class="pp">|</span> <span class="in">`gear`</span>, <span class="in">`year`</span>, <span class="in">`age`</span>, <span class="in">`len`</span> (cm), <span class="in">`n`</span>; or one row per fish with <span class="in">`age`</span> empty for unaged fish; optional <span class="in">`sex`</span> <span class="pp">|</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`catch_index.csv`</span><span class="co">](../data/templates/catch_index.csv)</span> <span class="pp">|</span> JABBA3, SPiCT, BSM <span class="pp">|</span> <span class="in">`year`</span>, <span class="in">`catch`</span>, <span class="in">`index_1`</span>, <span class="in">`se_1`</span> (add <span class="in">`index_2`</span>, <span class="in">`se_2`</span> …) <span class="pp">|</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`logbook_long.csv`</span><span class="co">](../data/templates/logbook_long.csv)</span> <span class="pp">|</span> cpueTargeting <span class="pp">|</span> <span class="in">`trip`</span>, <span class="in">`vessel`</span>, <span class="in">`year`</span>, <span class="in">`month`</span>, <span class="in">`lat`</span>, <span class="in">`lon`</span>, <span class="in">`effort`</span>, <span class="in">`species`</span>, <span class="in">`catch`</span> <span class="pp">|</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">FPAT workbook</span><span class="co">](https://github.com/Blue-Matter/FPAT/tree/master/inst/shiny_apps/FPAT/Data)</span> (Excel, external) <span class="pp">|</span> FPAT App, FPI <span class="pp">|</span> Sheets "Fishery Data" (metadata, biology, selectivity, time series, CAA, CAL, reference points) and "FPAT App Questions"; FPI and governance scoresheets <span class="pp">|</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="co">[</span><span class="ot">`life_history.csv`</span><span class="co">](../data/templates/life_history.csv)</span> <span class="pp">|</span> All length-based and per-recruit methods <span class="pp">|</span> <span class="in">`parameter`</span>, <span class="in">`value`</span>, <span class="in">`sd`</span>, <span class="in">`sex`</span>, <span class="in">`area`</span>, <span class="in">`source`</span> <span class="pp">|</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="fu">### Readers and converters</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>Two routes now have common readers, so real and simulated data go into the methods the same way: catch, indices and effort into JABBA3, and length and age data into FLicc. FLOSS writes simulated data straight into both.</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>**Catch, indices and effort → JABBA3**</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Package <span class="pp">|</span> What it does <span class="pp">|</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`jb3_data()`</span> <span class="pp">|</span> JABBA3 <span class="pp">|</span> Collects catch (<span class="in">`FLQuant`</span>, <span class="in">`FLQuants`</span> by fleet, or a table of year and catch) and indices (<span class="in">`FLIndices`</span> with the log-scale SE in <span class="in">`index.var`</span>, or tables of index and SE by year), plus auxiliary series such as effort, into the assessment data object. <span class="pp">|</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`jb3_data_jabba()`</span>, <span class="in">`jbdat2flr()`</span>, <span class="in">`flr2jbdat()`</span> <span class="pp">|</span> JABBA3 <span class="pp">|</span> Read classic JABBA input tables, and convert between those tables and FLR objects. <span class="pp">|</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`as_flr()`</span> <span class="pp">|</span> FLOSS <span class="pp">|</span> Returns, for one species and dataset, catch by fleet, <span class="in">`FLIndices`</span> for the fleet CPUE and survey with SEs from the sampling CV, and effort by fleet: <span class="in">`jb3_data(f$catch, f$indices, auxiliary = f$effort)`</span>. Also writes <span class="in">`floss_flr.rds`</span> with <span class="in">`export_data()`</span>. <span class="pp">|</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>**Length frequencies, age-length keys and life history → FLicc**</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Function <span class="pp">|</span> Package <span class="pp">|</span> What it does <span class="pp">|</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`lfd_flicc()`</span> <span class="pp">|</span> FLicc <span class="pp">|</span> Reads length frequencies from a CSV file, a long or wide table, <span class="in">`FLQuants`</span> or LBSPR objects. Accepts <span class="in">`qname`</span>, <span class="in">`fleet`</span> or <span class="in">`source`</span> for the gear and <span class="in">`data`</span>, <span class="in">`count`</span> or <span class="in">`freq`</span> for the counts; converts mm to cm; sums extra columns such as season; stops when several species are pooled; flags survey gears; checks lengths against $L_\infty$. <span class="pp">|</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`lhpar_flicc()`</span> <span class="pp">|</span> FLicc <span class="pp">|</span> Reads life history (FLOSS <span class="in">`lhpars.csv`</span>, generic tables, LBSPR <span class="in">`LB_pars`</span>) into an <span class="in">`FLPar`</span>, with the length-weight <span class="in">`a`</span> in kg. <span class="pp">|</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`alk_flicc()`</span> <span class="pp">|</span> FLicc <span class="pp">|</span> Reads age-length keys from per-fish tables, count tables, <span class="in">`FLPar`</span> or <span class="in">`FLPars`</span> by year, and lists by sex. <span class="pp">|</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`raise_lfd()`</span>, <span class="in">`lbspr_flicc()`</span> <span class="pp">|</span> FLicc <span class="pp">|</span> Raise samples to the catch by gear; convert LBSPR inputs and settings. <span class="pp">|</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> <span class="in">`write_flicc()`</span>, <span class="in">`flicc_inputs()`</span> <span class="pp">|</span> FLOSS <span class="pp">|</span> Write FLicc-ready files, one folder per species, or return them as tables or FLR objects. <span class="pp">|</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>Walkthrough: <span class="co">[</span><span class="ot">From FLOSS to FLicc</span><span class="co">](../resources/guides/FLOSS_to_FLicc.html)</span>, eleven steps from a simulated fishery to a fit, including age-length keys, raising, sexed data and LBSPR inputs. The JABBA3 route is available in the released packages. The FLicc readers are on the FLicc <span class="in">`floss-io`</span> and FLOSS <span class="in">`flicc-io`</span> branches and become available on R-universe once merged. Logbooks (cpueTargeting) are next.</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Templates are first drafts; method owners to confirm.</span><span class="co">]</span>{.todo}</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="fu">## Reference</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>Amoroso, R., Lomonico, S., Snouffer, B. &amp; Gutierrez, N.L. 2024. *Data preparation to inform assessment and management approaches in data-limited fisheries – A practical manual.* FAO Fisheries and Aquaculture Technical Paper 706. Rome, FAO. <span class="ot">&lt;https://doi.org/10.4060/cd0366en&gt;</span>. The Excel templates and mock datasets (<span class="in">`Mock_length_freq.csv`</span> and others) are distributed with the manual.</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>De Alessi, M., Anderson, C., Carruthers, T., Hordyk, A., Sock, F. &amp; Gutierrez, N.L. 2026. *The Fisheries Performance Assessment Toolkit (FPAT): a practical manual.* FAO Fisheries and Aquaculture Technical Paper 737. Rome, FAO (in press).</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

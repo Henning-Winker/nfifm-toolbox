@@ -1,6 +1,7 @@
-len,year,data,qname
-20,2023,0,Trawl
-21,2023,3,Trawl
-22,2023,7,Trawl
-20,2023,0,Gillnet
-21,2023,1,Gillnet
+gear,year,len,n
+Trawl,2023,20,0
+Trawl,2023,21,3
+Trawl,2023,22,7
+Gillnet,2023,20,0
+Gillnet,2023,21,1
+Gillnet,2023,22,4

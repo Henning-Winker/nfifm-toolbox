@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-497586e0d2c03a13d3eeeb5726b27947.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-497586e0d2c03a13d3eeeb5726b27947.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-757d10af6ff715a99c46a0941ba45002.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-0d92cbbb03ce6491c7726e12373bf1ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-757d10af6ff715a99c46a0941ba45002.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -553,6 +553,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../methods/empirical/jara2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">JARA2: trend analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../methods/empirical/lbi.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Length-based indicators (LBI)</span></a>
   </div>
@@ -613,12 +619,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../data-tools/fishualizer.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">FishualizeR</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../data-tools/jara.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">JARA2</span></a>
   </div>
 </li>
       </ul>
@@ -757,6 +757,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">FLicc user guide</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../resources/guides/FLOSS_to_FLicc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">From FLOSS to FLicc (walkthrough)</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item">
@@ -843,10 +849,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="multispecies-and-mixed-fisheries" class="level3 class-card dyn-card">
 <h3 class="anchored" data-anchor-id="multispecies-and-mixed-fisheries">Multispecies and mixed fisheries</h3>
-<section id="technical-interactions" class="level4">
-<h4 class="anchored" data-anchor-id="technical-interactions">Technical interactions</h4>
+<section id="multispecies-assessment" class="level4">
+<h4 class="anchored" data-anchor-id="multispecies-assessment">Multispecies assessment</h4>
 <ul>
-<li><span class="app-label">Multispecies MSY, effort and closure rules</span><br><span class="method-label"><a href="../methods/multispecies/mmsyfm.html">mmsyFM</a></span></li>
+<li><span class="app-label">No toolbox tool yet</span><br><span class="method-label">Assess the main stocks one by one; joint rules are evaluated with <a href="../methods/multispecies/mmsyfm.html">mmsyFM</a> under harvest strategy evaluation</span></li>
 </ul>
 </section>
 </section>
@@ -857,8 +863,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><span class="app-label">Inventory, cleaning, EDA</span><br><span class="method-label"><a href="../data-tools/data-preparation.html">Data preparation workflow (TP 706)</a></span></li>
 <li><span class="app-label">CPUE standardisation</span><br><span class="method-label"><a href="../data-tools/cpuetargeting.html">cpueTargeting</a></span></li>
-<li><span class="app-label">Joint indices, trends</span><br><span class="method-label"><a href="../data-tools/jara.html">JARA</a></span></li>
 <li><span class="app-label">Length compositions</span><br><span class="method-label"><a href="../data-tools/fishualizer.html">fishualizeR</a></span></li>
+<li><span class="app-label">Simulated input data</span><br><span class="method-label"><a href="../simulation/index.html">FLOSS</a></span></li>
 </ul>
 </section>
 <section id="advice-and-harvest-strategies" class="level3 class-card note-box">
@@ -866,13 +872,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><span class="app-label">Reference points, advice tables</span><br><span class="method-label"><a href="../advice/flref.html">FLRef</a></span></li>
 <li><span class="app-label">HCR testing</span><br><span class="method-label"><a href="../advice/mse.html">FLR mse</a></span></li>
+<li><span class="app-label">Mixed-fishery harvest strategies</span><br><span class="method-label"><a href="../methods/multispecies/mmsyfm.html">mmsyFM</a></span></li>
 </ul>
 </section>
-<section id="fishery-indicators" class="level3 class-card note-box">
-<h3 class="anchored" data-anchor-id="fishery-indicators">Fishery indicators</h3>
+<section id="fishery-indicators-and-trend-analysis" class="level3 class-card note-box">
+<h3 class="anchored" data-anchor-id="fishery-indicators-and-trend-analysis">Fishery indicators and trend analysis</h3>
 <ul>
 <li><span class="app-label">Exploitation history, trends</span><br><span class="method-label"><a href="../methods/empirical/exploitation-history.html">Exploitation history</a> / <a href="../methods/empirical/trend-indicators.html">Trend indicators</a></span></li>
-<li><span class="app-label">Length-based indicators</span><br><span class="method-label"><a href="../methods/empirical/lbi.html">LBI</a></span></li>
+<li><span class="app-label">Trend analysis of indices, counts or stock indicators</span><br><span class="method-label"><a href="../methods/empirical/jara2.html">JARA2</a></span></li>
+<li><span class="app-label">Length-based indicators</span><br><span class="method-label"><a href="../methods/empirical/lbi.html">LBIs, computed in FLicc</a></span></li>
 <li><span class="app-label">Multi-indicator, risk</span><br><span class="method-label"><a href="../methods/empirical/dashboard.html">Dashboards</a> / <a href="../methods/empirical/psa.html">PSA</a></span></li>
 <li><span class="app-label">Indicator-based HCRs</span><br><span class="method-label">FLicc <code>lbi.hcr()</code>, <code>rfb.flicc.hcr()</code></span></li>
 </ul>
@@ -1568,9 +1576,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>::: {.class-card .dyn-card}</span>
 <span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="fu">### Multispecies and mixed fisheries</span></span>
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Technical interactions</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Multispecies assessment</span></span>
 <span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Multispecies MSY, effort and closure rules</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">mmsyFM</span><span class="co">](../methods/multispecies/mmsyfm.qmd)</span>]{.method-label}</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">No toolbox tool yet</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span><span class="co">[</span><span class="ot">Assess the main stocks one by one; joint rules are evaluated with [mmsyFM](../methods/multispecies/mmsyfm.qmd) under harvest strategy evaluation</span><span class="co">]</span>{.method-label}</span>
 <span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
@@ -1580,36 +1588,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Inventory, cleaning, EDA</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">Data preparation workflow (TP 706)</span><span class="co">](../data-tools/data-preparation.qmd)</span>]{.method-label}</span>
 <span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">CPUE standardisation</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">cpueTargeting</span><span class="co">](../data-tools/cpuetargeting.qmd)</span>]{.method-label}</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Joint indices, trends</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">JARA</span><span class="co">](../data-tools/jara.qmd)</span>]{.method-label}</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Length compositions</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">fishualizeR</span><span class="co">](../data-tools/fishualizer.qmd)</span>]{.method-label}</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Length compositions</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">fishualizeR</span><span class="co">](../data-tools/fishualizer.qmd)</span>]{.method-label}</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Simulated input data</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">FLOSS</span><span class="co">](../simulation/index.qmd)</span>]{.method-label}</span>
 <span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>::: {.class-card .note-box}</span>
 <span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="fu">### Advice and harvest strategies</span></span>
 <span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Reference points, advice tables</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">FLRef</span><span class="co">](../advice/flref.qmd)</span>]{.method-label}</span>
 <span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">HCR testing</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">FLR mse</span><span class="co">](../advice/mse.qmd)</span>]{.method-label}</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>::: {.class-card .note-box}</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="fu">### Fishery indicators</span></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Exploitation history, trends</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">Exploitation history</span><span class="co">](../methods/empirical/exploitation-history.qmd)</span> / <span class="co">[</span><span class="ot">Trend indicators</span><span class="co">](../methods/empirical/trend-indicators.qmd)</span>]{.method-label}</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Length-based indicators</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">LBI</span><span class="co">](../methods/empirical/lbi.qmd)</span>]{.method-label}</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Multi-indicator, risk</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">Dashboards</span><span class="co">](../methods/empirical/dashboard.qmd)</span> / <span class="co">[</span><span class="ot">PSA</span><span class="co">](../methods/empirical/psa.qmd)</span>]{.method-label}</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Indicator-based HCRs</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span><span class="co">[</span><span class="ot">FLicc `lbi.hcr()`, `rfb.flicc.hcr()`</span><span class="co">]</span>{.method-label}</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Mixed-fishery harvest strategies</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">mmsyFM</span><span class="co">](../methods/multispecies/mmsyfm.qmd)</span>]{.method-label}</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>::: {.class-card .note-box}</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="fu">### Fishery indicators and trend analysis</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Exploitation history, trends</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">Exploitation history</span><span class="co">](../methods/empirical/exploitation-history.qmd)</span> / <span class="co">[</span><span class="ot">Trend indicators</span><span class="co">](../methods/empirical/trend-indicators.qmd)</span>]{.method-label}</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Trend analysis of indices, counts or stock indicators</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">JARA2</span><span class="co">](../methods/empirical/jara2.qmd)</span>]{.method-label}</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Length-based indicators</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">LBIs, computed in FLicc</span><span class="co">](../methods/empirical/lbi.qmd)</span>]{.method-label}</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Multi-indicator, risk</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span>[<span class="co">[</span><span class="ot">Dashboards</span><span class="co">](../methods/empirical/dashboard.qmd)</span> / <span class="co">[</span><span class="ot">PSA</span><span class="co">](../methods/empirical/psa.qmd)</span>]{.method-label}</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Indicator-based HCRs</span><span class="co">]</span>{.app-label}<span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;</span><span class="co">[</span><span class="ot">FLicc `lbi.hcr()`, `rfb.flicc.hcr()`</span><span class="co">]</span>{.method-label}</span>
 <span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="fu">## Core model classes</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">read.csv</span>(<span class="st">"data/model_classes.csv"</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>))</span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="fu">## Notes on interpretation</span></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="fu">## Core model classes</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">read.csv</span>(<span class="st">"data/model_classes.csv"</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>))</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>The hierarchy is a simplified, practical classification. Some named methods appear in more than one application context. JABBA and SPiCT, for example, can be used with one index, several indices or auxiliary information, and FLicc covers both single- and multi-gear length data. The hierarchy is therefore used together with the <span class="co">[</span><span class="ot">crosswalk</span><span class="co">](crosswalk.qmd)</span>, the <span class="co">[</span><span class="ot">selector</span><span class="co">](../select/index.qmd)</span> and each method's misuse-prevention section.</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="fu">## Notes on interpretation</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>The hierarchy is a simplified, practical classification. Some named methods appear in more than one application context. JABBA and SPiCT, for example, can be used with one index, several indices or auxiliary information, and FLicc covers both single- and multi-gear length data. The hierarchy is therefore used together with the <span class="co">[</span><span class="ot">crosswalk</span><span class="co">](crosswalk.qmd)</span>, the <span class="co">[</span><span class="ot">selector</span><span class="co">](../select/index.qmd)</span> and each method's misuse-prevention section.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

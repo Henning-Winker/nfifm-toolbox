@@ -37,3 +37,7 @@ fpat,species,mixed,caution,"The FPAT App runs one species at a time. In a mixed 
 fpat,goal,HCR testing,caution,The FPAT App compares a fixed menu of management procedures with limited conditioning. For formal testing of a harvest control rule use FLR mse.
 fpi,goal,catch advice,stop,FPI scores benchmark fishery performance and point to interventions; they give no stock status or catch level.
 fpi,goal,status,caution,"FPI stock metrics are expert-scored (quality grade A–C). Use them as indicative context next to an assessment, not as stock status."
+jara,goal,status,caution,"A trend is not stock status: it shows where the stock is heading, not how far biomass is from a reference point. Report the rate of change and P(growth) as trend evidence in the weight of evidence."
+jara,goal,catch advice,caution,"Trend analysis gives no catch level. Use an empirical rule tuned by simulation, or an assessment, for catch advice."
+jara,dynamics,changing,caution,"Fit a time block at the year of the change, supported by management records or a STARS change point confirmed by the likelihood. A block at a short recruitment pulse can suggest a recovery that is not there."
+lbi,goal,catch advice,caution,"Length-based indicators flag the exploitation pattern; a catch level needs an indicator-based rule (e.g. FLicc lbi.hcr() or rfb) tested in closed-loop simulation."
