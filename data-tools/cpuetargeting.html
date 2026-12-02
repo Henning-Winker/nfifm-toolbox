@@ -618,7 +618,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-tools/jara.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">JARA</span></a>
+ <span class="menu-text">JARA2</span></a>
   </div>
 </li>
       </ul>
@@ -1010,10 +1010,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">2 · Method</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Field</th>
@@ -1023,7 +1019,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Software / tools</strong></td>
-<td><code>remotes::install_github("henning-winker/cpueTargeting")</code>; needs <code>ggplot2</code>, <code>mgcv</code> for model fitting.</td>
+<td>R package <code>cpueTargeting</code>: <a href="https://henning-winker.r-universe.dev/cpueTargeting">install from R-universe</a> (<code>install.packages("cpueTargeting", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))</code>); <a href="https://github.com/Henning-Winker/cpueTargeting">code on GitHub</a>; <a href="https://henning-winker.github.io/cpueTargeting/">website</a>, <a href="https://henning-winker.github.io/cpueTargeting/real-data-guide.html">real-data guide</a>, <a href="https://henning-winker.github.io/cpueTargeting/logbook-om-guide.html">logbook OM guide</a>; needs <code>ggplot2</code>, <code>mgcv</code> for model fitting.</td>
 </tr>
 <tr class="even">
 <td><strong>Implementation notes</strong></td>
@@ -1932,7 +1928,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Entry <span class="pp">|</span></span>
 <span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> <span class="in">`remotes::install_github("henning-winker/cpueTargeting")`</span>; needs <span class="in">`ggplot2`</span>, <span class="in">`mgcv`</span> for model fitting. <span class="pp">|</span></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> R package <span class="in">`cpueTargeting`</span>: <span class="co">[</span><span class="ot">install from R-universe</span><span class="co">](https://henning-winker.r-universe.dev/cpueTargeting)</span> (<span class="in">`install.packages("cpueTargeting", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))`</span>); <span class="co">[</span><span class="ot">code on GitHub</span><span class="co">](https://github.com/Henning-Winker/cpueTargeting)</span>; <span class="co">[</span><span class="ot">website</span><span class="co">](https://henning-winker.github.io/cpueTargeting/)</span>, <span class="co">[</span><span class="ot">real-data guide</span><span class="co">](https://henning-winker.github.io/cpueTargeting/real-data-guide.html)</span>, <span class="co">[</span><span class="ot">logbook OM guide</span><span class="co">](https://henning-winker.github.io/cpueTargeting/logbook-om-guide.html)</span>; needs <span class="in">`ggplot2`</span>, <span class="in">`mgcv`</span> for model fitting. <span class="pp">|</span></span>
 <span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Implementation notes** <span class="pp">|</span> Operating models: <span class="in">`simulate_cluster()`</span>, <span class="in">`simulate_bathymetric()`</span> (WKBMSYSPICT CPUE guidelines), <span class="in">`simulate_tuna()`</span> (hook depth by HBF), <span class="in">`simulate_logbook()`</span> (messy logbook with known truth). <span class="pp">|</span></span>
 <span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Key parameters** <span class="pp">|</span> Species set threshold, number of PCs (Optimal Coordinates test), number of clusters, model terms, error family. <span class="pp">|</span></span>
 <span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Priors / fixed inputs** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Documents fixed values, priors and externally supplied assumptions.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>

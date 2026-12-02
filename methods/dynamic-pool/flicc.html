@@ -647,7 +647,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../data-tools/jara.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">JARA</span></a>
+ <span class="menu-text">JARA2</span></a>
   </div>
 </li>
       </ul>
@@ -1078,7 +1078,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><strong>Software / tools</strong></td>
-<td>R package <code>FLicc</code> (<a href="https://github.com/henning-winker/FLicc">henning-winker/FLicc</a>); depends on <code>FLCore</code>, <code>ggplotFL</code>, <code>TMB</code>. Closed-loop simulation: <code>flicc.sa()</code>, <code>lbi.hcr()</code>, <code>rfb.flicc.hcr()</code>.</td>
+<td>R package <code>FLicc</code>: <a href="https://henning-winker.r-universe.dev/FLicc">install from R-universe</a> (<code>install.packages("FLicc", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))</code>); <a href="https://github.com/Henning-Winker/FLicc">code on GitHub</a>; <a href="https://henning-winker.github.io/FLicc/FLicc_user_guide.html">user guide</a>; <a href="https://henning-winker.github.io/FLicc/FLicc_intro_vignette.html">intro vignette</a>; depends on <code>FLCore</code>, <code>ggplotFL</code>, <code>TMB</code>. Closed-loop simulation: <code>flicc.sa()</code>, <code>lbi.hcr()</code>, <code>rfb.flicc.hcr()</code>.</td>
 </tr>
 <tr class="even">
 <td><strong>Implementation notes</strong></td>
@@ -2102,7 +2102,7 @@ window.Quarto = {
 <span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Entry <span class="pp">|</span></span>
 <span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> R package <span class="in">`FLicc`</span> (<span class="co">[</span><span class="ot">henning-winker/FLicc</span><span class="co">](https://github.com/henning-winker/FLicc)</span>); depends on <span class="in">`FLCore`</span>, <span class="in">`ggplotFL`</span>, <span class="in">`TMB`</span>. Closed-loop simulation: <span class="in">`flicc.sa()`</span>, <span class="in">`lbi.hcr()`</span>, <span class="in">`rfb.flicc.hcr()`</span>. <span class="pp">|</span></span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> R package <span class="in">`FLicc`</span>: <span class="co">[</span><span class="ot">install from R-universe</span><span class="co">](https://henning-winker.r-universe.dev/FLicc)</span> (<span class="in">`install.packages("FLicc", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))`</span>); <span class="co">[</span><span class="ot">code on GitHub</span><span class="co">](https://github.com/Henning-Winker/FLicc)</span>; <span class="co">[</span><span class="ot">user guide</span><span class="co">](https://henning-winker.github.io/FLicc/FLicc_user_guide.html)</span>; <span class="co">[</span><span class="ot">intro vignette</span><span class="co">](https://henning-winker.github.io/FLicc/FLicc_intro_vignette.html)</span>; depends on <span class="in">`FLCore`</span>, <span class="in">`ggplotFL`</span>, <span class="in">`TMB`</span>. Closed-loop simulation: <span class="in">`flicc.sa()`</span>, <span class="in">`lbi.hcr()`</span>, <span class="in">`rfb.flicc.hcr()`</span>. <span class="pp">|</span></span>
 <span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Implementation notes** <span class="pp">|</span> Default: <span class="in">`pop_model = "gtg"`</span>, <span class="in">`obs_model = "dm"`</span>, <span class="in">`dm_theta = "saturating"`</span>, all years fitted jointly. <span class="in">`pop_model = "gamma"`</span> + <span class="in">`obs_model = "nb"`</span> reproduces fishblicc; <span class="in">`lbb_flicc()`</span> reproduces LBB. <span class="pp">|</span></span>
 <span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Key parameters** <span class="pp">|</span> F by year (random walk, <span class="in">`sigmaF`</span>), selectivity parameters per gear, Dirichlet-multinomial precision; fixed $L_\infty$, CVL, $M$, $k$. <span class="pp">|</span></span>
 <span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Priors / fixed inputs** <span class="pp">|</span> Growth ($L_\infty$, CVL) and M fixed by default; optional priors (<span class="in">`linf.sd`</span>); <span class="in">`sigmaF`</span> fixed at 0.3 by default. <span class="pp">|</span></span>

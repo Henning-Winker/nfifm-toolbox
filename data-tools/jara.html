@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>JARA – NFIFM Toolbox</title>
+<title>JARA2 – NFIFM Toolbox</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -365,7 +365,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../data-tools/index.html">Data preparation and tools</a></li><li class="breadcrumb-item"><a href="../data-tools/jara.html">JARA</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../data-tools/index.html">Data preparation and tools</a></li><li class="breadcrumb-item"><a href="../data-tools/jara.html">JARA2</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -618,7 +618,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-tools/jara.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">JARA</span></a>
+ <span class="menu-text">JARA2</span></a>
   </div>
 </li>
       </ul>
@@ -788,15 +788,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../data-tools/index.html">Data preparation and tools</a></li><li class="breadcrumb-item"><a href="../data-tools/jara.html">JARA</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../data-tools/index.html">Data preparation and tools</a></li><li class="breadcrumb-item"><a href="../data-tools/jara.html">JARA2</a></li></ol></nav>
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">JARA</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">Multiple noisy indices; missing years</p>
+<div class="quarto-title-block"><div><h1 class="title">JARA2</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Trends from noisy indices or census counts: joint index, rate of change and IUCN Red List categories</p>
   <div class="quarto-categories">
     <div class="quarto-category">data</div>
     <div class="quarto-category">joint index</div>
     <div class="quarto-category">trends</div>
-    <div class="quarto-category">Bayesian</div>
+    <div class="quarto-category">state-space</div>
+    <div class="quarto-category">IUCN</div>
+    <div class="quarto-category">RTMB</div>
   </div>
   </div>
 
@@ -822,15 +824,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 17%">
+<col style="width: 20%">
+<col style="width: 9%">
 <col style="width: 4%">
-<col style="width: 5%">
-<col style="width: 12%">
-<col style="width: 5%">
-<col style="width: 7%">
-<col style="width: 29%">
-<col style="width: 11%">
-<col style="width: 5%">
+<col style="width: 10%">
+<col style="width: 4%">
+<col style="width: 6%">
+<col style="width: 30%">
+<col style="width: 9%">
+<col style="width: 4%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -847,13 +849,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Multiple noisy indices; missing years</td>
-<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Multiple noisy indices or census counts; missing years</td>
+<td style="text-align: left;">Yes (RTMB; NUTS optional)</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Process + observation error</td>
 <td style="text-align: left;">No</td>
 <td style="text-align: left;">No</td>
-<td style="text-align: left;">Joint index with uncertainty, population trend and decline rates</td>
+<td style="text-align: left;">Joint index with uncertainty, rate of change, IUCN Red List category probabilities</td>
 <td style="text-align: left;">Input data, trend status</td>
 <td style="text-align: left;">None yet</td>
 </tr>
@@ -864,10 +866,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Field</th>
@@ -881,19 +879,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><strong>Method name</strong></td>
-<td>JARA</td>
+<td>JARA2 (Just Another Red-list Assessment, next generation): <a href="https://henning-winker.github.io/JARA2/">user guide</a> · <a href="https://github.com/Henning-Winker/JARA2">GitHub</a> · <a href="https://henning-winker.r-universe.dev/JARA2">install from R-universe</a></td>
 </tr>
 <tr class="odd">
 <td><strong>Short description</strong></td>
-<td>Bayesian state-space model for trends: combines several noisy abundance indices with missing years into a joint index and estimates rates of decline.</td>
+<td>State-space trend model (a random walk with drift on log abundance) fitted in RTMB in a few seconds, with full posteriors through NUTS when needed. Combines several noisy abundance indices or census counts, with missing years, into a joint trend; estimates rates of change, by time block if needed; and turns the change over three generations into IUCN Red List category probabilities. Successor of JARA (R/JAGS), with the same model and plot names.</td>
 </tr>
 <tr class="even">
 <td><strong>Main outputs</strong></td>
-<td>Joint index with uncertainty, population trend and decline rates</td>
+<td>Joint index with uncertainty; population trajectory and projection; rate of change overall and by time block; IUCN category probabilities (criteria A1–A4); joint indicators across stocks; retrospective and hindcast diagnostics</td>
 </tr>
 <tr class="odd">
 <td><strong>Typical use case</strong></td>
-<td>Multiple noisy indices; missing years</td>
+<td>Several noisy indices with missing years that need one trend before assessment; trend-based status where no assessment model can be fitted; extinction-risk screening for the IUCN Red List; monitoring the share of stocks improving across a region (as in SoMFi)</td>
 </tr>
 </tbody>
 </table>
@@ -910,7 +908,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This page is populated with the information available so far. Full documentation will follow the pattern of the showcase entries (<a href="../methods/dynamic-pool/flicc.html">FLicc</a>, <a href="../data-tools/cpuetargeting.html">cpueTargeting</a>, <a href="../data-tools/fishualizer.html">FishualizeR</a>, <a href="../methods/multispecies/mmsyfm.html">mmsyFM</a>). Use <strong>Edit this page</strong> (top right) or open a <em>New method entry</em> issue to contribute.</p>
 </div>
 </div>
-<p>Repository: <a href="https://github.com/Henning-Winker/JARA">Henning-Winker/JARA</a>. Builds joint indices from multiple noisy series (Conn 2009 approach) and estimates trends and decline rates; adopted by GFCM (SoMFi 2025) and JRC (STECF).</p>
+<p>Repository: <a href="https://github.com/Henning-Winker/JARA2">Henning-Winker/JARA2</a>; <a href="https://henning-winker.github.io/JARA2/">user guide</a>. JARA2 replaces JARA (R/JAGS), which builds joint indices from multiple noisy series (Conn 2009 approach) and estimates trends and decline rates, and which was adopted by GFCM (SoMFi 2025) and JRC (STECF). JARA2 reproduces the JARA results on all eight example datasets, and existing JARA inputs convert with <code>jara2(build_jara(...))</code>.</p>
 </section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">1 · Data</h2>
@@ -928,7 +926,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Minimum data</strong></td>
-<td>One or more abundance indices (as recorded in the method selector).</td>
+<td>One or more relative abundance indices with log-scale SEs, or census counts; generation length for IUCN categories.</td>
 </tr>
 <tr class="even">
 <td><strong>Preferred data</strong></td>
@@ -936,7 +934,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><strong>Optional auxiliary data</strong></td>
-<td><span class="todo">To be completed</span> <br><small>Lists supporting information such as effort or related inputs.</small></td>
+<td>Uncertainty in generation length (<code>GL.cv</code>); break years for time blocks; several series per colony for census data.</td>
 </tr>
 <tr class="even">
 <td><strong>Data quality considerations</strong></td>
@@ -960,7 +958,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><strong>Missing data handling</strong></td>
-<td><span class="todo">To be completed</span> <br><small>Describes treatment of gaps and partial information.</small></td>
+<td>Gaps are handled by the state-space process; series need not overlap in every year.</td>
 </tr>
 </tbody>
 </table>
@@ -969,10 +967,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">2 · Method</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Field</th>
@@ -982,11 +976,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><strong>Software / tools</strong></td>
-<td>JARA (R/JAGS)</td>
+<td>R package <code>JARA2</code> (RTMB, successor of JARA): <a href="https://henning-winker.r-universe.dev/JARA2">install from R-universe</a> (<code>install.packages("JARA2", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))</code>); <a href="https://github.com/Henning-Winker/JARA2">code on GitHub</a>; <a href="https://henning-winker.github.io/JARA2/">user guide</a>. Classic JARA (R/JAGS): <a href="https://github.com/Henning-Winker/JARA">github.com/Henning-Winker/JARA</a>.</td>
 </tr>
 <tr class="even">
 <td><strong>Implementation notes</strong></td>
-<td><span class="todo">To be completed</span> <br><small>Captures practical details relevant to coding or interpretation.</small></td>
+<td><code>jara2()</code> takes data frames, <code>FLIndices</code>, JABBA3 data objects and JABBA or JARA inputs; graphics are shared with JABBA3 (<code>plot(fit)</code> summary panel, <code>jrplot_*</code> functions).</td>
 </tr>
 <tr class="odd">
 <td><strong>Key parameters</strong></td>
@@ -998,7 +992,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><strong>Error structure</strong></td>
-<td>Process + observation error</td>
+<td>Process error (shared or per component, optional AR(1)) + observation error</td>
 </tr>
 <tr class="even">
 <td><strong>State-space formulation</strong></td>
@@ -1039,7 +1033,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><strong>Warning signs</strong></td>
-<td><span class="todo">To be completed</span> <br><small>Lists simple indicators that the method may be unsuitable.</small></td>
+<td>Runs tests failing on one-step-ahead residuals; large retrospective pattern (Mohn’s rho) or poor hindcast skill (MASE); indices with conflicting trends combined into one.</td>
 </tr>
 </tbody>
 </table>
@@ -1097,7 +1091,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><strong>Advice suitability</strong></td>
-<td>Input data, trend status</td>
+<td>Input data (joint index); trend-based status and rate of change; IUCN Red List categories; regional indicators of the share of stocks improving</td>
 </tr>
 </tbody>
 </table>
@@ -1105,10 +1099,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="case-studies-and-references" class="level2">
 <h2 class="anchored" data-anchor-id="case-studies-and-references">Case studies and references</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Field</th>
@@ -1122,7 +1112,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><strong>References</strong></td>
-<td>Sherley, R.B. et al.&nbsp;(2020) Estimating IUCN Red List population reduction: JARA. <em>Conservation Letters</em> 13: e12688; Winker, H. et al.&nbsp;(2019) JARA: Just Another Red-List Assessment (bioRxiv 672899).</td>
+<td>Sherley, R.B. et al.&nbsp;(2020) Estimating IUCN Red List population reduction: JARA. <em>Conservation Letters</em> 13: e12688; Winker, H., Pacoureau, N. &amp; Sherley, R.B. (2020) JARA: Just Another Red-List Assessment (bioRxiv 672899). JARA2 user guide: <a href="https://henning-winker.github.io/JARA2/" class="uri">https://henning-winker.github.io/JARA2/</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -1741,9 +1731,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "JARA"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Multiple noisy indices; missing years"</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> [data, joint index, trends, Bayesian]</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "JARA2"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Trends from noisy indices or census counts: joint index, rate of change and IUCN Red List categories"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">categories:</span><span class="co"> [data, joint index, trends, state-space, IUCN, RTMB]</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Basic</span><span class="co">]</span>{.status-badge .status-basic}</span>
@@ -1764,32 +1754,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Entry <span class="pp">|</span></span>
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Family / class** <span class="pp">|</span> CPUE and abundance indices → Joint index and trend analysis <span class="pp">|</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Method name** <span class="pp">|</span> JARA <span class="pp">|</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Short description** <span class="pp">|</span> Bayesian state-space model for trends: combines several noisy abundance indices with missing years into a joint index and estimates rates of decline. <span class="pp">|</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Main outputs** <span class="pp">|</span> Joint index with uncertainty, population trend and decline rates <span class="pp">|</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Typical use case** <span class="pp">|</span> Multiple noisy indices; missing years <span class="pp">|</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Method name** <span class="pp">|</span> JARA2 (Just Another Red-list Assessment, next generation): <span class="co">[</span><span class="ot">user guide</span><span class="co">](https://henning-winker.github.io/JARA2/)</span> · <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/Henning-Winker/JARA2)</span> · <span class="co">[</span><span class="ot">install from R-universe</span><span class="co">](https://henning-winker.r-universe.dev/JARA2)</span> <span class="pp">|</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Short description** <span class="pp">|</span> State-space trend model (a random walk with drift on log abundance) fitted in RTMB in a few seconds, with full posteriors through NUTS when needed. Combines several noisy abundance indices or census counts, with missing years, into a joint trend; estimates rates of change, by time block if needed; and turns the change over three generations into IUCN Red List category probabilities. Successor of JARA (R/JAGS), with the same model and plot names. <span class="pp">|</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Main outputs** <span class="pp">|</span> Joint index with uncertainty; population trajectory and projection; rate of change overall and by time block; IUCN category probabilities (criteria A1–A4); joint indicators across stocks; retrospective and hindcast diagnostics <span class="pp">|</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Typical use case** <span class="pp">|</span> Several noisy indices with missing years that need one trend before assessment; trend-based status where no assessment model can be fitted; extinction-risk screening for the IUCN Red List; monitoring the share of stocks improving across a region (as in SoMFi) <span class="pp">|</span></span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
 <span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## Basic entry</span></span>
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>This page is populated with the information available so far. Full documentation will follow the pattern of the showcase entries (<span class="co">[</span><span class="ot">FLicc</span><span class="co">](../methods/dynamic-pool/flicc.qmd)</span>, <span class="co">[</span><span class="ot">cpueTargeting</span><span class="co">](../data-tools/cpuetargeting.qmd)</span>, <span class="co">[</span><span class="ot">FishualizeR</span><span class="co">](../data-tools/fishualizer.qmd)</span>, <span class="co">[</span><span class="ot">mmsyFM</span><span class="co">](../methods/multispecies/mmsyfm.qmd)</span>). Use **Edit this page** (top right) or open a *New method entry* issue to contribute.</span>
 <span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>Repository: <span class="co">[</span><span class="ot">Henning-Winker/JARA</span><span class="co">](https://github.com/Henning-Winker/JARA)</span>. Builds joint indices from multiple noisy series (Conn 2009 approach) and estimates trends and decline rates; adopted by GFCM (SoMFi 2025) and JRC (STECF).</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>Repository: <span class="co">[</span><span class="ot">Henning-Winker/JARA2</span><span class="co">](https://github.com/Henning-Winker/JARA2)</span>; <span class="co">[</span><span class="ot">user guide</span><span class="co">](https://henning-winker.github.io/JARA2/)</span>. JARA2 replaces JARA (R/JAGS), which builds joint indices from multiple noisy series (Conn 2009 approach) and estimates trends and decline rates, and which was adopted by GFCM (SoMFi 2025) and JRC (STECF). JARA2 reproduces the JARA results on all eight example datasets, and existing JARA inputs convert with <span class="in">`jara2(build_jara(...))`</span>.</span>
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1 · Data {#data}</span></span>
 <span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Entry <span class="pp">|</span></span>
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Minimum data** <span class="pp">|</span> One or more abundance indices (as recorded in the method selector). <span class="pp">|</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Minimum data** <span class="pp">|</span> One or more relative abundance indices with log-scale SEs, or census counts; generation length for IUCN categories. <span class="pp">|</span></span>
 <span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Preferred data** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Describes additional data that improve performance or interpretation.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Optional auxiliary data** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Lists supporting information such as effort or related inputs.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Optional auxiliary data** <span class="pp">|</span> Uncertainty in generation length (<span class="in">`GL.cv`</span>); break years for time blocks; several series per colony for census data. <span class="pp">|</span></span>
 <span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Data quality considerations** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Highlights representativeness, consistency and screening needs.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Pre-processing steps** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Specifies preparation steps before fitting or calculation.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Standardization needs** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Identifies whether indices or samples require standardization.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Aggregation / binning choices** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Documents how catches, ages or lengths should be grouped.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fleet / gear handling** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Explains whether fleets or gears should be split or combined.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Missing data handling** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Describes treatment of gaps and partial information.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Missing data handling** <span class="pp">|</span> Gaps are handled by the state-space process; series need not overlap in every year. <span class="pp">|</span></span>
 <span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>**Data template:** <span class="co">[</span><span class="ot">To be added</span><span class="co">]</span>{.todo}. Prepare the data first with the <span class="co">[</span><span class="ot">data preparation workflow</span><span class="co">](../data-tools/data-preparation.qmd)</span>.</span>
 <span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
@@ -1798,11 +1788,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Entry <span class="pp">|</span></span>
 <span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> JARA (R/JAGS) <span class="pp">|</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Implementation notes** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Captures practical details relevant to coding or interpretation.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> R package <span class="in">`JARA2`</span> (RTMB, successor of JARA): <span class="co">[</span><span class="ot">install from R-universe</span><span class="co">](https://henning-winker.r-universe.dev/JARA2)</span> (<span class="in">`install.packages("JARA2", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))`</span>); <span class="co">[</span><span class="ot">code on GitHub</span><span class="co">](https://github.com/Henning-Winker/JARA2)</span>; <span class="co">[</span><span class="ot">user guide</span><span class="co">](https://henning-winker.github.io/JARA2/)</span>. Classic JARA (R/JAGS): <span class="co">[</span><span class="ot">github.com/Henning-Winker/JARA</span><span class="co">](https://github.com/Henning-Winker/JARA)</span>. <span class="pp">|</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Implementation notes** <span class="pp">|</span> <span class="in">`jara2()`</span> takes data frames, <span class="in">`FLIndices`</span>, JABBA3 data objects and JABBA or JARA inputs; graphics are shared with JABBA3 (<span class="in">`plot(fit)`</span> summary panel, <span class="in">`jrplot_*`</span> functions). <span class="pp">|</span></span>
 <span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Key parameters** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Lists principal model parameters or derived quantities.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Priors / fixed inputs** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Documents fixed values, priors and externally supplied assumptions.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Error structure** <span class="pp">|</span> Process + observation error <span class="pp">|</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Error structure** <span class="pp">|</span> Process error (shared or per component, optional AR(1)) + observation error <span class="pp">|</span></span>
 <span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **State-space formulation** <span class="pp">|</span> Yes <span class="pp">|</span></span>
 <span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Core assumptions** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Summarizes the assumptions needed for valid interpretation.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
@@ -1813,7 +1803,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Main sensitivities** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Identifies parameters, inputs or settings to which results are most sensitive.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Likely violations** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Highlights common ways the assumptions may be broken in practice.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Expected bias** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Describes likely bias or misleading inference under assumption violation.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Warning signs** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Lists simple indicators that the method may be unsuitable.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Warning signs** <span class="pp">|</span> Runs tests failing on one-step-ahead residuals; large retrospective pattern (Mohn's rho) or poor hindcast skill (MASE); indices with conflicting trends combined into one. <span class="pp">|</span></span>
 <span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="fu">#### Sensitivity demos</span></span>
 <span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
@@ -1834,14 +1824,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Do not use when** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Lists data situations or configurations under which the method should not be applied.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Common misuses** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Describes frequent ways the method is applied incorrectly and their consequences.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Pre-use checklist** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Minimum checks to pass before results are used for advice.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Advice suitability** <span class="pp">|</span> Input data, trend status <span class="pp">|</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Advice suitability** <span class="pp">|</span> Input data (joint index); trend-based status and rate of change; IUCN Red List categories; regional indicators of the share of stocks improving <span class="pp">|</span></span>
 <span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="fu">## Case studies and references {#case-studies-and-references}</span></span>
 <span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Entry <span class="pp">|</span></span>
 <span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
 <span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Applications / case studies** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Links to worked examples or comparative applications.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **References** <span class="pp">|</span> Sherley, R.B. et al. (2020) Estimating IUCN Red List population reduction: JARA. *Conservation Letters* 13: e12688; Winker, H. et al. (2019) JARA: Just Another Red-List Assessment (bioRxiv 672899). <span class="pp">|</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **References** <span class="pp">|</span> Sherley, R.B. et al. (2020) Estimating IUCN Red List population reduction: JARA. *Conservation Letters* 13: e12688; Winker, H., Pacoureau, N. &amp; Sherley, R.B. (2020) JARA: Just Another Red-List Assessment (bioRxiv 672899). JARA2 user guide: <span class="ot">&lt;https://henning-winker.github.io/JARA2/&gt;</span>. <span class="pp">|</span></span>
 <span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>::: {.catalogue-example-grid}</span>
 <span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>::: {.catalogue-example}</span>

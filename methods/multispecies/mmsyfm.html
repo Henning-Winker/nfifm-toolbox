@@ -647,7 +647,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../data-tools/jara.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">JARA</span></a>
+ <span class="menu-text">JARA2</span></a>
   </div>
 </li>
       </ul>
@@ -1007,10 +1007,6 @@ window.Quarto = {
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">2 · Method</h2>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
 <th>Field</th>
@@ -1020,7 +1016,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><strong>Software / tools</strong></td>
-<td><code>remotes::install_github("Henning-Winker/mmsyFM")</code>; Shiny app <code>mmsyFM::run_app()</code>. Authors: H. Winker, R. Amoroso, M. Pons, R. Sharma. Licence MIT.</td>
+<td>R package <code>mmsyFM</code>: <a href="https://henning-winker.r-universe.dev/mmsyFM">install from R-universe</a> (<code>install.packages("mmsyFM", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))</code>); <a href="https://github.com/Henning-Winker/mmsyFM">code on GitHub</a>; <a href="https://henning-winker.github.io/mmsyFM/">website and user guide</a>; Shiny app <code>mmsyFM::run_app()</code>. Authors: H. Winker, R. Amoroso, M. Pons, R. Sharma. Licence MIT.</td>
 </tr>
 <tr class="even">
 <td><strong>Implementation notes</strong></td>
@@ -1868,7 +1864,7 @@ window.Quarto = {
 <span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Field <span class="pp">|</span> Entry <span class="pp">|</span></span>
 <span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|</span></span>
-<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> <span class="in">`remotes::install_github("Henning-Winker/mmsyFM")`</span>; Shiny app <span class="in">`mmsyFM::run_app()`</span>. Authors: H. Winker, R. Amoroso, M. Pons, R. Sharma. Licence MIT. <span class="pp">|</span></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Software / tools** <span class="pp">|</span> R package <span class="in">`mmsyFM`</span>: <span class="co">[</span><span class="ot">install from R-universe</span><span class="co">](https://henning-winker.r-universe.dev/mmsyFM)</span> (<span class="in">`install.packages("mmsyFM", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))`</span>); <span class="co">[</span><span class="ot">code on GitHub</span><span class="co">](https://github.com/Henning-Winker/mmsyFM)</span>; <span class="co">[</span><span class="ot">website and user guide</span><span class="co">](https://henning-winker.github.io/mmsyFM/)</span>; Shiny app <span class="in">`mmsyFM::run_app()`</span>. Authors: H. Winker, R. Amoroso, M. Pons, R. Sharma. Licence MIT. <span class="pp">|</span></span>
 <span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Implementation notes** <span class="pp">|</span> Key functions: <span class="in">`ms_status_quo()`</span>, <span class="in">`ms_optimise()`</span>, <span class="in">`hcr_effort()`</span>, <span class="in">`ms_tune_hcr()`</span>, <span class="in">`ms_perf()`</span>, <span class="in">`plot_kobe()`</span>, <span class="in">`plot_quilt()`</span>. Examples: <span class="in">`atlantic_system()`</span> (10 stocks, 6 métiers, 3 segments) and <span class="in">`got_system_draft()`</span> (Gulf of Thailand, 20 stock groups). <span class="pp">|</span></span>
 <span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Key parameters** <span class="pp">|</span> Stock $r$, $K$, price; catchability matrix; segment loyalty, efficiency and costs; profit preference $\gamma$; fleet capacity. <span class="pp">|</span></span>
 <span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Priors / fixed inputs** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Documents fixed values, priors and externally supplied assumptions.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>

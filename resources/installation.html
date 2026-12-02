@@ -618,7 +618,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../data-tools/jara.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">JARA</span></a>
+ <span class="menu-text">JARA2</span></a>
   </div>
 </li>
       </ul>
@@ -775,7 +775,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#install-and-update-r-and-rstudio" id="toc-install-and-update-r-and-rstudio" class="nav-link active" data-scroll-target="#install-and-update-r-and-rstudio">Install and update r and rstudio</a></li>
+  <li><a href="#toolbox-r-packages-from-r-universe" id="toc-toolbox-r-packages-from-r-universe" class="nav-link active" data-scroll-target="#toolbox-r-packages-from-r-universe">Toolbox R packages from R-universe</a></li>
+  <li><a href="#install-and-update-r-and-rstudio" id="toc-install-and-update-r-and-rstudio" class="nav-link" data-scroll-target="#install-and-update-r-and-rstudio">Install and update r and rstudio</a></li>
   <li><a href="#install-rtools" id="toc-install-rtools" class="nav-link" data-scroll-target="#install-rtools">Install Rtools</a></li>
   <li><a href="#spict-surplus-production-models-in-continuous-time" id="toc-spict-surplus-production-models-in-continuous-time" class="nav-link" data-scroll-target="#spict-surplus-production-models-in-continuous-time">SPiCT: Surplus Production models in Continuous-Time</a>
   <ul class="collapse">
@@ -794,7 +795,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../resources/installation.html">Resources</a></li><li class="breadcrumb-item"><a href="../resources/installation.html">Installation guide</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Installation guide</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
-<p class="subtitle lead">R, Rtools, SPiCT, JABBA and JARA</p>
+<p class="subtitle lead">Toolbox R packages from R-universe; R, Rtools, SPiCT, JABBA and JARA</p>
 </div>
 
 
@@ -811,6 +812,98 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<section id="toolbox-r-packages-from-r-universe" class="level2">
+<h2 class="anchored" data-anchor-id="toolbox-r-packages-from-r-universe">Toolbox R packages from R-universe</h2>
+<p>The toolbox’s own R packages are built for Windows, macOS and Linux on <a href="https://henning-winker.r-universe.dev">R-universe</a>, so they install as ready-made binaries with <code>install.packages()</code>: no Rtools, Xcode or compiler is needed, even for the packages with compiled TMB code. The list of packages and the troubleshooting notes are kept in the <a href="https://github.com/Henning-Winker/henning-winker.r-universe.dev">registry on GitHub</a>.</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>repos <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">hw   =</span> <span class="st">"https://henning-winker.r-universe.dev"</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">flr  =</span> <span class="st">"https://flr.r-universe.dev"</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">CRAN =</span> <span class="st">"https://cloud.r-project.org"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"JABBA3"</span>, <span class="st">"JARA2"</span>, <span class="st">"FLicc"</span>, <span class="st">"cpueTargeting"</span>, <span class="st">"FLOSS"</span>, <span class="st">"mmsyFM"</span>, <span class="st">"casimir"</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">repos =</span> repos</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>All three repositories are needed: the packages come from the first, the FLR dependencies (<code>FLCore</code>, <code>ggplotFL</code>, <code>FLBRP</code>, <code>FLasher</code>, <code>FLife</code>, <code>FLRef</code>) from the <a href="https://flr.r-universe.dev">FLR universe</a>, and everything else from CRAN. To install one package, give only its name, for example <code>install.packages("JABBA3", repos = repos)</code>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Package</th>
+<th>What it does</th>
+<th>Guides</th>
+<th>Code</th>
+<th>Install page</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>JABBA3</strong></td>
+<td>Bayesian state-space surplus production models (RTMB); includes CMSY+, SPiCT- and BSM-type set-ups</td>
+<td><a href="https://henning-winker.github.io/JABBA3/">User guide</a></td>
+<td><a href="https://github.com/Henning-Winker/JABBA3">GitHub</a></td>
+<td><a href="https://henning-winker.r-universe.dev/JABBA3">R-universe</a></td>
+</tr>
+<tr class="even">
+<td><strong>JARA2</strong></td>
+<td>State-space trend analysis, joint indices and IUCN Red List categories (RTMB)</td>
+<td><a href="https://henning-winker.github.io/JARA2/">User guide</a></td>
+<td><a href="https://github.com/Henning-Winker/JARA2">GitHub</a></td>
+<td><a href="https://henning-winker.r-universe.dev/JARA2">R-universe</a></td>
+</tr>
+<tr class="odd">
+<td><strong>FLicc</strong></td>
+<td>Length-interval catch-curve models for single and multiple gears (TMB, FLR)</td>
+<td><a href="https://henning-winker.github.io/FLicc/FLicc_user_guide.html">User guide</a> · <a href="https://henning-winker.github.io/FLicc/FLicc_intro_vignette.html">Intro vignette</a></td>
+<td><a href="https://github.com/Henning-Winker/FLicc">GitHub</a></td>
+<td><a href="https://henning-winker.r-universe.dev/FLicc">R-universe</a></td>
+</tr>
+<tr class="even">
+<td><strong>cpueTargeting</strong></td>
+<td>CPUE standardisation with targeting, and logbook operating models</td>
+<td><a href="https://henning-winker.github.io/cpueTargeting/">Website</a> · <a href="https://henning-winker.github.io/cpueTargeting/real-data-guide.html">Real-data guide</a> · <a href="https://henning-winker.github.io/cpueTargeting/logbook-om-guide.html">Logbook OM guide</a></td>
+<td><a href="https://github.com/Henning-Winker/cpueTargeting">GitHub</a></td>
+<td><a href="https://henning-winker.r-universe.dev/cpueTargeting">R-universe</a></td>
+</tr>
+<tr class="odd">
+<td><strong>FLOSS</strong></td>
+<td>Operating model and sampling simulator with a known truth</td>
+<td><a href="https://henning-winker.github.io/FLOSS/">Website</a> · <a href="https://henning-winker.github.io/FLOSS/articles/floss-02-user-guide.html">User guide</a></td>
+<td><a href="https://github.com/Henning-Winker/FLOSS">GitHub</a></td>
+<td><a href="https://henning-winker.r-universe.dev/FLOSS">R-universe</a></td>
+</tr>
+<tr class="even">
+<td><strong>mmsyFM</strong></td>
+<td>Multispecies MSY fleet model for mixed-fishery harvest strategies</td>
+<td><a href="https://henning-winker.github.io/mmsyFM/">Website and user guide</a></td>
+<td><a href="https://github.com/Henning-Winker/mmsyFM">GitHub</a></td>
+<td><a href="https://henning-winker.r-universe.dev/mmsyFM">R-universe</a></td>
+</tr>
+<tr class="odd">
+<td><strong>casimir</strong></td>
+<td>Catch and effort survey design and raising, for training</td>
+<td><a href="https://henning-winker.github.io/casimir/">Website</a> · <a href="https://henning-winker.github.io/casimir/articles/casimir-02-user-guide.html">User guide</a> · <a href="https://henning-winker.github.io/casimir/articles/casimir-03-teaching.html">Teaching cards</a></td>
+<td><a href="https://github.com/Henning-Winker/casimir">GitHub</a></td>
+<td><a href="https://henning-winker.r-universe.dev/casimir">R-universe</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Before a course</strong>, update with <code>update.packages(ask = FALSE, repos = repos)</code> and restart R. To avoid typing the repositories each time, add them to <code>.Rprofile</code> with <code>usethis::edit_r_profile()</code>:</p>
+<div class="cell">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">repos =</span> <span class="fu">c</span>(<span class="at">hw   =</span> <span class="st">"https://henning-winker.r-universe.dev"</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>                  <span class="at">flr  =</span> <span class="st">"https://flr.r-universe.dev"</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">CRAN =</span> <span class="st">"https://cloud.r-project.org"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>If R reports <em>package ‘X’ is not available</em>, check that all three repositories are in <code>repos</code> and that R is version 4.1 or later. If installation asks to compile from source, answer <strong>No</strong> to get the binary.</p>
+<p>The sections below cover R itself, Rtools, and the classic packages SPiCT, JABBA and JARA, which are installed from GitHub and need Rtools or JAGS.</p>
+</section>
 <section id="install-and-update-r-and-rstudio" class="level2">
 <h2 class="anchored" data-anchor-id="install-and-update-r-and-rstudio">Install and update r and rstudio</h2>
 <p>In general the lastest version of R and at least R 4.4 or higher is recommended. You can download the Windows version of <a href="https://cran.r-project.org/bin/windows/base/">R (Last version)</a> The easier way to do this is by installing the package and accepting the default suggestions. You may be asked to install and update the packages in your previous version of R. You would want to allow it. The latest version is 4.4.1</p>
@@ -820,7 +913,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>R.version</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>R.version</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code>               _                           
@@ -849,8 +942,8 @@ nickname       Diversified Portfolio       </code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"devtools"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"TMB"</span>, <span class="at">type =</span> <span class="st">"source"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"devtools"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"TMB"</span>, <span class="at">type =</span> <span class="st">"source"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -861,7 +954,7 @@ nickname       Diversified Portfolio       </code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"DTUAqua/spict/spict"</span>, <span class="at">ref =</span> <span class="st">"dev"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"DTUAqua/spict/spict"</span>, <span class="at">ref =</span> <span class="st">"dev"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Test run <code>spict</code></p>
@@ -871,14 +964,14 @@ nickname       Diversified Portfolio       </code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spict)</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(pol)</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>inp <span class="ot">&lt;-</span> pol<span class="sc">$</span>hake</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>inp<span class="sc">$</span>dteuler <span class="ot">=</span><span class="dv">1</span><span class="sc">/</span><span class="dv">4</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>rep1 <span class="ot">&lt;-</span> <span class="fu">fit.spict</span>(inp)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>inp<span class="sc">$</span>priors<span class="sc">$</span>logbkfrac <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">log</span>(<span class="fl">0.3</span>), <span class="fl">0.1</span>, <span class="dv">1</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>rep2 <span class="ot">&lt;-</span> <span class="fu">fit.spict</span>(inp)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plotspict.compare</span>(<span class="fu">list</span>(<span class="at">def =</span> rep1, <span class="at">bkprior =</span> rep2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spict)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(pol)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>inp <span class="ot">&lt;-</span> pol<span class="sc">$</span>hake</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>inp<span class="sc">$</span>dteuler <span class="ot">=</span><span class="dv">1</span><span class="sc">/</span><span class="dv">4</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>rep1 <span class="ot">&lt;-</span> <span class="fu">fit.spict</span>(inp)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>inp<span class="sc">$</span>priors<span class="sc">$</span>logbkfrac <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">log</span>(<span class="fl">0.3</span>), <span class="fl">0.1</span>, <span class="dv">1</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>rep2 <span class="ot">&lt;-</span> <span class="fu">fit.spict</span>(inp)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plotspict.compare</span>(<span class="fu">list</span>(<span class="at">def =</span> rep1, <span class="at">bkprior =</span> rep2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Literature related to SPiCT can be found in <a href="https://github.com/DTUAqua/spict">SPiCT Github</a> under the headline ‘Help files’, including:</p>
@@ -904,6 +997,7 @@ nickname       Diversified Portfolio       </code></pre>
 </section>
 <section id="jabba-just-another-bayesian-biomass-assessment" class="level2">
 <h2 class="anchored" data-anchor-id="jabba-just-another-bayesian-biomass-assessment">JABBA: Just Another Bayesian Biomass Assessment</h2>
+<p>For new work use <strong>JABBA3</strong> (RTMB, no JAGS needed), installed from R-universe with the toolbox packages above: <a href="https://henning-winker.github.io/JABBA3/">user guide</a>. Classic JABBA is described below.</p>
 <p><a href="https://github.com/jabbamodel/JABBA">JABBA</a> is a surplus production stock assessment model, including projections, retrospective analysis, and hindcasting (forecasting skills).</p>
 <p>Further details are presented in the paper of <a href="https://github.com/jabbamodel/JABBA">JABBA</a></p>
 <p>Additionally, you can find here a further JABBA development incorporating life history and fisheries’ selectivity into surplus production models:</p>
@@ -919,22 +1013,23 @@ nickname       Diversified Portfolio       </code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"jabbamodel/JABBA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"jabbamodel/JABBA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Test run JABBA</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JABBA)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>jbinput <span class="ot">&lt;-</span> <span class="fu">build_jabba</span>(<span class="at">catch=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>catch,<span class="at">cpue=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>cpue,<span class="at">se=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>se,<span class="at">model.type=</span><span class="st">"Schaefer"</span>,<span class="at">verbose=</span>F)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>bet1 <span class="ot">=</span> <span class="fu">fit_jabba</span>(jbinput,<span class="at">quickmcmc=</span><span class="cn">FALSE</span>,<span class="at">verbose=</span><span class="cn">FALSE</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>p <span class="ot">=</span> <span class="fu">jbplot_summary</span>(bet1,<span class="at">verbose =</span> F)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JABBA)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>jbinput <span class="ot">&lt;-</span> <span class="fu">build_jabba</span>(<span class="at">catch=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>catch,<span class="at">cpue=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>cpue,<span class="at">se=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>se,<span class="at">model.type=</span><span class="st">"Schaefer"</span>,<span class="at">verbose=</span>F)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>bet1 <span class="ot">=</span> <span class="fu">fit_jabba</span>(jbinput,<span class="at">quickmcmc=</span><span class="cn">FALSE</span>,<span class="at">verbose=</span><span class="cn">FALSE</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>p <span class="ot">=</span> <span class="fu">jbplot_summary</span>(bet1,<span class="at">verbose =</span> F)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
 <section id="jara-just-another-red-list-assessment" class="level2">
 <h2 class="anchored" data-anchor-id="jara-just-another-red-list-assessment">JARA: Just Another Red-list Assessment</h2>
+<p>For new work use <strong>JARA2</strong> (RTMB, no JAGS needed), installed from R-universe with the toolbox packages above: <a href="https://henning-winker.github.io/JARA2/">user guide</a>. Existing JARA inputs convert with <code>jara2(build_jara(...))</code>. The classic JARA package is described below for completeness.</p>
 <p><a href="https://github.com/Henning-Winker/JARA">JARA</a> is a Bayesian state-space trend analysis tool. This tool was developed to support decisions regarding the extinction risk of threatened species, incorporating process error and uncertainty.</p>
 <p>Please find some literature, including a description of the model, applications, and most recent implementation below:</p>
 <ul>
@@ -959,30 +1054,30 @@ nickname       Diversified Portfolio       </code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"henning-winker/JARA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"henning-winker/JARA"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>Test run JARA</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JARA)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(jaradata)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>inp <span class="ot">=</span> jrdat<span class="sc">$</span>Yellowspot_skate</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>buildjr <span class="ot">&lt;-</span> <span class="fu">build_jara</span>(<span class="at">I =</span> inp<span class="sc">$</span>I,<span class="at">se=</span>inp<span class="sc">$</span>SE,<span class="at">GL=</span><span class="dv">12</span>,<span class="at">silent =</span> T)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>fitjr <span class="ot">&lt;-</span> <span class="fu">fit_jara</span>(buildjr,<span class="at">silent =</span> T)</span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_fits</span>(fitjr,<span class="at">silent =</span> T)</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_jointindex</span>(fitjr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JARA)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(jaradata)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>inp <span class="ot">=</span> jrdat<span class="sc">$</span>Yellowspot_skate</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>buildjr <span class="ot">&lt;-</span> <span class="fu">build_jara</span>(<span class="at">I =</span> inp<span class="sc">$</span>I,<span class="at">se=</span>inp<span class="sc">$</span>SE,<span class="at">GL=</span><span class="dv">12</span>,<span class="at">silent =</span> T)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>fitjr <span class="ot">&lt;-</span> <span class="fu">fit_jara</span>(buildjr,<span class="at">silent =</span> T)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_fits</span>(fitjr,<span class="at">silent =</span> T)</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_jointindex</span>(fitjr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JARA)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_fits</span>(fitjr,<span class="at">silent =</span> T)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_jointindex</span>(fitjr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JARA)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_fits</span>(fitjr,<span class="at">silent =</span> T)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_jointindex</span>(fitjr)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section>
@@ -993,7 +1088,7 @@ nickname       Diversified Portfolio       </code></pre>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <p>If you are facing difficulty installing any core package of this guideline ( JABBA and SPiCT), please be aware that most of the issues may be related to installing or updating libraries used by these stock assessment packages. The general recommendation is to check in <code>sessionInfo</code> of this guideline and compare it with the version of those installed in your laptop. So you may update packages accordingly. Additionally, check the <code>Error</code> message provided in the RStudio console to identify what is the issue and act appropriately. Sometimes, deleting the main folder of a given package and installing it from scratch is needed.</p>
@@ -1591,246 +1686,290 @@ nickname       Diversified Portfolio       </code></pre>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Installation guide"</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "R, Rtools, SPiCT, JABBA and JARA"</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Demo outputs are shown only when the packages and the stored test fits are available</span></span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>has_test_fits <span class="ot">&lt;-</span> <span class="fu">file.exists</span>(<span class="st">"rdata/install.test.rdata"</span>)</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">eval =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Install and update r and rstudio</span></span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>In general the lastest version of R and at least R 4.4 or higher is recommended.</span>
-<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>You can download the Windows version of <span class="co">[</span><span class="ot">R (Last version)</span><span class="co">](https://cran.r-project.org/bin/windows/base/)</span></span>
-<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>The easier way to do this is by installing the package and accepting the default suggestions. </span>
-<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>You may be asked to install and update the packages in your previous version of R. You would want to allow it. The latest version is 4.4.1</span>
-<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>Additionally, you might need to install or update Rstudio</span>
-<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>You may find the last version <span class="co">[</span><span class="ot">RStudio 2023.12.1+402</span><span class="co">](https://posit.co/download/rstudio-desktop/#download)</span></span>
-<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>You can check the version of r with _R.version_</span>
-<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>You should retrieve the below information where version 4.3.2 is indicated</span>
-<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>**Note**: Please make sure you have updated the version of R that rstudio runs. </span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>So, please in RStudio click the 'Tools' tab, go to 'Global options' and 'R version' to link the wished R version to RStudio.</span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a><span class="in">```{r }</span></span>
-<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>R.version</span>
-<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a><span class="fu">## Install Rtools</span></span>
-<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>For any R version of 4.3.x, you need to select to install Rtools 43 and for R version 4.4.x, you need to install Rtools 44 <span class="co">[</span><span class="ot">Rtools</span><span class="co">](https://cran.r-project.org/bin/windows/Rtools/)</span>. </span>
-<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a>An _exe_ file will be downloaded. Click on it and follow instructions. </span>
-<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>To install SPiCT and JABBA from github needs some additional packages, first and foremost <span class="in">`devtools`</span> and <span class="in">`TMB`</span> (SPict)</span>
-<span id="cb12-47"><a href="#cb12-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-48"><a href="#cb12-48" aria-hidden="true" tabindex="-1"></a>Note that it is recommended to install <span class="in">`TMB`</span> from <span class="in">`type =  source`</span>, which will also be required for running <span class="in">`spict`</span>. The installation of <span class="in">`TMB`</span> required that <span class="in">`Rtools`</span> is correctly installed (see above)!</span>
-<span id="cb12-49"><a href="#cb12-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-50"><a href="#cb12-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-51"><a href="#cb12-51" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=F}</span></span>
-<span id="cb12-52"><a href="#cb12-52" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"devtools"</span>)</span>
-<span id="cb12-53"><a href="#cb12-53" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"TMB"</span>, <span class="at">type =</span> <span class="st">"source"</span>)</span>
-<span id="cb12-54"><a href="#cb12-54" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-55"><a href="#cb12-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-56"><a href="#cb12-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-57"><a href="#cb12-57" aria-hidden="true" tabindex="-1"></a><span class="fu">## SPiCT: Surplus Production models in Continuous-Time</span></span>
-<span id="cb12-58"><a href="#cb12-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-59"><a href="#cb12-59" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">SPiCT</span><span class="co">](https://github.com/DTUAqua/spict)</span> is an R-package for fitting surplus production models in continuous-time to fisheries catch data and biomass indices.</span>
-<span id="cb12-60"><a href="#cb12-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-61"><a href="#cb12-61" aria-hidden="true" tabindex="-1"></a>This package requires the installation of <span class="in">`TMB`</span> and <span class="in">`Rtools`</span>. Fortunately, these packages were already installed. In order to access the most recent version of <span class="in">`spict`</span> that, among others, allows us to plot several scenarios at once, we will use the development branch. </span>
-<span id="cb12-62"><a href="#cb12-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-63"><a href="#cb12-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-64"><a href="#cb12-64" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,eval=F }</span></span>
-<span id="cb12-65"><a href="#cb12-65" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-66"><a href="#cb12-66" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"DTUAqua/spict/spict"</span>, <span class="at">ref =</span> <span class="st">"dev"</span>)</span>
-<span id="cb12-67"><a href="#cb12-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-68"><a href="#cb12-68" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-69"><a href="#cb12-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-70"><a href="#cb12-70" aria-hidden="true" tabindex="-1"></a>Test run <span class="in">`spict`</span></span>
-<span id="cb12-71"><a href="#cb12-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-72"><a href="#cb12-72" aria-hidden="true" tabindex="-1"></a><span class="fu">### Testing SPiCT</span></span>
-<span id="cb12-73"><a href="#cb12-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-74"><a href="#cb12-74" aria-hidden="true" tabindex="-1"></a>Finally, we check that the last version of <span class="in">`spict`</span> has been correctly installed. We call the data pre-loaded in the package, <span class="in">`pol`</span>.</span>
-<span id="cb12-75"><a href="#cb12-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-76"><a href="#cb12-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-77"><a href="#cb12-77" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=requireNamespace("spict", quietly=TRUE), fig.height=7,fig.width=8,warning=FALSE,message=FALSE, fig.cap = paste0("SPiCT test")}</span></span>
-<span id="cb12-78"><a href="#cb12-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-79"><a href="#cb12-79" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spict)</span>
-<span id="cb12-80"><a href="#cb12-80" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(pol)</span>
-<span id="cb12-81"><a href="#cb12-81" aria-hidden="true" tabindex="-1"></a>inp <span class="ot">&lt;-</span> pol<span class="sc">$</span>hake</span>
-<span id="cb12-82"><a href="#cb12-82" aria-hidden="true" tabindex="-1"></a>inp<span class="sc">$</span>dteuler <span class="ot">=</span><span class="dv">1</span><span class="sc">/</span><span class="dv">4</span></span>
-<span id="cb12-83"><a href="#cb12-83" aria-hidden="true" tabindex="-1"></a>rep1 <span class="ot">&lt;-</span> <span class="fu">fit.spict</span>(inp)</span>
-<span id="cb12-84"><a href="#cb12-84" aria-hidden="true" tabindex="-1"></a>inp<span class="sc">$</span>priors<span class="sc">$</span>logbkfrac <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">log</span>(<span class="fl">0.3</span>), <span class="fl">0.1</span>, <span class="dv">1</span>)</span>
-<span id="cb12-85"><a href="#cb12-85" aria-hidden="true" tabindex="-1"></a>rep2 <span class="ot">&lt;-</span> <span class="fu">fit.spict</span>(inp)</span>
-<span id="cb12-86"><a href="#cb12-86" aria-hidden="true" tabindex="-1"></a><span class="fu">plotspict.compare</span>(<span class="fu">list</span>(<span class="at">def =</span> rep1, <span class="at">bkprior =</span> rep2))</span>
-<span id="cb12-87"><a href="#cb12-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-88"><a href="#cb12-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-89"><a href="#cb12-89" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-90"><a href="#cb12-90" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-91"><a href="#cb12-91" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-92"><a href="#cb12-92" aria-hidden="true" tabindex="-1"></a>Literature related to SPiCT can be found in <span class="co">[</span><span class="ot">SPiCT Github</span><span class="co">](https://github.com/DTUAqua/spict)</span> under the headline 'Help files', including:</span>
-<span id="cb12-93"><a href="#cb12-93" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-94"><a href="#cb12-94" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>i)   vignette for the package</span>
-<span id="cb12-95"><a href="#cb12-95" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ii)  technical guidelines for using SPiCT</span>
-<span id="cb12-96"><a href="#cb12-96" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>iii) published paper</span>
-<span id="cb12-97"><a href="#cb12-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-98"><a href="#cb12-98" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-99"><a href="#cb12-99" aria-hidden="true" tabindex="-1"></a>Some examples of SPiCT for formal stock assessment in ICES are found below:</span>
-<span id="cb12-100"><a href="#cb12-100" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-101"><a href="#cb12-101" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">WKBMSYSPiCT</span><span class="co">](https://orbit.dtu.dk/en/publications/benchmark-workshop-on-the-development-of-msy-advice-for-category-)</span></span>
-<span id="cb12-102"><a href="#cb12-102" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-103"><a href="#cb12-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">WKBMSYSPiCT2</span><span class="co">](https://ices-library.figshare.com/articles/report/Benchmark_workshop_2_on_development_of_MSY_advice_using_SPiCT_WKBMSYSPiCT2_/23372990/1)</span></span>
-<span id="cb12-104"><a href="#cb12-104" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-105"><a href="#cb12-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Benchmark Workshop for selected elasmobranch stocks (WKBELASMO)</span><span class="co">](https://ices-library.figshare.com/articles/report/Benchmark_Workshop_for_selected_elasmobranch_stocks_WKBELASMO_/22760042)</span></span>
-<span id="cb12-106"><a href="#cb12-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-107"><a href="#cb12-107" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Good practices for surplus production models(Fish.Res.)</span><span class="co">](https://www.sciencedirect.com/science/article/pii/S0165783624000742)</span></span>
-<span id="cb12-108"><a href="#cb12-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-109"><a href="#cb12-109" aria-hidden="true" tabindex="-1"></a><span class="fu">## JABBA: Just Another Bayesian Biomass Assessment </span></span>
-<span id="cb12-110"><a href="#cb12-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-111"><a href="#cb12-111" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">JABBA</span><span class="co">](https://github.com/jabbamodel/JABBA)</span> is a surplus production stock assessment model, including projections, retrospective analysis, and hindcasting (forecasting skills). </span>
-<span id="cb12-112"><a href="#cb12-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-113"><a href="#cb12-113" aria-hidden="true" tabindex="-1"></a>Further details are presented in the paper of <span class="co">[</span><span class="ot">JABBA</span><span class="co">](https://github.com/jabbamodel/JABBA)</span></span>
-<span id="cb12-114"><a href="#cb12-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-115"><a href="#cb12-115" aria-hidden="true" tabindex="-1"></a>Additionally, you can find here a further JABBA development incorporating life history and fisheries’ selectivity into surplus production models:</span>
-<span id="cb12-116"><a href="#cb12-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-117"><a href="#cb12-117" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">JABBA-Select</span><span class="co">](https://www.sciencedirect.com/science/article/abs/pii/S0165783619302103?casa_token=mRUIoC7e5RcAAAAA:wVXwmkGWEKYx7-SjusCensxzkgZJG0s4dcNZ2zlMOXkQOqVLxAcH6bwlaVVbTGsCwruZlm4)</span></span>
-<span id="cb12-118"><a href="#cb12-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-119"><a href="#cb12-119" aria-hidden="true" tabindex="-1"></a>Some examples of JABBA for formal stock assessment in ICCAT are found below:</span>
-<span id="cb12-120"><a href="#cb12-120" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-121"><a href="#cb12-121" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span><span class="co">[</span><span class="ot">Mediterranean albacore</span><span class="co">](https://www.iccat.int/Documents/CVSP/CV078_2021/n_8/CV078080245.pdf)</span></span>
-<span id="cb12-122"><a href="#cb12-122" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-123"><a href="#cb12-123" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span><span class="co">[</span><span class="ot">South Atlantic albacore</span><span class="co">](https://www.iccat.int/Documents/CVSP/CV077_2020/n_7/CV077070352.pdf)</span></span>
-<span id="cb12-124"><a href="#cb12-124" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-125"><a href="#cb12-125" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span><span class="co">[</span><span class="ot">Mediterranean swordfish</span><span class="co">](https://www.iccat.int/Documents/CVSP/CV077_2020/n_3/CV077030508.pdf)</span></span>
-<span id="cb12-126"><a href="#cb12-126" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-127"><a href="#cb12-127" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-128"><a href="#cb12-128" aria-hidden="true" tabindex="-1"></a>Before installing JABBA download and install <span class="co">[</span><span class="ot">`JAGS`</span><span class="co">](https://sourceforge.net/projects/mcmc-jags/)</span>. This is very quick.</span>
-<span id="cb12-129"><a href="#cb12-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-130"><a href="#cb12-130" aria-hidden="true" tabindex="-1"></a>Next install <span class="in">`JABBA`</span> from <span class="in">`github`</span></span>
-<span id="cb12-131"><a href="#cb12-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-132"><a href="#cb12-132" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=F}</span></span>
-<span id="cb12-133"><a href="#cb12-133" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-134"><a href="#cb12-134" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"jabbamodel/JABBA"</span>)</span>
-<span id="cb12-135"><a href="#cb12-135" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-136"><a href="#cb12-136" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-137"><a href="#cb12-137" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-138"><a href="#cb12-138" aria-hidden="true" tabindex="-1"></a>Test run JABBA</span>
-<span id="cb12-139"><a href="#cb12-139" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-140"><a href="#cb12-140" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,echo=FALSE,eval=has_test_fits}</span></span>
-<span id="cb12-141"><a href="#cb12-141" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-142"><a href="#cb12-142" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"rdata/install.test.rdata"</span>)</span>
-<span id="cb12-143"><a href="#cb12-143" aria-hidden="true" tabindex="-1"></a><span class="co">#save(bet1,fitjr, file="rdata/install.test.rdata")</span></span>
-<span id="cb12-144"><a href="#cb12-144" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-145"><a href="#cb12-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-146"><a href="#cb12-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=F}</span></span>
-<span id="cb12-147"><a href="#cb12-147" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-148"><a href="#cb12-148" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JABBA)</span>
-<span id="cb12-149"><a href="#cb12-149" aria-hidden="true" tabindex="-1"></a>jbinput <span class="ot">&lt;-</span> <span class="fu">build_jabba</span>(<span class="at">catch=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>catch,<span class="at">cpue=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>cpue,<span class="at">se=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>se,<span class="at">model.type=</span><span class="st">"Schaefer"</span>,<span class="at">verbose=</span>F)</span>
-<span id="cb12-150"><a href="#cb12-150" aria-hidden="true" tabindex="-1"></a>bet1 <span class="ot">=</span> <span class="fu">fit_jabba</span>(jbinput,<span class="at">quickmcmc=</span><span class="cn">FALSE</span>,<span class="at">verbose=</span><span class="cn">FALSE</span>)</span>
-<span id="cb12-151"><a href="#cb12-151" aria-hidden="true" tabindex="-1"></a>p <span class="ot">=</span> <span class="fu">jbplot_summary</span>(bet1,<span class="at">verbose =</span> F)</span>
-<span id="cb12-152"><a href="#cb12-152" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-153"><a href="#cb12-153" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-154"><a href="#cb12-154" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-155"><a href="#cb12-155" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-156"><a href="#cb12-156" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,echo=FALSE,eval=has_test_fits, fig.height=7,fig.width=8,warning=FALSE,message=FALSE, fig.cap = paste0("JABBA test")}</span></span>
-<span id="cb12-157"><a href="#cb12-157" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JABBA)</span>
-<span id="cb12-158"><a href="#cb12-158" aria-hidden="true" tabindex="-1"></a>p <span class="ot">=</span> <span class="fu">jbplot_summary</span>(bet1,<span class="at">verbose =</span> F)</span>
-<span id="cb12-159"><a href="#cb12-159" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-160"><a href="#cb12-160" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-161"><a href="#cb12-161" aria-hidden="true" tabindex="-1"></a><span class="fu">## JARA: Just Another Red-list Assessment</span></span>
-<span id="cb12-162"><a href="#cb12-162" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-163"><a href="#cb12-163" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">JARA</span><span class="co">](https://github.com/Henning-Winker/JARA)</span> is a Bayesian state-space trend analysis tool. This tool was developed to support decisions regarding the extinction risk of threatened species, incorporating process error and uncertainty. </span>
-<span id="cb12-164"><a href="#cb12-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-165"><a href="#cb12-165" aria-hidden="true" tabindex="-1"></a>Please find some literature, including a description of the model, applications, and most recent implementation below:</span>
-<span id="cb12-166"><a href="#cb12-166" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-167"><a href="#cb12-167" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">JARA: Just Another Red-List Assessment</span><span class="co">](https://www.biorxiv.org/content/10.1101/672899v3.full.pdf)</span></span>
-<span id="cb12-168"><a href="#cb12-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-169"><a href="#cb12-169" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Estimating IUCN Red List population reduction: JARA</span><span class="co">](https://conbio.onlinelibrary.wiley.com/doi/full/10.1111/conl.12688)</span></span>
-<span id="cb12-170"><a href="#cb12-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-171"><a href="#cb12-171" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Half a century of global decline in oceanic sharks and rays</span><span class="co">](https://www.nature.com/articles/s41586-020-03173-9)</span></span>
-<span id="cb12-172"><a href="#cb12-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-173"><a href="#cb12-173" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Coupling state-of-the-art modelling tools for better informed Red List assessments of marine fishes</span><span class="co">](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2664.14601)</span></span>
-<span id="cb12-174"><a href="#cb12-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-175"><a href="#cb12-175" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">The conservation status and population decline of the African penguin deconstructed in space and time</span><span class="co">](https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.6554)</span></span>
-<span id="cb12-176"><a href="#cb12-176" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-177"><a href="#cb12-177" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-178"><a href="#cb12-178" aria-hidden="true" tabindex="-1"></a>However, <span class="in">`JARA`</span> has also established as a tool to create joint CPUE indices from multiple CPUE or survey indices as well as catch reconstructions with missing year/fleet records. For example, JARA can exactly reproduce the Hierarchical analysis of multiple noisy abundance indices by <span class="co">[</span><span class="ot">Conn, 2009</span><span class="co">](https://cdnsciencepub.com/doi/full/10.1139/F09-175?casa_token=yYzUyHEzE1gAAAAA%3AF6Pq5z316C4GADQqqemGSoaV5qCF-1VuVV4MDMtsFwi-0awVchtiFW1ovCER7vLut4SXo4hemg4)</span> to create a joint index with estimated uncertainty</span>
-<span id="cb12-179"><a href="#cb12-179" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-180"><a href="#cb12-180" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-181"><a href="#cb12-181" aria-hidden="true" tabindex="-1"></a>The General Fisheries Commission of the Mediterranean - recently adopted JARA to track the status of Mediterranean stocks</span>
-<span id="cb12-182"><a href="#cb12-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-183"><a href="#cb12-183" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">SoMFi 2025</span><span class="co">](https://openknowledge.fao.org/items/a4b60529-906f-4c6b-a671-c91f9f827564)</span></span>
-<span id="cb12-184"><a href="#cb12-184" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-185"><a href="#cb12-185" aria-hidden="true" tabindex="-1"></a>Similarly, the Joint Research Centre (JRC) of the European Commission has adopted JARA for monitoring trends in stock status against the Common Fisheries Policy </span>
-<span id="cb12-186"><a href="#cb12-186" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-187"><a href="#cb12-187" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Winker et al. 2022</span><span class="co">](https://publications.jrc.ec.europa.eu/repository/handle/JRC129283)</span>. Suitability study of the Bayesian State-Space model ‘JARA’ for stock status indicator estimation (STECF-Adhoc-22-02)</span>
-<span id="cb12-188"><a href="#cb12-188" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-189"><a href="#cb12-189" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">JRC 2024</span><span class="co">](https://publications.jrc.ec.europa.eu/repository/handle/JRC137731)</span> Monitoring the Performance of the Common Fisheries Policy (STECF-Adhoc-24-01)</span>
-<span id="cb12-190"><a href="#cb12-190" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-191"><a href="#cb12-191" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Winker H, Cardinale M, Gerritsen H, Herrera JG, Castellanos P, Farias I, Sampedro P, Moura T, Mosqueira I, Kell L. <span class="co">[</span><span class="ot">The ICES MSY approach to reference point estimation is not precautionary</span><span class="co">](https://academic.oup.com/icesjms/article/82/11/fsaf204/8327677)</span>. ICES Journal of Marine Science. 2025 Nov;82(11):fsaf204.</span>
-<span id="cb12-192"><a href="#cb12-192" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-193"><a href="#cb12-193" aria-hidden="true" tabindex="-1"></a>Like <span class="in">`JABBA`</span>, <span class="in">`JARA`</span> requires <span class="in">`JAGS`</span> to be installed</span>
-<span id="cb12-194"><a href="#cb12-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-195"><a href="#cb12-195" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=F}</span></span>
-<span id="cb12-196"><a href="#cb12-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-197"><a href="#cb12-197" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"henning-winker/JARA"</span>)</span>
-<span id="cb12-198"><a href="#cb12-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-199"><a href="#cb12-199" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-200"><a href="#cb12-200" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-201"><a href="#cb12-201" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-202"><a href="#cb12-202" aria-hidden="true" tabindex="-1"></a>Test run JARA</span>
-<span id="cb12-203"><a href="#cb12-203" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-204"><a href="#cb12-204" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,eval=F}</span></span>
-<span id="cb12-205"><a href="#cb12-205" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-206"><a href="#cb12-206" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JARA)</span>
-<span id="cb12-207"><a href="#cb12-207" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-208"><a href="#cb12-208" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(jaradata)</span>
-<span id="cb12-209"><a href="#cb12-209" aria-hidden="true" tabindex="-1"></a>inp <span class="ot">=</span> jrdat<span class="sc">$</span>Yellowspot_skate</span>
-<span id="cb12-210"><a href="#cb12-210" aria-hidden="true" tabindex="-1"></a>buildjr <span class="ot">&lt;-</span> <span class="fu">build_jara</span>(<span class="at">I =</span> inp<span class="sc">$</span>I,<span class="at">se=</span>inp<span class="sc">$</span>SE,<span class="at">GL=</span><span class="dv">12</span>,<span class="at">silent =</span> T)</span>
-<span id="cb12-211"><a href="#cb12-211" aria-hidden="true" tabindex="-1"></a>fitjr <span class="ot">&lt;-</span> <span class="fu">fit_jara</span>(buildjr,<span class="at">silent =</span> T)</span>
-<span id="cb12-212"><a href="#cb12-212" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-213"><a href="#cb12-213" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_fits</span>(fitjr,<span class="at">silent =</span> T)</span>
-<span id="cb12-214"><a href="#cb12-214" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_jointindex</span>(fitjr)</span>
-<span id="cb12-215"><a href="#cb12-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-216"><a href="#cb12-216" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-217"><a href="#cb12-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-218"><a href="#cb12-218" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=has_test_fits, fig.height=5,fig.width=8,warning=FALSE,message=FALSE, fig.cap = paste0("JARA test")}</span></span>
-<span id="cb12-219"><a href="#cb12-219" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JARA)</span>
-<span id="cb12-220"><a href="#cb12-220" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_fits</span>(fitjr,<span class="at">silent =</span> T)</span>
-<span id="cb12-221"><a href="#cb12-221" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_jointindex</span>(fitjr)</span>
-<span id="cb12-222"><a href="#cb12-222" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-223"><a href="#cb12-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-224"><a href="#cb12-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-225"><a href="#cb12-225" aria-hidden="true" tabindex="-1"></a> </span>
-<span id="cb12-226"><a href="#cb12-226" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-227"><a href="#cb12-227" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-228"><a href="#cb12-228" aria-hidden="true" tabindex="-1"></a><span class="fu">## sessionInfo</span></span>
-<span id="cb12-229"><a href="#cb12-229" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-230"><a href="#cb12-230" aria-hidden="true" tabindex="-1"></a>Once we have confirmed that all packages that will be used during the course have been installed and working properly, we could want to review the session information. Thus, we take a look at the version of all installed packages. </span>
-<span id="cb12-231"><a href="#cb12-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-232"><a href="#cb12-232" aria-hidden="true" tabindex="-1"></a>If you managed to successfully run the whole script of this guideline, **congratulations!**. So, you can confirm that your computer is ready to have fun running stock assessments. </span>
-<span id="cb12-233"><a href="#cb12-233" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-234"><a href="#cb12-234" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,eval=F}</span></span>
-<span id="cb12-235"><a href="#cb12-235" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-236"><a href="#cb12-236" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
-<span id="cb12-237"><a href="#cb12-237" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-238"><a href="#cb12-238" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-239"><a href="#cb12-239" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb12-240"><a href="#cb12-240" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-241"><a href="#cb12-241" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-242"><a href="#cb12-242" aria-hidden="true" tabindex="-1"></a>If you are facing difficulty installing any core package of this guideline ( JABBA and SPiCT), please be aware that most of the issues may be related to installing or updating libraries used by these stock assessment packages. The general recommendation is to check in <span class="in">`sessionInfo`</span> of this guideline and compare it with the version of those installed in your laptop. So you may update packages accordingly. Additionally, check the <span class="in">`Error`</span> message provided in the RStudio console to identify what is the issue and act appropriately. Sometimes, deleting the main folder of a given package and installing it from scratch is needed.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Installation guide"</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Toolbox R packages from R-universe; R, Rtools, SPiCT, JABBA and JARA"</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Demo outputs are shown only when the packages and the stored test fits are available</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>has_test_fits <span class="ot">&lt;-</span> <span class="fu">file.exists</span>(<span class="st">"rdata/install.test.rdata"</span>)</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span>opts_chunk<span class="sc">$</span><span class="fu">set</span>(<span class="at">eval =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## Toolbox R packages from R-universe</span></span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>The toolbox's own R packages are built for Windows, macOS and Linux on <span class="co">[</span><span class="ot">R-universe</span><span class="co">](https://henning-winker.r-universe.dev)</span>, so they install as ready-made binaries with <span class="in">`install.packages()`</span>: no Rtools, Xcode or compiler is needed, even for the packages with compiled TMB code. The list of packages and the troubleshooting notes are kept in the <span class="co">[</span><span class="ot">registry on GitHub</span><span class="co">](https://github.com/Henning-Winker/henning-winker.r-universe.dev)</span>.</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=FALSE}</span></span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>repos <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">hw   =</span> <span class="st">"https://henning-winker.r-universe.dev"</span>,</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">flr  =</span> <span class="st">"https://flr.r-universe.dev"</span>,</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">CRAN =</span> <span class="st">"https://cloud.r-project.org"</span></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"JABBA3"</span>, <span class="st">"JARA2"</span>, <span class="st">"FLicc"</span>, <span class="st">"cpueTargeting"</span>, <span class="st">"FLOSS"</span>, <span class="st">"mmsyFM"</span>, <span class="st">"casimir"</span>),</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">repos =</span> repos</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>All three repositories are needed: the packages come from the first, the FLR dependencies (<span class="in">`FLCore`</span>, <span class="in">`ggplotFL`</span>, <span class="in">`FLBRP`</span>, <span class="in">`FLasher`</span>, <span class="in">`FLife`</span>, <span class="in">`FLRef`</span>) from the <span class="co">[</span><span class="ot">FLR universe</span><span class="co">](https://flr.r-universe.dev)</span>, and everything else from CRAN. To install one package, give only its name, for example <span class="in">`install.packages("JABBA3", repos = repos)`</span>.</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Package <span class="pp">|</span> What it does <span class="pp">|</span> Guides <span class="pp">|</span> Code <span class="pp">|</span> Install page <span class="pp">|</span></span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|---|---|</span></span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **JABBA3** <span class="pp">|</span> Bayesian state-space surplus production models (RTMB); includes CMSY+, SPiCT- and BSM-type set-ups <span class="pp">|</span> <span class="co">[</span><span class="ot">User guide</span><span class="co">](https://henning-winker.github.io/JABBA3/)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/Henning-Winker/JABBA3)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">R-universe</span><span class="co">](https://henning-winker.r-universe.dev/JABBA3)</span> <span class="pp">|</span></span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **JARA2** <span class="pp">|</span> State-space trend analysis, joint indices and IUCN Red List categories (RTMB) <span class="pp">|</span> <span class="co">[</span><span class="ot">User guide</span><span class="co">](https://henning-winker.github.io/JARA2/)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/Henning-Winker/JARA2)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">R-universe</span><span class="co">](https://henning-winker.r-universe.dev/JARA2)</span> <span class="pp">|</span></span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **FLicc** <span class="pp">|</span> Length-interval catch-curve models for single and multiple gears (TMB, FLR) <span class="pp">|</span> <span class="co">[</span><span class="ot">User guide</span><span class="co">](https://henning-winker.github.io/FLicc/FLicc_user_guide.html)</span> · <span class="co">[</span><span class="ot">Intro vignette</span><span class="co">](https://henning-winker.github.io/FLicc/FLicc_intro_vignette.html)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/Henning-Winker/FLicc)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">R-universe</span><span class="co">](https://henning-winker.r-universe.dev/FLicc)</span> <span class="pp">|</span></span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **cpueTargeting** <span class="pp">|</span> CPUE standardisation with targeting, and logbook operating models <span class="pp">|</span> <span class="co">[</span><span class="ot">Website</span><span class="co">](https://henning-winker.github.io/cpueTargeting/)</span> · <span class="co">[</span><span class="ot">Real-data guide</span><span class="co">](https://henning-winker.github.io/cpueTargeting/real-data-guide.html)</span> · <span class="co">[</span><span class="ot">Logbook OM guide</span><span class="co">](https://henning-winker.github.io/cpueTargeting/logbook-om-guide.html)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/Henning-Winker/cpueTargeting)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">R-universe</span><span class="co">](https://henning-winker.r-universe.dev/cpueTargeting)</span> <span class="pp">|</span></span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **FLOSS** <span class="pp">|</span> Operating model and sampling simulator with a known truth <span class="pp">|</span> <span class="co">[</span><span class="ot">Website</span><span class="co">](https://henning-winker.github.io/FLOSS/)</span> · <span class="co">[</span><span class="ot">User guide</span><span class="co">](https://henning-winker.github.io/FLOSS/articles/floss-02-user-guide.html)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/Henning-Winker/FLOSS)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">R-universe</span><span class="co">](https://henning-winker.r-universe.dev/FLOSS)</span> <span class="pp">|</span></span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **mmsyFM** <span class="pp">|</span> Multispecies MSY fleet model for mixed-fishery harvest strategies <span class="pp">|</span> <span class="co">[</span><span class="ot">Website and user guide</span><span class="co">](https://henning-winker.github.io/mmsyFM/)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/Henning-Winker/mmsyFM)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">R-universe</span><span class="co">](https://henning-winker.r-universe.dev/mmsyFM)</span> <span class="pp">|</span></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **casimir** <span class="pp">|</span> Catch and effort survey design and raising, for training <span class="pp">|</span> <span class="co">[</span><span class="ot">Website</span><span class="co">](https://henning-winker.github.io/casimir/)</span> · <span class="co">[</span><span class="ot">User guide</span><span class="co">](https://henning-winker.github.io/casimir/articles/casimir-02-user-guide.html)</span> · <span class="co">[</span><span class="ot">Teaching cards</span><span class="co">](https://henning-winker.github.io/casimir/articles/casimir-03-teaching.html)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">GitHub</span><span class="co">](https://github.com/Henning-Winker/casimir)</span> <span class="pp">|</span> <span class="co">[</span><span class="ot">R-universe</span><span class="co">](https://henning-winker.r-universe.dev/casimir)</span> <span class="pp">|</span></span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a>**Before a course**, update with <span class="in">`update.packages(ask = FALSE, repos = repos)`</span> and restart R. To avoid typing the repositories each time, add them to <span class="in">`.Rprofile`</span> with <span class="in">`usethis::edit_r_profile()`</span>:</span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=FALSE}</span></span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a><span class="fu">options</span>(<span class="at">repos =</span> <span class="fu">c</span>(<span class="at">hw   =</span> <span class="st">"https://henning-winker.r-universe.dev"</span>,</span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a>                  <span class="at">flr  =</span> <span class="st">"https://flr.r-universe.dev"</span>,</span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a>                  <span class="at">CRAN =</span> <span class="st">"https://cloud.r-project.org"</span>))</span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a>If R reports *package 'X' is not available*, check that all three repositories are in `repos` and that R is version 4.1 or later. If installation asks to compile from source, answer **No** to get the binary.</span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a>The sections below cover R itself, Rtools, and the classic packages SPiCT, JABBA and JARA, which are installed from GitHub and need Rtools or JAGS.</span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a><span class="fu">## Install and update r and rstudio</span></span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a>In general the lastest version of R and at least R 4.4 or higher is recommended.</span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a>You can download the Windows version of <span class="co">[</span><span class="ot">R (Last version)</span><span class="co">](https://cran.r-project.org/bin/windows/base/)</span></span>
+<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a>The easier way to do this is by installing the package and accepting the default suggestions. </span>
+<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a>You may be asked to install and update the packages in your previous version of R. You would want to allow it. The latest version is 4.4.1</span>
+<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a>Additionally, you might need to install or update Rstudio</span>
+<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a>You may find the last version <span class="co">[</span><span class="ot">RStudio 2023.12.1+402</span><span class="co">](https://posit.co/download/rstudio-desktop/#download)</span></span>
+<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a>You can check the version of r with _R.version_</span>
+<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a>You should retrieve the below information where version 4.3.2 is indicated</span>
+<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a>**Note**: Please make sure you have updated the version of R that rstudio runs. </span>
+<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a>So, please in RStudio click the 'Tools' tab, go to 'Global options' and 'R version' to link the wished R version to RStudio.</span>
+<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a><span class="in">```{r }</span></span>
+<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a>R.version</span>
+<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a><span class="fu">## Install Rtools</span></span>
+<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-80"><a href="#cb14-80" aria-hidden="true" tabindex="-1"></a>For any R version of 4.3.x, you need to select to install Rtools 43 and for R version 4.4.x, you need to install Rtools 44 <span class="co">[</span><span class="ot">Rtools</span><span class="co">](https://cran.r-project.org/bin/windows/Rtools/)</span>. </span>
+<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a>An _exe_ file will be downloaded. Click on it and follow instructions. </span>
+<span id="cb14-82"><a href="#cb14-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-83"><a href="#cb14-83" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb14-84"><a href="#cb14-84" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-86"><a href="#cb14-86" aria-hidden="true" tabindex="-1"></a>To install SPiCT and JABBA from github needs some additional packages, first and foremost <span class="in">`devtools`</span> and <span class="in">`TMB`</span> (SPict)</span>
+<span id="cb14-87"><a href="#cb14-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-88"><a href="#cb14-88" aria-hidden="true" tabindex="-1"></a>Note that it is recommended to install <span class="in">`TMB`</span> from <span class="in">`type =  source`</span>, which will also be required for running <span class="in">`spict`</span>. The installation of <span class="in">`TMB`</span> required that <span class="in">`Rtools`</span> is correctly installed (see above)!</span>
+<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=F}</span></span>
+<span id="cb14-92"><a href="#cb14-92" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"devtools"</span>)</span>
+<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">"TMB"</span>, <span class="at">type =</span> <span class="st">"source"</span>)</span>
+<span id="cb14-94"><a href="#cb14-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-96"><a href="#cb14-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a><span class="fu">## SPiCT: Surplus Production models in Continuous-Time</span></span>
+<span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">SPiCT</span><span class="co">](https://github.com/DTUAqua/spict)</span> is an R-package for fitting surplus production models in continuous-time to fisheries catch data and biomass indices.</span>
+<span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a>This package requires the installation of <span class="in">`TMB`</span> and <span class="in">`Rtools`</span>. Fortunately, these packages were already installed. In order to access the most recent version of <span class="in">`spict`</span> that, among others, allows us to plot several scenarios at once, we will use the development branch. </span>
+<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,eval=F }</span></span>
+<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"DTUAqua/spict/spict"</span>, <span class="at">ref =</span> <span class="st">"dev"</span>)</span>
+<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-110"><a href="#cb14-110" aria-hidden="true" tabindex="-1"></a>Test run <span class="in">`spict`</span></span>
+<span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-112"><a href="#cb14-112" aria-hidden="true" tabindex="-1"></a><span class="fu">### Testing SPiCT</span></span>
+<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-114"><a href="#cb14-114" aria-hidden="true" tabindex="-1"></a>Finally, we check that the last version of <span class="in">`spict`</span> has been correctly installed. We call the data pre-loaded in the package, <span class="in">`pol`</span>.</span>
+<span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-116"><a href="#cb14-116" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=requireNamespace("spict", quietly=TRUE), fig.height=7,fig.width=8,warning=FALSE,message=FALSE, fig.cap = paste0("SPiCT test")}</span></span>
+<span id="cb14-118"><a href="#cb14-118" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spict)</span>
+<span id="cb14-120"><a href="#cb14-120" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(pol)</span>
+<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a>inp <span class="ot">&lt;-</span> pol<span class="sc">$</span>hake</span>
+<span id="cb14-122"><a href="#cb14-122" aria-hidden="true" tabindex="-1"></a>inp<span class="sc">$</span>dteuler <span class="ot">=</span><span class="dv">1</span><span class="sc">/</span><span class="dv">4</span></span>
+<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a>rep1 <span class="ot">&lt;-</span> <span class="fu">fit.spict</span>(inp)</span>
+<span id="cb14-124"><a href="#cb14-124" aria-hidden="true" tabindex="-1"></a>inp<span class="sc">$</span>priors<span class="sc">$</span>logbkfrac <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">log</span>(<span class="fl">0.3</span>), <span class="fl">0.1</span>, <span class="dv">1</span>)</span>
+<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a>rep2 <span class="ot">&lt;-</span> <span class="fu">fit.spict</span>(inp)</span>
+<span id="cb14-126"><a href="#cb14-126" aria-hidden="true" tabindex="-1"></a><span class="fu">plotspict.compare</span>(<span class="fu">list</span>(<span class="at">def =</span> rep1, <span class="at">bkprior =</span> rep2))</span>
+<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-130"><a href="#cb14-130" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a>Literature related to SPiCT can be found in <span class="co">[</span><span class="ot">SPiCT Github</span><span class="co">](https://github.com/DTUAqua/spict)</span> under the headline 'Help files', including:</span>
+<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>i)   vignette for the package</span>
+<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>ii)  technical guidelines for using SPiCT</span>
+<span id="cb14-136"><a href="#cb14-136" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>iii) published paper</span>
+<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-138"><a href="#cb14-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a>Some examples of SPiCT for formal stock assessment in ICES are found below:</span>
+<span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">WKBMSYSPiCT</span><span class="co">](https://orbit.dtu.dk/en/publications/benchmark-workshop-on-the-development-of-msy-advice-for-category-)</span></span>
+<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">WKBMSYSPiCT2</span><span class="co">](https://ices-library.figshare.com/articles/report/Benchmark_workshop_2_on_development_of_MSY_advice_using_SPiCT_WKBMSYSPiCT2_/23372990/1)</span></span>
+<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-145"><a href="#cb14-145" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Benchmark Workshop for selected elasmobranch stocks (WKBELASMO)</span><span class="co">](https://ices-library.figshare.com/articles/report/Benchmark_Workshop_for_selected_elasmobranch_stocks_WKBELASMO_/22760042)</span></span>
+<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Good practices for surplus production models(Fish.Res.)</span><span class="co">](https://www.sciencedirect.com/science/article/pii/S0165783624000742)</span></span>
+<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a><span class="fu">## JABBA: Just Another Bayesian Biomass Assessment </span></span>
+<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a>For new work use **JABBA3** (RTMB, no JAGS needed), installed from R-universe with the toolbox packages above: <span class="co">[</span><span class="ot">user guide</span><span class="co">](https://henning-winker.github.io/JABBA3/)</span>. Classic JABBA is described below.</span>
+<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">JABBA</span><span class="co">](https://github.com/jabbamodel/JABBA)</span> is a surplus production stock assessment model, including projections, retrospective analysis, and hindcasting (forecasting skills). </span>
+<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a>Further details are presented in the paper of <span class="co">[</span><span class="ot">JABBA</span><span class="co">](https://github.com/jabbamodel/JABBA)</span></span>
+<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a>Additionally, you can find here a further JABBA development incorporating life history and fisheries’ selectivity into surplus production models:</span>
+<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">JABBA-Select</span><span class="co">](https://www.sciencedirect.com/science/article/abs/pii/S0165783619302103?casa_token=mRUIoC7e5RcAAAAA:wVXwmkGWEKYx7-SjusCensxzkgZJG0s4dcNZ2zlMOXkQOqVLxAcH6bwlaVVbTGsCwruZlm4)</span></span>
+<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a>Some examples of JABBA for formal stock assessment in ICCAT are found below:</span>
+<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span><span class="co">[</span><span class="ot">Mediterranean albacore</span><span class="co">](https://www.iccat.int/Documents/CVSP/CV078_2021/n_8/CV078080245.pdf)</span></span>
+<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span><span class="co">[</span><span class="ot">South Atlantic albacore</span><span class="co">](https://www.iccat.int/Documents/CVSP/CV077_2020/n_7/CV077070352.pdf)</span></span>
+<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a><span class="ss">+ </span><span class="co">[</span><span class="ot">Mediterranean swordfish</span><span class="co">](https://www.iccat.int/Documents/CVSP/CV077_2020/n_3/CV077030508.pdf)</span></span>
+<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a>Before installing JABBA download and install <span class="co">[</span><span class="ot">`JAGS`</span><span class="co">](https://sourceforge.net/projects/mcmc-jags/)</span>. This is very quick.</span>
+<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a>Next install <span class="in">`JABBA`</span> from <span class="in">`github`</span></span>
+<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=F}</span></span>
+<span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"jabbamodel/JABBA"</span>)</span>
+<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a>Test run JABBA</span>
+<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,echo=FALSE,eval=has_test_fits}</span></span>
+<span id="cb14-183"><a href="#cb14-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-184"><a href="#cb14-184" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"rdata/install.test.rdata"</span>)</span>
+<span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a><span class="co">#save(bet1,fitjr, file="rdata/install.test.rdata")</span></span>
+<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-187"><a href="#cb14-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=F}</span></span>
+<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JABBA)</span>
+<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a>jbinput <span class="ot">&lt;-</span> <span class="fu">build_jabba</span>(<span class="at">catch=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>catch,<span class="at">cpue=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>cpue,<span class="at">se=</span>iccat<span class="sc">$</span>bet<span class="sc">$</span>se,<span class="at">model.type=</span><span class="st">"Schaefer"</span>,<span class="at">verbose=</span>F)</span>
+<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a>bet1 <span class="ot">=</span> <span class="fu">fit_jabba</span>(jbinput,<span class="at">quickmcmc=</span><span class="cn">FALSE</span>,<span class="at">verbose=</span><span class="cn">FALSE</span>)</span>
+<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a>p <span class="ot">=</span> <span class="fu">jbplot_summary</span>(bet1,<span class="at">verbose =</span> F)</span>
+<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-198"><a href="#cb14-198" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,echo=FALSE,eval=has_test_fits, fig.height=7,fig.width=8,warning=FALSE,message=FALSE, fig.cap = paste0("JABBA test")}</span></span>
+<span id="cb14-199"><a href="#cb14-199" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JABBA)</span>
+<span id="cb14-200"><a href="#cb14-200" aria-hidden="true" tabindex="-1"></a>p <span class="ot">=</span> <span class="fu">jbplot_summary</span>(bet1,<span class="at">verbose =</span> F)</span>
+<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-202"><a href="#cb14-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-203"><a href="#cb14-203" aria-hidden="true" tabindex="-1"></a><span class="fu">## JARA: Just Another Red-list Assessment</span></span>
+<span id="cb14-204"><a href="#cb14-204" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a>For new work use **JARA2** (RTMB, no JAGS needed), installed from R-universe with the toolbox packages above: <span class="co">[</span><span class="ot">user guide</span><span class="co">](https://henning-winker.github.io/JARA2/)</span>. Existing JARA inputs convert with <span class="in">`jara2(build_jara(...))`</span>. The classic JARA package is described below for completeness.</span>
+<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">JARA</span><span class="co">](https://github.com/Henning-Winker/JARA)</span> is a Bayesian state-space trend analysis tool. This tool was developed to support decisions regarding the extinction risk of threatened species, incorporating process error and uncertainty. </span>
+<span id="cb14-208"><a href="#cb14-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-209"><a href="#cb14-209" aria-hidden="true" tabindex="-1"></a>Please find some literature, including a description of the model, applications, and most recent implementation below:</span>
+<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-211"><a href="#cb14-211" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">JARA: Just Another Red-List Assessment</span><span class="co">](https://www.biorxiv.org/content/10.1101/672899v3.full.pdf)</span></span>
+<span id="cb14-212"><a href="#cb14-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-213"><a href="#cb14-213" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Estimating IUCN Red List population reduction: JARA</span><span class="co">](https://conbio.onlinelibrary.wiley.com/doi/full/10.1111/conl.12688)</span></span>
+<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Half a century of global decline in oceanic sharks and rays</span><span class="co">](https://www.nature.com/articles/s41586-020-03173-9)</span></span>
+<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Coupling state-of-the-art modelling tools for better informed Red List assessments of marine fishes</span><span class="co">](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2664.14601)</span></span>
+<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">The conservation status and population decline of the African penguin deconstructed in space and time</span><span class="co">](https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.6554)</span></span>
+<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a>However, <span class="in">`JARA`</span> has also established as a tool to create joint CPUE indices from multiple CPUE or survey indices as well as catch reconstructions with missing year/fleet records. For example, JARA can exactly reproduce the Hierarchical analysis of multiple noisy abundance indices by <span class="co">[</span><span class="ot">Conn, 2009</span><span class="co">](https://cdnsciencepub.com/doi/full/10.1139/F09-175?casa_token=yYzUyHEzE1gAAAAA%3AF6Pq5z316C4GADQqqemGSoaV5qCF-1VuVV4MDMtsFwi-0awVchtiFW1ovCER7vLut4SXo4hemg4)</span> to create a joint index with estimated uncertainty</span>
+<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-225"><a href="#cb14-225" aria-hidden="true" tabindex="-1"></a>The General Fisheries Commission of the Mediterranean - recently adopted JARA to track the status of Mediterranean stocks</span>
+<span id="cb14-226"><a href="#cb14-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">SoMFi 2025</span><span class="co">](https://openknowledge.fao.org/items/a4b60529-906f-4c6b-a671-c91f9f827564)</span></span>
+<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a>Similarly, the Joint Research Centre (JRC) of the European Commission has adopted JARA for monitoring trends in stock status against the Common Fisheries Policy </span>
+<span id="cb14-230"><a href="#cb14-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-231"><a href="#cb14-231" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">Winker et al. 2022</span><span class="co">](https://publications.jrc.ec.europa.eu/repository/handle/JRC129283)</span>. Suitability study of the Bayesian State-Space model ‘JARA’ for stock status indicator estimation (STECF-Adhoc-22-02)</span>
+<span id="cb14-232"><a href="#cb14-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="co">[</span><span class="ot">JRC 2024</span><span class="co">](https://publications.jrc.ec.europa.eu/repository/handle/JRC137731)</span> Monitoring the Performance of the Common Fisheries Policy (STECF-Adhoc-24-01)</span>
+<span id="cb14-234"><a href="#cb14-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-235"><a href="#cb14-235" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Winker H, Cardinale M, Gerritsen H, Herrera JG, Castellanos P, Farias I, Sampedro P, Moura T, Mosqueira I, Kell L. <span class="co">[</span><span class="ot">The ICES MSY approach to reference point estimation is not precautionary</span><span class="co">](https://academic.oup.com/icesjms/article/82/11/fsaf204/8327677)</span>. ICES Journal of Marine Science. 2025 Nov;82(11):fsaf204.</span>
+<span id="cb14-236"><a href="#cb14-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a>Like <span class="in">`JABBA`</span>, <span class="in">`JARA`</span> requires <span class="in">`JAGS`</span> to be installed</span>
+<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-239"><a href="#cb14-239" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=F}</span></span>
+<span id="cb14-240"><a href="#cb14-240" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a>devtools<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">"henning-winker/JARA"</span>)</span>
+<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a>Test run JARA</span>
+<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,eval=F}</span></span>
+<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JARA)</span>
+<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(jaradata)</span>
+<span id="cb14-253"><a href="#cb14-253" aria-hidden="true" tabindex="-1"></a>inp <span class="ot">=</span> jrdat<span class="sc">$</span>Yellowspot_skate</span>
+<span id="cb14-254"><a href="#cb14-254" aria-hidden="true" tabindex="-1"></a>buildjr <span class="ot">&lt;-</span> <span class="fu">build_jara</span>(<span class="at">I =</span> inp<span class="sc">$</span>I,<span class="at">se=</span>inp<span class="sc">$</span>SE,<span class="at">GL=</span><span class="dv">12</span>,<span class="at">silent =</span> T)</span>
+<span id="cb14-255"><a href="#cb14-255" aria-hidden="true" tabindex="-1"></a>fitjr <span class="ot">&lt;-</span> <span class="fu">fit_jara</span>(buildjr,<span class="at">silent =</span> T)</span>
+<span id="cb14-256"><a href="#cb14-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-257"><a href="#cb14-257" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_fits</span>(fitjr,<span class="at">silent =</span> T)</span>
+<span id="cb14-258"><a href="#cb14-258" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_jointindex</span>(fitjr)</span>
+<span id="cb14-259"><a href="#cb14-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-260"><a href="#cb14-260" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-261"><a href="#cb14-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-262"><a href="#cb14-262" aria-hidden="true" tabindex="-1"></a><span class="in">```{r, eval=has_test_fits, fig.height=5,fig.width=8,warning=FALSE,message=FALSE, fig.cap = paste0("JARA test")}</span></span>
+<span id="cb14-263"><a href="#cb14-263" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(JARA)</span>
+<span id="cb14-264"><a href="#cb14-264" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_fits</span>(fitjr,<span class="at">silent =</span> T)</span>
+<span id="cb14-265"><a href="#cb14-265" aria-hidden="true" tabindex="-1"></a><span class="fu">jrplot_jointindex</span>(fitjr)</span>
+<span id="cb14-266"><a href="#cb14-266" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-267"><a href="#cb14-267" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-268"><a href="#cb14-268" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-269"><a href="#cb14-269" aria-hidden="true" tabindex="-1"></a> </span>
+<span id="cb14-270"><a href="#cb14-270" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-271"><a href="#cb14-271" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-272"><a href="#cb14-272" aria-hidden="true" tabindex="-1"></a><span class="fu">## sessionInfo</span></span>
+<span id="cb14-273"><a href="#cb14-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-274"><a href="#cb14-274" aria-hidden="true" tabindex="-1"></a>Once we have confirmed that all packages that will be used during the course have been installed and working properly, we could want to review the session information. Thus, we take a look at the version of all installed packages. </span>
+<span id="cb14-275"><a href="#cb14-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-276"><a href="#cb14-276" aria-hidden="true" tabindex="-1"></a>If you managed to successfully run the whole script of this guideline, **congratulations!**. So, you can confirm that your computer is ready to have fun running stock assessments. </span>
+<span id="cb14-277"><a href="#cb14-277" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-278"><a href="#cb14-278" aria-hidden="true" tabindex="-1"></a><span class="in">```{r,eval=F}</span></span>
+<span id="cb14-279"><a href="#cb14-279" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-280"><a href="#cb14-280" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span>
+<span id="cb14-281"><a href="#cb14-281" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-282"><a href="#cb14-282" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-283"><a href="#cb14-283" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-284"><a href="#cb14-284" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-285"><a href="#cb14-285" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-286"><a href="#cb14-286" aria-hidden="true" tabindex="-1"></a>If you are facing difficulty installing any core package of this guideline ( JABBA and SPiCT), please be aware that most of the issues may be related to installing or updating libraries used by these stock assessment packages. The general recommendation is to check in <span class="in">`sessionInfo`</span> of this guideline and compare it with the version of those installed in your laptop. So you may update packages accordingly. Additionally, check the <span class="in">`Error`</span> message provided in the RStudio console to identify what is the issue and act appropriately. Sometimes, deleting the main folder of a given package and installing it from scratch is needed.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
