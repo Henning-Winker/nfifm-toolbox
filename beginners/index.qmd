@@ -18,11 +18,11 @@ css:
 ```{=html}
 <div class="tbx p-home p-mse p-beg">
 <div class="hero"><h1>For Beginners<span class="pill">Draft</span></h1>
-<p class="lead">A guided first run through the toolbox for users new to stock assessment. Users start from a template dataset, follow four stages with a worked example, and finish with a short scientific advice document of their own. The toolbox gives scientific advice, not management advice: it supports the scientific basis for decisions by describing the status of a stock, how that status was estimated, and how certain it is, while decisions themselves rest with managers and their bodies.</p>
+<p class="lead">A guided first run through the toolbox for users new to stock assessment. Users start from a template dataset, follow four stages with a worked example, and finish with a short scientific advice document of their own. The document reports the status of the stock, how that status was estimated, and how certain it is.</p>
 <div class="jump"><span class="label">On this page</span><a href="#route">The route</a><a href="#steps">Stage by stage</a><a href="#document">The finished document</a><a href="#wording">Wording guide</a><a href="#next">Where to go next</a></div></div>
 
 <div class="band" id="route"><h2>Four stages from data to a scientific advice document</h2>
-<p class="sub">Each stage has a short explanation, a worked example, and a practice task, and users can stop after any stage and return later. The stages map onto the toolbox steps: stages 1 and 2 to 1 Data preparation, stage 3 to 2 Methods, and stage 4 to 3 Advice and MSE. Timings are estimates, to be confirmed after testing with first users.</p>
+<p class="sub">Each stage has a short explanation, a worked example, and a practice task, and users can stop after any stage and return later. The stages map onto the toolbox steps: stages 1 and 2 to 1 Data preparation, stage 3 to 2 Methods, and stage 4 to 3 Advice and harvest strategies. Timings are estimates, to be confirmed after testing with first users.</p>
 <div class="ms-flow"><div class="st" style="--c:#1f6a8a"><b>1 Collect</b><p>Enter catch, effort, and length samples into the data template.</p></div><div class="st" style="--c:#2f7d4f"><b>2 Explore and clean</b><p>Plot the data, find gaps and errors, and save a clean file.</p></div><div class="st" style="--c:#6b4fa0"><b>3 Model with FLicc</b><p>Run a length-based model to estimate stock status.</p></div><div class="st" style="--c:#b84e0b"><b>4 Write the advice</b><p>Summarise results, evidence level, and caveats in one document.</p></div></div></div>
 
 <div class="band tint" id="steps"><h2>What users do at each stage</h2>

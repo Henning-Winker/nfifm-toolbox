@@ -1,7 +1,7 @@
 ---
 title: "mmsyFM"
 subtitle: "Multispecies MSY and harvest strategies for mixed fisheries"
-categories: [multispecies, mixed fisheries, harvest strategies, MSE, Shiny]
+categories: [multispecies, mixed fisheries, harvest strategies, harvest strategy evaluation, Shiny]
 ---
 
 [Draft]{.status-badge .status-draft} [Showcase entry]{.status-badge .status-showcase}

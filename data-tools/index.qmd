@@ -78,7 +78,7 @@ css:
 <div class="band">
 <section id="tools">
 <h2>Tools that support the workflow</h2>
-<p class="sub">Four tools support the workflow. Database set-up serves users beginning without a digital dataset, whereas the other three address specific data types, so users choose according to data held. Numbered badges show workflow stages in which each tool applies.</p>
+<p class="sub">Five tools support the workflow. Database set-up serves users beginning without a digital dataset, and casimir those designing or reviewing how catch and effort are sampled; the other three address specific data types, so users choose according to data held. Numbered badges show workflow stages in which each tool applies.</p>
 <div class="tools">
 
 <div class="tool" style="--c:#2e7d4f;--tint:#eef7f1">
@@ -91,6 +91,18 @@ css:
 <a class="lk off">Data Standards Guide <i>Soon</i></a>
 <a class="lk" href="data-preparation.qmd#method-data-templates">Method data templates <span>&#8594;</span></a>
 <a class="lk">Inventory templates (Excel) <span>&#8594;</span></a>
+</div></div></div>
+
+<div class="tool" style="--c:#8a5a12;--tint:#fbf5ea">
+<div class="th"><h3>casimir</h3><span class="tag">R package and Shiny app &middot; prototype</span></div>
+<div class="tb">
+<p class="obj">Catch Sampling Inference Methods in R. Designs and costs a landing-site catch assessment survey (frame survey, strata, site-days, landings per visit, basket sampling), draws field forms, raises the samples to total catch and effort by species with standard errors, and checks the estimates against a simulated fishery whose true catch is known. Built on the cpueTargeting simulator, with Pedro Barros (FAO) and his training concept on data collection and estimation of fisheries quantities.</p>
+<dl><dt>Use when</dt><dd>A catch and effort survey is being designed or reviewed: how many site-days and landings to sample, what precision a budget in field hours buys, and which field practices bias the totals. Also for training data collectors and analysts.</dd><dt>Works on</dt><dd>Survey design settings and a frame survey; a simulated island fishery with known truth</dd><dt>Feeds into</dt><dd>Catch series with CVs for JABBA3 and CMSY+; effort for cpueTargeting; survey files and an answer key for training</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">3</span><span class="sn">5</span></dd></dl>
+<div class="links">
+<a class="btn" href="https://henning-winker.github.io/casimir/" target="_blank">Open project page &#8599;</a>
+<a class="lk" href="https://henning-winker.github.io/casimir/concept.html" target="_blank">Concept page <span>&#8594;</span></a>
+<a class="lk" href="https://henning-winker.github.io/casimir/articles/casimir-03-teaching.html" target="_blank">Teaching cards <span>&#8594;</span></a>
+<a class="lk" href="https://github.com/Henning-Winker/casimir" target="_blank">Code on GitHub <span>&#8594;</span></a>
 </div></div></div>
 
 <div class="tool" style="--c:#1f5fa8;--tint:#eef4fb">

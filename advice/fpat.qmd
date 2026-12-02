@@ -1,7 +1,7 @@
 ---
 title: "FPAT App"
-subtitle: "Rapid, participatory MSE of management options with openMSE: part of the Fisheries Performance Assessment Toolkit"
-categories: [advice, MSE, openMSE, participatory]
+subtitle: "Rapid, participatory harvest strategy exploration with openMSE: part of the Fisheries Performance Assessment Toolkit"
+categories: [advice, harvest strategy exploration, openMSE, participatory]
 ---
 
 [Draft]{.status-badge .status-draft}
@@ -21,19 +21,19 @@ method_attributes("fpat")
 The **Fisheries Performance Assessment Toolkit (FPAT)** was developed by FAO with the University of Washington and Blue Matter Science under the GEF Coastal Fisheries Initiative, and piloted on ten fisheries in Cabo Verde, Côte d'Ivoire, Ecuador, Indonesia and Senegal (FAO Technical Paper 737). It runs as a four-step cycle:
 
 ::: {.path}
-[1 · Benchmarking: FPI and governance scores](../methods/empirical/fpi.qmd){.step} [→]{.arrow} [2 · Planning: FPAT App MSE]{.step} [→]{.arrow} [3 · Decision-making]{.step} [→]{.arrow} [4 · Monitoring, then repeat]{.step}
+[1 · Benchmarking: FPI and governance scores](../methods/empirical/fpi.qmd){.step} [→]{.arrow} [2 · Planning: FPAT App]{.step} [→]{.arrow} [3 · Decision-making]{.step} [→]{.arrow} [4 · Monitoring, then repeat]{.step}
 :::
 
 This page covers step 2, the **FPAT App**: a Shiny app that builds an operating model from the FPAT workbook and projects the stock under alternative management procedures, so that stakeholders can see how catch limits, effort limits, size limits or closures are likely to change abundance and catch. The manual describes it as a *fishery management calculator*. Step 1 is documented under [Fishery Performance Indicators](../methods/empirical/fpi.qmd).
 
 | Field | Entry |
 |---|---|
-| **Family / class** | Management strategy evaluation → Rapid participatory MSE |
+| **Family / class** | Harvest strategy evaluation → Rapid participatory harvest strategy exploration |
 | **Method name** | FPAT App (openMSE) |
 | **Short description** | Closed-loop simulation of a single stock under a fixed menu of management procedures, conditioned on catch, life-history and fishery information from the FPAT workbook. |
 | **Main outputs** | Historical reconstruction of the stock; projected catch and spawning biomass relative to $B_{MSY}$ and current levels; trade-off plots across management procedures |
 | **Typical use case** | Workshops with scientists and technical managers that compare feasible measures identified in the FPI/governance benchmarking |
-| **Place in the toolbox** | Screening end of the [Advice and MSE](index.qmd) pillar. Formal testing of a harvest control rule against a set of operating models is done with [FLR mse](mse.qmd); joint advice in mixed fisheries with [mmsyFM](../methods/multispecies/mmsyfm.qmd). |
+| **Place in the toolbox** | Screening end of the [harvest strategy evaluation](../mse/index.qmd) subtab: exploration of a fixed menu of measures. Formal testing of a harvest control rule against a set of operating models is done with [FLR mse](mse.qmd); joint advice in mixed fisheries with [mmsyFM](../methods/multispecies/mmsyfm.qmd). |
 
 ## 1 · Data {#data}
 
@@ -115,7 +115,7 @@ method_warnings("fpat")
 | Field | Entry |
 |---|---|
 | **Applications / case studies** | Coastal Fisheries Initiative workshops in West Africa (Cabo Verde, Côte d'Ivoire, Senegal), Indonesia and Latin America (TP 737, Chapter 6): comparisons of size limits with the status quo; data-collection priorities; feasibility of TACs given monitoring and enforcement. |
-| **Workshop format** | Three-day MSE workshop for 4–12 scientists and technical managers after the assessment workshop; see [Training and apps](../training/index.qmd#from-assessment-to-management-fpat-workshops). |
+| **Workshop format** | Three-day harvest strategy exploration workshop for 4–12 scientists and technical managers after the assessment workshop; see [Training and apps](../training/index.qmd#from-assessment-to-management-fpat-workshops). |
 | **References** | De Alessi, M., Anderson, C., Carruthers, T., Hordyk, A., Sock, F. & Gutierrez, N.L. (2026). *The Fisheries Performance Assessment Toolkit (FPAT): a practical manual.* FAO Fisheries and Aquaculture Technical Paper 737. Rome, FAO (in press). <br> Hordyk, A., Huynh, Q. & Carruthers, T. (2025). MSEtool: Management Strategy Evaluation Toolkit. R package, <https://msetool.openmse.com/>. |
 
 ::: {.catalogue-example-grid}

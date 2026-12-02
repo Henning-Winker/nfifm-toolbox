@@ -18,7 +18,7 @@ link_name <- function(m, site_root) {
   sprintf('<a href="%s%s">%s</a>', site_root, sub("\\.qmd$", ".html", m$page), m$name)
 }
 
-# Filterable crosswalk; `category` selects Assessment / Data and CPUE tools / Advice and MSE.
+# Filterable crosswalk; `category` selects Assessment / Data and CPUE tools / Advice and harvest strategies.
 crosswalk_table <- function(site_root = "../", category = NULL) {
   m <- read_methods()
   if (!is.null(category)) m <- m[m$category %in% category, ]

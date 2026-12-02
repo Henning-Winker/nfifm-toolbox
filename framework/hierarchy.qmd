@@ -57,7 +57,7 @@ Stock assessment methods
 - [Length compositions]{.app-label}<br>[[fishualizeR](../data-tools/fishualizer.qmd)]{.method-label}
 :::
 ::: {.class-card .note-box}
-### Advice and MSE
+### Advice and harvest strategies
 
 - [Reference points, advice tables]{.app-label}<br>[[FLRef](../advice/flref.qmd)]{.method-label}
 - [HCR testing]{.app-label}<br>[[FLR mse](../advice/mse.qmd)]{.method-label}

@@ -25,7 +25,7 @@ method_attributes("flicc")
 | **Method name** | FLicc (R/FLR/TMB): length-interval catch curves |
 | **Short description** | Equilibrium length-interval catch curve that explains the length composition of the catch by growth, natural mortality, fishing mortality and gear selectivity, integrated over length bins. LBSPR, LBB and fishblicc are each a configuration of FLicc. |
 | **Main outputs** | SPR by year with CI, $F_{SPR}$ reference points, exploitable potential ratio (EPR, the LBB $B/B_0$), steepness-corrected $B/B_{tgt}$, selectivity by gear, length-based indicators (LBIspr, LBImean), yield/SPR contours over selectivity and F. |
-| **Typical use case** | Length-frequency data by gear and year with life-history information and no reliable index or age data; multi-gear fisheries with asymptotic and dome-shaped selectivity; estimation model in an FLR MSE. |
+| **Typical use case** | Length-frequency data by gear and year with life-history information and no reliable index or age data; multi-gear fisheries with asymptotic and dome-shaped selectivity; estimation model in closed-loop simulation with FLR msE. |
 
 FLicc brings the main lines of length-based per-recruit assessment into one framework, built on FLR and fitted with TMB:
 
@@ -40,7 +40,7 @@ On this basis FLicc adds what a routine assessment and management procedure need
 
 ::: {.callout-tip}
 ## Full documentation
-The complete [FLicc user guide](../../resources/guides/FLicc_user_guide.html) (H. Winker, FAO-NFI, October 2026) covers the assessment step by step (Part I), the technical options (Part II) and use in MSE (Part III).
+The complete [FLicc user guide](../../resources/guides/FLicc_user_guide.html) (H. Winker, FAO-NFI, October 2026) covers the assessment step by step (Part I), the technical options (Part II) and use in closed-loop simulation (Part III).
 :::
 
 
@@ -100,7 +100,7 @@ sprcur_flicc(fit)
 
 | Field | Entry |
 |---|---|
-| **Software / tools** | R package `FLicc` ([henning-winker/FLicc](https://github.com/henning-winker/FLicc)); depends on `FLCore`, `ggplotFL`, `TMB`. MSE: `flicc.sa()`, `lbi.hcr()`, `rfb.flicc.hcr()`. |
+| **Software / tools** | R package `FLicc` ([henning-winker/FLicc](https://github.com/henning-winker/FLicc)); depends on `FLCore`, `ggplotFL`, `TMB`. Closed-loop simulation: `flicc.sa()`, `lbi.hcr()`, `rfb.flicc.hcr()`. |
 | **Implementation notes** | Default: `pop_model = "gtg"`, `obs_model = "dm"`, `dm_theta = "saturating"`, all years fitted jointly. `pop_model = "gamma"` + `obs_model = "nb"` reproduces fishblicc; `lbb_flicc()` reproduces LBB. |
 | **Key parameters** | F by year (random walk, `sigmaF`), selectivity parameters per gear, Dirichlet-multinomial precision; fixed $L_\infty$, CVL, $M$, $k$. |
 | **Priors / fixed inputs** | Growth ($L_\infty$, CVL) and M fixed by default; optional priors (`linf.sd`); `sigmaF` fixed at 0.3 by default. |
@@ -146,7 +146,7 @@ sprcur_flicc(fit)
 | Tail | `tail_cut` at about 0.80–0.85 × $L_\infty$, as a length |
 | Missing data | Keep zeros, rely on the random walk |
 | Status | SPR at the year's F; `s` for $B/B_{tgt}$ under Beverton–Holt; `plot_LBAdvice(flicc2FLStockR(fit))` |
-| MSE | Fixed `sigmaF`, absolute tail cut, `se = FALSE`; tune with the HCR |
+| Closed-loop simulation | Fixed `sigmaF`, absolute tail cut, `se = FALSE`; tune with the HCR |
 
 See also the general [diagnostics](../../guidance/diagnostics.qmd) and [sensitivity](../../guidance/sensitivity.qmd) guidance.
 
@@ -192,7 +192,7 @@ method_warnings("flicc")
 | **Do not use when** | Length samples are not representative of the catch; $L_\infty$ is inconsistent with the largest fish; strong recruitment pulses dominate the compositions and are read as F. |
 | **Common misuses** | Unsupported dome-shaped selectivity that inflates SPR; using raw counts in the thousands with a multinomial likelihood; treating equilibrium SPR as current status during rebuilding. |
 | **Pre-use checklist** | The 10 FLicc checks (sample size, consistency, largest fish vs $L_\infty$, catch curves, life history, selectivity, convergence, fit, retrospective, indicators). |
-| **Advice suitability** | Status relative to $F_{SPR}$; indicator-based HCRs; estimation model in MSE (`flicc.sa()`). |
+| **Advice suitability** | Status relative to $F_{SPR}$; indicator-based HCRs; estimation model in harvest strategy evaluation (`flicc.sa()`). |
 
 ## Case studies and references {#case-studies-and-references}
 

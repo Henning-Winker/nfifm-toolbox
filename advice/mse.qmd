@@ -1,7 +1,7 @@
 ---
 title: "FLR mse"
 subtitle: "Testing HCRs and management procedures"
-categories: [advice, MSE, FLR]
+categories: [advice, harvest strategy evaluation, FLR]
 ---
 
 [Basic]{.status-badge .status-basic}
@@ -21,9 +21,9 @@ method_attributes("mse")
 
 | Field | Entry |
 |---|---|
-| **Family / class** | Management strategy evaluation → Simplified and full MSE |
+| **Family / class** | Harvest strategy evaluation → Closed-loop simulation with feedback control |
 | **Method name** | FLR mse |
-| **Short description** | FLR management strategy evaluation framework for testing harvest control rules and management procedures against operating models. |
+| **Short description** | FLR framework for closed-loop simulation with feedback control: harvest control rules and management procedures are tested against operating models, with an estimation model updating what each rule sees. The same framework can serve a full management strategy evaluation (agreed objectives, a reference set of operating models, a formal stakeholder process), but the toolbox uses it for harvest strategy evaluation. |
 | **Main outputs** | Performance of HCRs against risk, yield and stability |
 | **Typical use case** | Testing HCRs and management procedures |
 

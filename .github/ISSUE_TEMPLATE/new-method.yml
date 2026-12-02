@@ -17,7 +17,7 @@ body:
         - Dynamic pool models – age- or length-structured dynamic
         - Multispecies and mixed fisheries
         - Data and CPUE tool
-        - Advice and MSE tool
+        - Advice and harvest strategy tool
         - Other / unsure
     validations: {required: true}
   - type: checkboxes

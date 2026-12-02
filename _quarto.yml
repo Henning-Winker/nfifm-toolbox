@@ -32,7 +32,7 @@ website:
         href: data-tools/index.qmd
       - text: "2 Methods"
         href: methods/index.qmd
-      - text: "3 Advice and MSE"
+      - text: "3 Advice and harvest strategies"
         href: advice/index.qmd
       - text: "Data simulation"
         href: simulation/index.qmd
@@ -100,7 +100,7 @@ website:
           - data-tools/cpuetargeting.qmd
           - data-tools/fishualizer.qmd
           - data-tools/jara.qmd
-      - section: "Advice and MSE"
+      - section: "Advice and harvest strategies"
         contents:
           - advice/index.qmd
           - advice/flref.qmd
