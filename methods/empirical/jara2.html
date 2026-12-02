@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-757d10af6ff715a99c46a0941ba45002.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-0d92cbbb03ce6491c7726e12373bf1ae.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-757d10af6ff715a99c46a0941ba45002.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-497586e0d2c03a13d3eeeb5726b27947.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e3d608924d8f07ebdc6daf50948dfd29.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-497586e0d2c03a13d3eeeb5726b27947.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1023,7 +1023,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p><strong>Data template:</strong> <span class="todo">To be added</span>. Prepare the data first with the <a href="../../data-tools/data-preparation.html">data preparation workflow</a>.</p>
+<p><strong>Data template:</strong> indices with log-scale SEs by year, as in <a href="../../data/templates/catch_index.csv"><code>catch_index.csv</code></a> without the catch column; <code>jara2()</code> also reads <code>FLIndices</code>, JABBA3 data objects and JABBA or JARA inputs, and FLOSS output through <code>as_flr()</code> (see <a href="../../data-tools/data-preparation.html#readers-and-converters">readers and converters</a>). Prepare the data first with the <a href="../../data-tools/data-preparation.html">data preparation workflow</a>.</p>
 </section>
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">2 · Method</h2>
@@ -1864,7 +1864,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Fleet / gear handling** <span class="pp">|</span> <span class="co">[</span><span class="ot">To be completed</span><span class="co">]</span>{.todo} <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">&gt;&lt;</span><span class="kw">small</span><span class="dt">&gt;</span>Explains whether fleets or gears should be split or combined.<span class="dt">&lt;/</span><span class="kw">small</span><span class="dt">&gt;</span> <span class="pp">|</span></span>
 <span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Missing data handling** <span class="pp">|</span> Gaps are handled by the state-space process; series need not overlap in every year. <span class="pp">|</span></span>
 <span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>**Data template:** <span class="co">[</span><span class="ot">To be added</span><span class="co">]</span>{.todo}. Prepare the data first with the <span class="co">[</span><span class="ot">data preparation workflow</span><span class="co">](../../data-tools/data-preparation.qmd)</span>.</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>**Data template:** indices with log-scale SEs by year, as in <span class="co">[</span><span class="ot">`catch_index.csv`</span><span class="co">](../../data/templates/catch_index.csv)</span> without the catch column; <span class="in">`jara2()`</span> also reads <span class="in">`FLIndices`</span>, JABBA3 data objects and JABBA or JARA inputs, and FLOSS output through <span class="in">`as_flr()`</span> (see <span class="co">[</span><span class="ot">readers and converters</span><span class="co">](../../data-tools/data-preparation.qmd#readers-and-converters)</span>). Prepare the data first with the <span class="co">[</span><span class="ot">data preparation workflow</span><span class="co">](../../data-tools/data-preparation.qmd)</span>.</span>
 <span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2 · Method {#method}</span></span>
