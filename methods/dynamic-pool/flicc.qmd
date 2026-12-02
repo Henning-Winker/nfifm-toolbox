@@ -100,7 +100,7 @@ sprcur_flicc(fit)
 
 | Field | Entry |
 |---|---|
-| **Software / tools** | R package `FLicc` ([henning-winker/FLicc](https://github.com/henning-winker/FLicc)); depends on `FLCore`, `ggplotFL`, `TMB`. Closed-loop simulation: `flicc.sa()`, `lbi.hcr()`, `rfb.flicc.hcr()`. |
+| **Software / tools** | R package `FLicc`: [install from R-universe](https://henning-winker.r-universe.dev/FLicc) (`install.packages("FLicc", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))`); [code on GitHub](https://github.com/Henning-Winker/FLicc); [user guide](https://henning-winker.github.io/FLicc/FLicc_user_guide.html); [intro vignette](https://henning-winker.github.io/FLicc/FLicc_intro_vignette.html); depends on `FLCore`, `ggplotFL`, `TMB`. Closed-loop simulation: `flicc.sa()`, `lbi.hcr()`, `rfb.flicc.hcr()`. |
 | **Implementation notes** | Default: `pop_model = "gtg"`, `obs_model = "dm"`, `dm_theta = "saturating"`, all years fitted jointly. `pop_model = "gamma"` + `obs_model = "nb"` reproduces fishblicc; `lbb_flicc()` reproduces LBB. |
 | **Key parameters** | F by year (random walk, `sigmaF`), selectivity parameters per gear, Dirichlet-multinomial precision; fixed $L_\infty$, CVL, $M$, $k$. |
 | **Priors / fixed inputs** | Growth ($L_\infty$, CVL) and M fixed by default; optional priors (`linf.sd`); `sigmaF` fixed at 0.3 by default. |

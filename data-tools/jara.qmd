@@ -1,7 +1,7 @@
 ---
-title: "JARA"
-subtitle: "Multiple noisy indices; missing years"
-categories: [data, joint index, trends, Bayesian]
+title: "JARA2"
+subtitle: "Trends from noisy indices or census counts: joint index, rate of change and IUCN Red List categories"
+categories: [data, joint index, trends, state-space, IUCN, RTMB]
 ---
 
 [Basic]{.status-badge .status-basic}
@@ -22,32 +22,32 @@ method_attributes("jara")
 | Field | Entry |
 |---|---|
 | **Family / class** | CPUE and abundance indices → Joint index and trend analysis |
-| **Method name** | JARA |
-| **Short description** | Bayesian state-space model for trends: combines several noisy abundance indices with missing years into a joint index and estimates rates of decline. |
-| **Main outputs** | Joint index with uncertainty, population trend and decline rates |
-| **Typical use case** | Multiple noisy indices; missing years |
+| **Method name** | JARA2 (Just Another Red-list Assessment, next generation): [user guide](https://henning-winker.github.io/JARA2/) · [GitHub](https://github.com/Henning-Winker/JARA2) · [install from R-universe](https://henning-winker.r-universe.dev/JARA2) |
+| **Short description** | State-space trend model (a random walk with drift on log abundance) fitted in RTMB in a few seconds, with full posteriors through NUTS when needed. Combines several noisy abundance indices or census counts, with missing years, into a joint trend; estimates rates of change, by time block if needed; and turns the change over three generations into IUCN Red List category probabilities. Successor of JARA (R/JAGS), with the same model and plot names. |
+| **Main outputs** | Joint index with uncertainty; population trajectory and projection; rate of change overall and by time block; IUCN category probabilities (criteria A1–A4); joint indicators across stocks; retrospective and hindcast diagnostics |
+| **Typical use case** | Several noisy indices with missing years that need one trend before assessment; trend-based status where no assessment model can be fitted; extinction-risk screening for the IUCN Red List; monitoring the share of stocks improving across a region (as in SoMFi) |
 
 ::: {.callout-tip}
 ## Basic entry
 This page is populated with the information available so far. Full documentation will follow the pattern of the showcase entries ([FLicc](../methods/dynamic-pool/flicc.qmd), [cpueTargeting](../data-tools/cpuetargeting.qmd), [FishualizeR](../data-tools/fishualizer.qmd), [mmsyFM](../methods/multispecies/mmsyfm.qmd)). Use **Edit this page** (top right) or open a *New method entry* issue to contribute.
 :::
 
-Repository: [Henning-Winker/JARA](https://github.com/Henning-Winker/JARA). Builds joint indices from multiple noisy series (Conn 2009 approach) and estimates trends and decline rates; adopted by GFCM (SoMFi 2025) and JRC (STECF).
+Repository: [Henning-Winker/JARA2](https://github.com/Henning-Winker/JARA2); [user guide](https://henning-winker.github.io/JARA2/). JARA2 replaces JARA (R/JAGS), which builds joint indices from multiple noisy series (Conn 2009 approach) and estimates trends and decline rates, and which was adopted by GFCM (SoMFi 2025) and JRC (STECF). JARA2 reproduces the JARA results on all eight example datasets, and existing JARA inputs convert with `jara2(build_jara(...))`.
 
 
 ## 1 · Data {#data}
 
 | Field | Entry |
 |---|---|
-| **Minimum data** | One or more abundance indices (as recorded in the method selector). |
+| **Minimum data** | One or more relative abundance indices with log-scale SEs, or census counts; generation length for IUCN categories. |
 | **Preferred data** | [To be completed]{.todo} <br><small>Describes additional data that improve performance or interpretation.</small> |
-| **Optional auxiliary data** | [To be completed]{.todo} <br><small>Lists supporting information such as effort or related inputs.</small> |
+| **Optional auxiliary data** | Uncertainty in generation length (`GL.cv`); break years for time blocks; several series per colony for census data. |
 | **Data quality considerations** | [To be completed]{.todo} <br><small>Highlights representativeness, consistency and screening needs.</small> |
 | **Pre-processing steps** | [To be completed]{.todo} <br><small>Specifies preparation steps before fitting or calculation.</small> |
 | **Standardization needs** | [To be completed]{.todo} <br><small>Identifies whether indices or samples require standardization.</small> |
 | **Aggregation / binning choices** | [To be completed]{.todo} <br><small>Documents how catches, ages or lengths should be grouped.</small> |
 | **Fleet / gear handling** | [To be completed]{.todo} <br><small>Explains whether fleets or gears should be split or combined.</small> |
-| **Missing data handling** | [To be completed]{.todo} <br><small>Describes treatment of gaps and partial information.</small> |
+| **Missing data handling** | Gaps are handled by the state-space process; series need not overlap in every year. |
 
 **Data template:** [To be added]{.todo}. Prepare the data first with the [data preparation workflow](../data-tools/data-preparation.qmd).
 
@@ -56,11 +56,11 @@ Repository: [Henning-Winker/JARA](https://github.com/Henning-Winker/JARA). Build
 
 | Field | Entry |
 |---|---|
-| **Software / tools** | JARA (R/JAGS) |
-| **Implementation notes** | [To be completed]{.todo} <br><small>Captures practical details relevant to coding or interpretation.</small> |
+| **Software / tools** | R package `JARA2` (RTMB, successor of JARA): [install from R-universe](https://henning-winker.r-universe.dev/JARA2) (`install.packages("JARA2", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))`); [code on GitHub](https://github.com/Henning-Winker/JARA2); [user guide](https://henning-winker.github.io/JARA2/). Classic JARA (R/JAGS): [github.com/Henning-Winker/JARA](https://github.com/Henning-Winker/JARA). |
+| **Implementation notes** | `jara2()` takes data frames, `FLIndices`, JABBA3 data objects and JABBA or JARA inputs; graphics are shared with JABBA3 (`plot(fit)` summary panel, `jrplot_*` functions). |
 | **Key parameters** | [To be completed]{.todo} <br><small>Lists principal model parameters or derived quantities.</small> |
 | **Priors / fixed inputs** | [To be completed]{.todo} <br><small>Documents fixed values, priors and externally supplied assumptions.</small> |
-| **Error structure** | Process + observation error |
+| **Error structure** | Process error (shared or per component, optional AR(1)) + observation error |
 | **State-space formulation** | Yes |
 | **Core assumptions** | [To be completed]{.todo} <br><small>Summarizes the assumptions needed for valid interpretation.</small> |
 
@@ -71,7 +71,7 @@ Repository: [Henning-Winker/JARA](https://github.com/Henning-Winker/JARA). Build
 | **Main sensitivities** | [To be completed]{.todo} <br><small>Identifies parameters, inputs or settings to which results are most sensitive.</small> |
 | **Likely violations** | [To be completed]{.todo} <br><small>Highlights common ways the assumptions may be broken in practice.</small> |
 | **Expected bias** | [To be completed]{.todo} <br><small>Describes likely bias or misleading inference under assumption violation.</small> |
-| **Warning signs** | [To be completed]{.todo} <br><small>Lists simple indicators that the method may be unsuitable.</small> |
+| **Warning signs** | Runs tests failing on one-step-ahead residuals; large retrospective pattern (Mohn's rho) or poor hindcast skill (MASE); indices with conflicting trends combined into one. |
 
 #### Sensitivity demos
 
@@ -92,14 +92,14 @@ method_warnings("jara")
 | **Do not use when** | [To be completed]{.todo} <br><small>Lists data situations or configurations under which the method should not be applied.</small> |
 | **Common misuses** | [To be completed]{.todo} <br><small>Describes frequent ways the method is applied incorrectly and their consequences.</small> |
 | **Pre-use checklist** | [To be completed]{.todo} <br><small>Minimum checks to pass before results are used for advice.</small> |
-| **Advice suitability** | Input data, trend status |
+| **Advice suitability** | Input data (joint index); trend-based status and rate of change; IUCN Red List categories; regional indicators of the share of stocks improving |
 
 ## Case studies and references {#case-studies-and-references}
 
 | Field | Entry |
 |---|---|
 | **Applications / case studies** | [To be completed]{.todo} <br><small>Links to worked examples or comparative applications.</small> |
-| **References** | Sherley, R.B. et al. (2020) Estimating IUCN Red List population reduction: JARA. *Conservation Letters* 13: e12688; Winker, H. et al. (2019) JARA: Just Another Red-List Assessment (bioRxiv 672899). |
+| **References** | Sherley, R.B. et al. (2020) Estimating IUCN Red List population reduction: JARA. *Conservation Letters* 13: e12688; Winker, H., Pacoureau, N. & Sherley, R.B. (2020) JARA: Just Another Red-List Assessment (bioRxiv 672899). JARA2 user guide: <https://henning-winker.github.io/JARA2/>. |
 
 ::: {.catalogue-example-grid}
 ::: {.catalogue-example}

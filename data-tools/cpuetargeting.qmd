@@ -76,7 +76,7 @@ export_index(fit, "cpue_index.csv", model = "DPC")   # index with log SE for SPi
 
 | Field | Entry |
 |---|---|
-| **Software / tools** | `remotes::install_github("henning-winker/cpueTargeting")`; needs `ggplot2`, `mgcv` for model fitting. |
+| **Software / tools** | R package `cpueTargeting`: [install from R-universe](https://henning-winker.r-universe.dev/cpueTargeting) (`install.packages("cpueTargeting", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))`); [code on GitHub](https://github.com/Henning-Winker/cpueTargeting); [website](https://henning-winker.github.io/cpueTargeting/), [real-data guide](https://henning-winker.github.io/cpueTargeting/real-data-guide.html), [logbook OM guide](https://henning-winker.github.io/cpueTargeting/logbook-om-guide.html); needs `ggplot2`, `mgcv` for model fitting. |
 | **Implementation notes** | Operating models: `simulate_cluster()`, `simulate_bathymetric()` (WKBMSYSPICT CPUE guidelines), `simulate_tuna()` (hook depth by HBF), `simulate_logbook()` (messy logbook with known truth). |
 | **Key parameters** | Species set threshold, number of PCs (Optimal Coordinates test), number of clusters, model terms, error family. |
 | **Priors / fixed inputs** | [To be completed]{.todo} <br><small>Documents fixed values, priors and externally supplied assumptions.</small> |

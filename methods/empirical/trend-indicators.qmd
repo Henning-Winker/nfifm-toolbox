@@ -32,7 +32,7 @@ method_attributes("trendind")
 This page is populated with the information available so far. Full documentation will follow the pattern of the showcase entries ([FLicc](../../methods/dynamic-pool/flicc.qmd), [cpueTargeting](../../data-tools/cpuetargeting.qmd), [FishualizeR](../../data-tools/fishualizer.qmd), [mmsyFM](../../methods/multispecies/mmsyfm.qmd)). Use **Edit this page** (top right) or open a *New method entry* issue to contribute.
 :::
 
-Placeholder. Trends of standardised CPUE ([cpueTargeting](../../data-tools/cpuetargeting.qmd)) or joint indices ([JARA](../../data-tools/jara.qmd)) are preferred over nominal series.
+Placeholder. Trends of standardised CPUE ([cpueTargeting](../../data-tools/cpuetargeting.qmd)) or joint indices ([JARA2](../../data-tools/jara.qmd)) are preferred over nominal series.
 
 
 ## 1 · Data {#data}

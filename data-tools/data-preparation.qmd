@@ -18,7 +18,7 @@ Fishery data are often used at face value as inputs to data-limited assessments 
 | **3. Database set-up and formats** | Organise data in long format, one record per observation, with validation rules and a log of every change. | Excel data validation; CSV | Inputs in the [method templates](#method-data-templates) |
 | **4. Cleaning and outliers** | Clean text and categories (species names, gear codes, units), check numbers and dates, identify outliers (IQR, MAD, plots) and decide how to handle them, keeping "interesting" outliers that carry real signal. | Excel; [FishualizeR](fishualizer.qmd) | Corrected dataset plus change log |
 | **5. Exploratory data analysis** | Data coverage over time and space; information content of length compositions (selectivity, sample size, representativeness); catch and effort trends; abundance indices (representativeness, short series versus exploitation history). | [FishualizeR](fishualizer.qmd) | Decisions on which years, gears and areas can be used |
-| **6. Data-type tools** | Standardise CPUE, combine indices, prepare length compositions by gear and year. | [cpueTargeting](cpuetargeting.qmd), [JARA](jara.qmd), [FishualizeR](fishualizer.qmd) | Standardised index with SE; length compositions; joint index |
+| **6. Data-type tools** | Standardise CPUE, combine indices, prepare length compositions by gear and year. | [cpueTargeting](cpuetargeting.qmd), [JARA2](jara.qmd), [FishualizeR](fishualizer.qmd) | Standardised index with SE; length compositions; joint index |
 
 ## Checks that most often change the assessment
 

@@ -45,7 +45,7 @@ css:
 <div class="card" style="left:940px;top:0px"><div class="ch"><span class="num" style="background:#2b8ac7">3</span><h3>Database set-up</h3></div><p>Stores data in long format with one record per observation, supported by validation rules and a change log.</p><div class="chips"><a class="chip db">Database set-up</a><a class="chip tpl"><b>CSV</b>Method data templates</a></div></div>
 <div class="card" style="left:940px;top:360px"><div class="ch"><span class="num" style="background:#2273ae">4</span><h3>Cleaning and outliers</h3></div><p>Standardises names, codes and units, checks numbers and dates, and reviews outliers, retaining those that carry real signal.</p><div class="chips"><a class="chip oth plain">Excel</a><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
 <div class="card" style="left:490px;top:360px"><div class="ch"><span class="num" style="background:#1d7a94">5</span><h3>Exploratory analysis</h3></div><p>Examines coverage over time and space, quality of length compositions, catch and effort trends, and representativeness of indices.</p><div class="chips"><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
-<div class="card" style="left:40px;top:360px"><div class="ch"><span class="num" style="background:#2a9a84">6</span><h3>Data-type tools</h3></div><p>Standardises CPUE, combines indices and prepares length compositions by gear and year, depending on data held.</p><div class="chips"><a class="chip cpue" href="cpuetargeting.qmd">cpueTargeting</a><a class="chip jara" href="jara.qmd">JARA</a><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
+<div class="card" style="left:40px;top:360px"><div class="ch"><span class="num" style="background:#2a9a84">6</span><h3>Data-type tools</h3></div><p>Standardises CPUE, combines indices and prepares length compositions by gear and year, depending on data held.</p><div class="chips"><a class="chip cpue" href="cpuetargeting.qmd">cpueTargeting</a><a class="chip jara" href="jara.qmd">JARA2</a><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
 <div class="card" style="left:40px;top:720px;height:110px;border:2px solid #2e8b57"><div class="ch"><span class="num" style="background:#2e8b57">&#8594;</span><h3>Method selector (step 2)*</h3></div><p style="margin:0">Uses the completed inventory to show which methods data can support.</p></div>
 </div></div>
 <p class="fnote">* <b>No dataset is perfect.</b> Whatever cannot be corrected is recorded as a caveat and carried into the next tool, so later advice reflects real limits of the data rather than an assumption of completeness.</p>
@@ -100,9 +100,11 @@ css:
 <dl><dt>Use when</dt><dd>A catch and effort survey is being designed or reviewed: how many site-days and landings to sample, what precision a budget in field hours buys, and which field practices bias the totals. Also for training data collectors and analysts.</dd><dt>Works on</dt><dd>Survey design settings and a frame survey; a simulated island fishery with known truth</dd><dt>Feeds into</dt><dd>Catch series with CVs for JABBA3 and CMSY+; effort for cpueTargeting; survey files and an answer key for training</dd><dt>Stages</dt><dd><span class="sn">1</span><span class="sn">3</span><span class="sn">5</span></dd></dl>
 <div class="links">
 <a class="btn" href="https://henning-winker.github.io/casimir/" target="_blank">Open project page &#8599;</a>
-<a class="lk" href="https://henning-winker.github.io/casimir/concept.html" target="_blank">Concept page <span>&#8594;</span></a>
+<a class="lk" href="https://henning-winker.github.io/casimir/" target="_blank">Website <span>&#8594;</span></a>
+<a class="lk" href="https://henning-winker.github.io/casimir/articles/casimir-02-user-guide.html" target="_blank">User guide <span>&#8594;</span></a>
 <a class="lk" href="https://henning-winker.github.io/casimir/articles/casimir-03-teaching.html" target="_blank">Teaching cards <span>&#8594;</span></a>
 <a class="lk" href="https://github.com/Henning-Winker/casimir" target="_blank">Code on GitHub <span>&#8594;</span></a>
+<a class="lk" href="https://henning-winker.r-universe.dev/casimir" target="_blank">Install from R-universe <span>&#8594;</span></a>
 </div></div></div>
 
 <div class="tool" style="--c:#1f5fa8;--tint:#eef4fb">
@@ -123,22 +125,25 @@ css:
 <p class="obj">Standardises real catch and effort data from multispecies and multi-tactic fisheries where targeting changes over time, and tests through simulated operating models how well standardisation copes with such changes.</p>
 <dl><dt>Use when</dt><dd>CPUE comes from logbooks or observers in a fishery where targeting changes over time, and must be standardised before it serves as an index.</dd><dt>Works on</dt><dd>Commercial logbook or observer CPUE</dd><dt>Feeds into</dt><dd>SPiCT, JABBA, BSM or empirical rules</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
 <div class="links">
-<a class="btn">Open project page &#8599;</a>
-<a class="lk" href="cpuetargeting.qmd">Real-data guide <span>&#8594;</span></a>
-<a class="lk">Logbook example <span>&#8594;</span></a>
-<a class="lk">Logbook data template <span>&#8594;</span></a>
-<a class="lk">Code on GitHub <span>&#8594;</span></a>
+<a class="btn" href="https://henning-winker.github.io/cpueTargeting/" target="_blank">Open project page &#8599;</a>
+<a class="lk" href="https://henning-winker.github.io/cpueTargeting/" target="_blank">Website <span>&#8594;</span></a>
+<a class="lk" href="https://henning-winker.github.io/cpueTargeting/real-data-guide.html" target="_blank">Real-data guide <span>&#8594;</span></a>
+<a class="lk" href="https://henning-winker.github.io/cpueTargeting/logbook-om-guide.html" target="_blank">Logbook OM guide <span>&#8594;</span></a>
+<a class="lk" href="cpuetargeting.qmd">Toolbox entry page <span>&#8594;</span></a>
+<a class="lk" href="https://github.com/Henning-Winker/cpueTargeting" target="_blank">Code on GitHub <span>&#8594;</span></a>
+<a class="lk" href="https://henning-winker.r-universe.dev/cpueTargeting" target="_blank">Install from R-universe <span>&#8594;</span></a>
 </div></div></div>
 
 <div class="tool" style="--c:#6b4fa0;--tint:#f4f0fa">
-<div class="th"><h3>JARA</h3><span class="tag">R package</span></div>
+<div class="th"><h3>JARA2</h3><span class="tag">R package</span></div>
 <div class="tb">
-<p class="obj">Combines several noisy abundance indices, including series with missing years, into a joint index using a Bayesian state-space model, and estimates population trends and rates of decline with uncertainty.</p>
-<dl><dt>Use when</dt><dd>Several abundance indices exist, possibly with missing years, and users need one joint trend with its uncertainty.</dd><dt>Works on</dt><dd>One or more abundance indices</dd><dt>Feeds into</dt><dd>Trend status and input data for assessment</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
+<p class="obj">Combines several noisy abundance indices, including series with missing years, into a joint index with a state-space model fitted in seconds, and estimates population trends, rates of change and IUCN Red List categories with uncertainty. Successor of JARA, which GFCM and JRC use for stock-status trends.</p>
+<dl><dt>Use when</dt><dd>Several abundance indices exist, possibly with missing years, and users need one joint trend with its uncertainty.</dd><dt>Works on</dt><dd>One or more abundance indices</dd><dt>Feeds into</dt><dd>Joint index for JABBA3 and other assessments; trend status and IUCN Red List categories</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
 <div class="links">
-<a class="btn">Open on GitHub &#8599;</a>
-<a class="lk off">Manual <i>To be added</i></a>
+<a class="btn" href="https://henning-winker.github.io/JARA2/" target="_blank">Open user guide &#8599;</a>
 <a class="lk" href="jara.qmd">Toolbox entry page <span>&#8594;</span></a>
+<a class="lk" href="https://github.com/Henning-Winker/JARA2" target="_blank">Code on GitHub <span>&#8594;</span></a>
+<a class="lk" href="https://henning-winker.r-universe.dev/JARA2" target="_blank">Install from R-universe <span>&#8594;</span></a>
 </div></div></div>
 
 </div>

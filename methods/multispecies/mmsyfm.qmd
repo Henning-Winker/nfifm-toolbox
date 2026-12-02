@@ -73,7 +73,7 @@ plot_kobe(list("Status quo" = sq, "Safeguarded MMSY" = opt), sys)
 
 | Field | Entry |
 |---|---|
-| **Software / tools** | `remotes::install_github("Henning-Winker/mmsyFM")`; Shiny app `mmsyFM::run_app()`. Authors: H. Winker, R. Amoroso, M. Pons, R. Sharma. Licence MIT. |
+| **Software / tools** | R package `mmsyFM`: [install from R-universe](https://henning-winker.r-universe.dev/mmsyFM) (`install.packages("mmsyFM", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))`); [code on GitHub](https://github.com/Henning-Winker/mmsyFM); [website and user guide](https://henning-winker.github.io/mmsyFM/); Shiny app `mmsyFM::run_app()`. Authors: H. Winker, R. Amoroso, M. Pons, R. Sharma. Licence MIT. |
 | **Implementation notes** | Key functions: `ms_status_quo()`, `ms_optimise()`, `hcr_effort()`, `ms_tune_hcr()`, `ms_perf()`, `plot_kobe()`, `plot_quilt()`. Examples: `atlantic_system()` (10 stocks, 6 métiers, 3 segments) and `got_system_draft()` (Gulf of Thailand, 20 stock groups). |
 | **Key parameters** | Stock $r$, $K$, price; catchability matrix; segment loyalty, efficiency and costs; profit preference $\gamma$; fleet capacity. |
 | **Priors / fixed inputs** | [To be completed]{.todo} <br><small>Documents fixed values, priors and externally supplied assumptions.</small> |

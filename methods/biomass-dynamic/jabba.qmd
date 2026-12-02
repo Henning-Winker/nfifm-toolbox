@@ -60,7 +60,7 @@ JABBA is particularly useful where:
 
 | Field | Entry |
 |---|---|
-| **Software / tools** | R package `JABBA` + JAGS; [installation](../../resources/installation.qmd) |
+| **Software / tools** | R package `JABBA3` (RTMB, no JAGS needed): [install from R-universe](https://henning-winker.r-universe.dev/JABBA3) (`install.packages("JABBA3", repos = c("https://henning-winker.r-universe.dev", "https://flr.r-universe.dev", "https://cloud.r-project.org"))`); [code on GitHub](https://github.com/Henning-Winker/JABBA3); [user guide](https://henning-winker.github.io/JABBA3/). Classic `JABBA` (R + JAGS): [installation](../../resources/installation.qmd). |
 | **Implementation notes** | [To be completed]{.todo} <br><small>Captures practical details relevant to coding or interpretation.</small> |
 | **Key parameters** | $r$, $K$, $\psi = B_1/K$, shape $m$, $q$, $\sigma_{proc}$, $\sigma_{obs}$. |
 | **Priors / fixed inputs** | Formal Bayesian priors on $r$, $K$, $\psi$, shape, process and observation variance, catchability. |

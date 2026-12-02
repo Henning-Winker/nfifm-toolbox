@@ -1,6 +1,6 @@
 ---
 title: "Installation guide"
-subtitle: "R, Rtools, SPiCT, JABBA and JARA"
+subtitle: "Toolbox R packages from R-universe; R, Rtools, SPiCT, JABBA and JARA"
 ---
 
 ```{r}
@@ -9,6 +9,46 @@ subtitle: "R, Rtools, SPiCT, JABBA and JARA"
 has_test_fits <- file.exists("rdata/install.test.rdata")
 knitr::opts_chunk$set(eval = TRUE)
 ```
+
+## Toolbox R packages from R-universe
+
+The toolbox's own R packages are built for Windows, macOS and Linux on [R-universe](https://henning-winker.r-universe.dev), so they install as ready-made binaries with `install.packages()`: no Rtools, Xcode or compiler is needed, even for the packages with compiled TMB code. The list of packages and the troubleshooting notes are kept in the [registry on GitHub](https://github.com/Henning-Winker/henning-winker.r-universe.dev).
+
+```{r, eval=FALSE}
+repos <- c(
+  hw   = "https://henning-winker.r-universe.dev",
+  flr  = "https://flr.r-universe.dev",
+  CRAN = "https://cloud.r-project.org"
+)
+install.packages(
+  c("JABBA3", "JARA2", "FLicc", "cpueTargeting", "FLOSS", "mmsyFM", "casimir"),
+  repos = repos
+)
+```
+
+All three repositories are needed: the packages come from the first, the FLR dependencies (`FLCore`, `ggplotFL`, `FLBRP`, `FLasher`, `FLife`, `FLRef`) from the [FLR universe](https://flr.r-universe.dev), and everything else from CRAN. To install one package, give only its name, for example `install.packages("JABBA3", repos = repos)`.
+
+| Package | What it does | Guides | Code | Install page |
+|---|---|---|---|---|
+| **JABBA3** | Bayesian state-space surplus production models (RTMB); includes CMSY+, SPiCT- and BSM-type set-ups | [User guide](https://henning-winker.github.io/JABBA3/) | [GitHub](https://github.com/Henning-Winker/JABBA3) | [R-universe](https://henning-winker.r-universe.dev/JABBA3) |
+| **JARA2** | State-space trend analysis, joint indices and IUCN Red List categories (RTMB) | [User guide](https://henning-winker.github.io/JARA2/) | [GitHub](https://github.com/Henning-Winker/JARA2) | [R-universe](https://henning-winker.r-universe.dev/JARA2) |
+| **FLicc** | Length-interval catch-curve models for single and multiple gears (TMB, FLR) | [User guide](https://henning-winker.github.io/FLicc/FLicc_user_guide.html) · [Intro vignette](https://henning-winker.github.io/FLicc/FLicc_intro_vignette.html) | [GitHub](https://github.com/Henning-Winker/FLicc) | [R-universe](https://henning-winker.r-universe.dev/FLicc) |
+| **cpueTargeting** | CPUE standardisation with targeting, and logbook operating models | [Website](https://henning-winker.github.io/cpueTargeting/) · [Real-data guide](https://henning-winker.github.io/cpueTargeting/real-data-guide.html) · [Logbook OM guide](https://henning-winker.github.io/cpueTargeting/logbook-om-guide.html) | [GitHub](https://github.com/Henning-Winker/cpueTargeting) | [R-universe](https://henning-winker.r-universe.dev/cpueTargeting) |
+| **FLOSS** | Operating model and sampling simulator with a known truth | [Website](https://henning-winker.github.io/FLOSS/) · [User guide](https://henning-winker.github.io/FLOSS/articles/floss-02-user-guide.html) | [GitHub](https://github.com/Henning-Winker/FLOSS) | [R-universe](https://henning-winker.r-universe.dev/FLOSS) |
+| **mmsyFM** | Multispecies MSY fleet model for mixed-fishery harvest strategies | [Website and user guide](https://henning-winker.github.io/mmsyFM/) | [GitHub](https://github.com/Henning-Winker/mmsyFM) | [R-universe](https://henning-winker.r-universe.dev/mmsyFM) |
+| **casimir** | Catch and effort survey design and raising, for training | [Website](https://henning-winker.github.io/casimir/) · [User guide](https://henning-winker.github.io/casimir/articles/casimir-02-user-guide.html) · [Teaching cards](https://henning-winker.github.io/casimir/articles/casimir-03-teaching.html) | [GitHub](https://github.com/Henning-Winker/casimir) | [R-universe](https://henning-winker.r-universe.dev/casimir) |
+
+**Before a course**, update with `update.packages(ask = FALSE, repos = repos)` and restart R. To avoid typing the repositories each time, add them to `.Rprofile` with `usethis::edit_r_profile()`:
+
+```{r, eval=FALSE}
+options(repos = c(hw   = "https://henning-winker.r-universe.dev",
+                  flr  = "https://flr.r-universe.dev",
+                  CRAN = "https://cloud.r-project.org"))
+```
+
+If R reports *package 'X' is not available*, check that all three repositories are in `repos` and that R is version 4.1 or later. If installation asks to compile from source, answer **No** to get the binary.
+
+The sections below cover R itself, Rtools, and the classic packages SPiCT, JABBA and JARA, which are installed from GitHub and need Rtools or JAGS.
 
 ## Install and update r and rstudio
 
@@ -106,6 +146,8 @@ Some examples of SPiCT for formal stock assessment in ICES are found below:
 
 ## JABBA: Just Another Bayesian Biomass Assessment 
 
+For new work use **JABBA3** (RTMB, no JAGS needed), installed from R-universe with the toolbox packages above: [user guide](https://henning-winker.github.io/JABBA3/). Classic JABBA is described below.
+
 [JABBA](https://github.com/jabbamodel/JABBA) is a surplus production stock assessment model, including projections, retrospective analysis, and hindcasting (forecasting skills). 
 
 Further details are presented in the paper of [JABBA](https://github.com/jabbamodel/JABBA)
@@ -157,6 +199,8 @@ p = jbplot_summary(bet1,verbose = F)
 ```
 
 ## JARA: Just Another Red-list Assessment
+
+For new work use **JARA2** (RTMB, no JAGS needed), installed from R-universe with the toolbox packages above: [user guide](https://henning-winker.github.io/JARA2/). Existing JARA inputs convert with `jara2(build_jara(...))`. The classic JARA package is described below for completeness.
 
 [JARA](https://github.com/Henning-Winker/JARA) is a Bayesian state-space trend analysis tool. This tool was developed to support decisions regarding the extinction risk of threatened species, incorporating process error and uncertainty. 
 
