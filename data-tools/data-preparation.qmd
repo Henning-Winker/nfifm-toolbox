@@ -48,15 +48,16 @@ Each method expects its inputs in a fixed layout. Download a template, fill it f
 
 ### Readers and converters
 
-Two routes now have common readers, so real and simulated data go into the methods the same way: catch, indices and effort into JABBA3, and length and age data into FLicc. FLOSS writes simulated data straight into both.
+Common readers now link the data to three methods, so real and simulated data go in the same way: catch, indices and effort into JABBA3, indices into JARA2, and length and age data into FLicc. FLOSS writes simulated data straight into all three.
 
-**Catch, indices and effort → JABBA3**
+**Catch, indices and effort → JABBA3; indices → JARA2**
 
 | Function | Package | What it does |
 |---|---|---|
 | `jb3_data()` | JABBA3 | Collects catch (`FLQuant`, `FLQuants` by fleet, or a table of year and catch) and indices (`FLIndices` with the log-scale SE in `index.var`, or tables of index and SE by year), plus auxiliary series such as effort, into the assessment data object. |
 | `jb3_data_jabba()`, `jbdat2flr()`, `flr2jbdat()` | JABBA3 | Read classic JABBA input tables, and convert between those tables and FLR objects. |
 | `as_flr()` | FLOSS | Returns, for one species and dataset, catch by fleet, `FLIndices` for the fleet CPUE and survey with SEs from the sampling CV, and effort by fleet: `jb3_data(f$catch, f$indices, auxiliary = f$effort)`. Also writes `floss_flr.rds` with `export_data()`. |
+| `jara2()`, `jr2_data()` | JARA2 | Read indices as tables of index and SE by year, `FLIndices` (for example `jara2(f$indices, GL = 8)` on FLOSS output), JABBA3 data objects, or JABBA and JARA inputs, so one dataset serves both the assessment and the trend analysis. |
 
 **Length frequencies, age-length keys and life history → FLicc**
 
@@ -68,7 +69,7 @@ Two routes now have common readers, so real and simulated data go into the metho
 | `raise_lfd()`, `lbspr_flicc()` | FLicc | Raise samples to the catch by gear; convert LBSPR inputs and settings. |
 | `write_flicc()`, `flicc_inputs()` | FLOSS | Write FLicc-ready files, one folder per species, or return them as tables or FLR objects. |
 
-Walkthrough: [From FLOSS to FLicc](../resources/guides/FLOSS_to_FLicc.html), eleven steps from a simulated fishery to a fit, including age-length keys, raising, sexed data and LBSPR inputs. The JABBA3 route is available in the released packages. The FLicc readers are on the FLicc `floss-io` and FLOSS `flicc-io` branches and become available on R-universe once merged. Logbooks (cpueTargeting) are next.
+Walkthrough: [From FLOSS to FLicc](../resources/guides/FLOSS_to_FLicc.html), eleven steps from a simulated fishery to a fit, including age-length keys, raising, sexed data and LBSPR inputs. The JABBA3 and JARA2 routes are available in the released packages. The FLicc readers are on the FLicc `floss-io` and FLOSS `flicc-io` branches and become available on R-universe once merged. Logbooks (cpueTargeting) are next.
 
 [Templates are first drafts; method owners to confirm.]{.todo}
 

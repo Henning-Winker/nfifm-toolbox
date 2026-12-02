@@ -68,7 +68,7 @@ Repository: [Henning-Winker/JARA2](https://github.com/Henning-Winker/JARA2); [us
 | **Fleet / gear handling** | [To be completed]{.todo} <br><small>Explains whether fleets or gears should be split or combined.</small> |
 | **Missing data handling** | Gaps are handled by the state-space process; series need not overlap in every year. |
 
-**Data template:** [To be added]{.todo}. Prepare the data first with the [data preparation workflow](../../data-tools/data-preparation.qmd).
+**Data template:** indices with log-scale SEs by year, as in [`catch_index.csv`](../../data/templates/catch_index.csv) without the catch column; `jara2()` also reads `FLIndices`, JABBA3 data objects and JABBA or JARA inputs, and FLOSS output through `as_flr()` (see [readers and converters](../../data-tools/data-preparation.qmd#readers-and-converters)). Prepare the data first with the [data preparation workflow](../../data-tools/data-preparation.qmd).
 
 
 ## 2 · Method {#method}
