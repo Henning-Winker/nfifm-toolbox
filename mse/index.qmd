@@ -36,7 +36,7 @@ css:
 <div class="col" style="--c:#0f766e"><h3>When data are limited</h3><ul>
 <li>Users can move directly from step 2 to the Advice subtab, recording the lack of a tested harvest strategy as a caveat.</li>
 <li>FPAT App offers quick, participatory exploration of measures without a full assessment, but gives no stand-alone catch advice.</li>
-<li>Data simulation can supply example data, to practise closed-loop simulation or to test how a rule performs.</li></ul></div></div></div>
+<li>FLOSS, on the Data simulation tab, builds operating models from life history, selectivity and a target MSY. These can condition closed-loop simulation with FLR mse, to practise or to test how a rule performs.</li></ul></div></div></div>
 
 <div class="band" id="tools"><h2>Tools</h2>
 <p class="sub">Single-species tools test rules for one stock, and multispecies tools address mixed fisheries. Each lists the data needed, what it produces, and the resources available. Items marked as to be added are still being completed.</p>

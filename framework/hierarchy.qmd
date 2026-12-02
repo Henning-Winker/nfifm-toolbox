@@ -41,9 +41,9 @@ Stock assessment methods
 ::: {.class-card .dyn-card}
 ### Multispecies and mixed fisheries
 
-#### Technical interactions
+#### Multispecies assessment
 
-- [Multispecies MSY, effort and closure rules]{.app-label}<br>[[mmsyFM](../methods/multispecies/mmsyfm.qmd)]{.method-label}
+- [No toolbox tool yet]{.app-label}<br>[Assess the main stocks one by one; joint rules are evaluated with [mmsyFM](../methods/multispecies/mmsyfm.qmd) under harvest strategy evaluation]{.method-label}
 :::
 :::
 
@@ -53,20 +53,22 @@ Stock assessment methods
 
 - [Inventory, cleaning, EDA]{.app-label}<br>[[Data preparation workflow (TP 706)](../data-tools/data-preparation.qmd)]{.method-label}
 - [CPUE standardisation]{.app-label}<br>[[cpueTargeting](../data-tools/cpuetargeting.qmd)]{.method-label}
-- [Joint indices, trends]{.app-label}<br>[[JARA](../data-tools/jara.qmd)]{.method-label}
 - [Length compositions]{.app-label}<br>[[fishualizeR](../data-tools/fishualizer.qmd)]{.method-label}
+- [Simulated input data]{.app-label}<br>[[FLOSS](../simulation/index.qmd)]{.method-label}
 :::
 ::: {.class-card .note-box}
 ### Advice and harvest strategies
 
 - [Reference points, advice tables]{.app-label}<br>[[FLRef](../advice/flref.qmd)]{.method-label}
 - [HCR testing]{.app-label}<br>[[FLR mse](../advice/mse.qmd)]{.method-label}
+- [Mixed-fishery harvest strategies]{.app-label}<br>[[mmsyFM](../methods/multispecies/mmsyfm.qmd)]{.method-label}
 :::
 ::: {.class-card .note-box}
-### Fishery indicators
+### Fishery indicators and trend analysis
 
 - [Exploitation history, trends]{.app-label}<br>[[Exploitation history](../methods/empirical/exploitation-history.qmd) / [Trend indicators](../methods/empirical/trend-indicators.qmd)]{.method-label}
-- [Length-based indicators]{.app-label}<br>[[LBI](../methods/empirical/lbi.qmd)]{.method-label}
+- [Trend analysis of indices, counts or stock indicators]{.app-label}<br>[[JARA2](../methods/empirical/jara2.qmd)]{.method-label}
+- [Length-based indicators]{.app-label}<br>[[LBIs, computed in FLicc](../methods/empirical/lbi.qmd)]{.method-label}
 - [Multi-indicator, risk]{.app-label}<br>[[Dashboards](../methods/empirical/dashboard.qmd) / [PSA](../methods/empirical/psa.qmd)]{.method-label}
 - [Indicator-based HCRs]{.app-label}<br>[FLicc `lbi.hcr()`, `rfb.flicc.hcr()`]{.method-label}
 :::

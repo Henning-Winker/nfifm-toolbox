@@ -259,7 +259,7 @@ method_warnings("fishualizer")
 :::
 
 ::: {.fz-pills}
-**Related:** [cpueTargeting](../data-tools/cpuetargeting.qmd) [JARA](../data-tools/jara.qmd)
+**Related:** [cpueTargeting](../data-tools/cpuetargeting.qmd) [LBIs in FLicc](../methods/empirical/lbi.qmd)
 :::
 
 Not sure which tool fits your data? Use the [method selector](../select/index.qmd).

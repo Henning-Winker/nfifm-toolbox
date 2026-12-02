@@ -32,7 +32,7 @@ method_attributes("lbi")
 This page is populated with the information available so far. Full documentation will follow the pattern of the showcase entries ([FLicc](../../methods/dynamic-pool/flicc.qmd), [cpueTargeting](../../data-tools/cpuetargeting.qmd), [FishualizeR](../../data-tools/fishualizer.qmd), [mmsyFM](../../methods/multispecies/mmsyfm.qmd)). Use **Edit this page** (top right) or open a *New method entry* issue to contribute.
 :::
 
-First entry of the **empirical indicator** branch. Runs in the [Stock Monitoring Tool](../../training/smt.qmd). FLicc provides `lbi.hcr()` and `rfb.flicc.hcr()` for indicator-based harvest control rules.
+First entry of the **empirical indicator** branch. Computed in [FLicc](../dynamic-pool/flicc.qmd) with `lbi_flicc()` and plotted with `plot_lbi()` ([user guide](https://henning-winker.github.io/FLicc/FLicc_user_guide.html); [install from R-universe](https://henning-winker.r-universe.dev/FLicc)), on length compositions prepared with [FishualizeR](../../data-tools/fishualizer.qmd); also runs in the [Stock Monitoring Tool](../../training/smt.qmd). FLicc provides `lbi.hcr()` and `rfb.flicc.hcr()` for indicator-based harvest control rules, which can be tested in [harvest strategy evaluation](../../mse/index.qmd).
 
 
 ## 1 · Data {#data}

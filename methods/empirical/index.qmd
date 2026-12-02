@@ -9,7 +9,8 @@ Not every stock can be assessed with a model, and models are not the only eviden
 |---|---|---|---|
 | **Exploitation history** | Catch trajectory, fishery development, timeline of events | Phase of development, triage, context for any assessment | [Exploitation history indicators](exploitation-history.qmd) |
 | **Trends** | Catch, standardised CPUE, effort, fleet capacity | Direction of change, trend-based rules | [Trend indicators](trend-indicators.qmd) |
-| **Size-based** | Length compositions, life-history reference lengths | Selectivity and exploitation pattern | [Length-based indicators (LBI)](lbi.qmd) |
+| **Trend analysis** | One or more indices, census counts or stock indicators | Rate of change by time block, P(growth), management effects, multistock indicators, Red List status | [JARA2](jara2.qmd) |
+| **Size-based** | Length compositions, life-history reference lengths | Selectivity and exploitation pattern; indicator-based rules | [Length-based indicators (LBI)](lbi.qmd), computed in FLicc |
 | **Multi-indicator** | Several indicators, including local and traditional knowledge | Traffic-light status, agreed management responses | [Multi-indicator dashboards](dashboard.qmd) |
 | **Risk-based** | Life history and fishery exposure | Prioritising which stocks to assess | [PSA](psa.qmd) |
 | **Fishery performance** | Expert and interview scores of ecology, economics, community and governance | Benchmarking, choice of interventions, monitoring (FPAT step 1) | [FPI and governance](fpi.qmd) |

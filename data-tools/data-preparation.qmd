@@ -18,7 +18,7 @@ Fishery data are often used at face value as inputs to data-limited assessments 
 | **3. Database set-up and formats** | Organise data in long format, one record per observation, with validation rules and a log of every change. | Excel data validation; CSV | Inputs in the [method templates](#method-data-templates) |
 | **4. Cleaning and outliers** | Clean text and categories (species names, gear codes, units), check numbers and dates, identify outliers (IQR, MAD, plots) and decide how to handle them, keeping "interesting" outliers that carry real signal. | Excel; [FishualizeR](fishualizer.qmd) | Corrected dataset plus change log |
 | **5. Exploratory data analysis** | Data coverage over time and space; information content of length compositions (selectivity, sample size, representativeness); catch and effort trends; abundance indices (representativeness, short series versus exploitation history). | [FishualizeR](fishualizer.qmd) | Decisions on which years, gears and areas can be used |
-| **6. Data-type tools** | Standardise CPUE, combine indices, prepare length compositions by gear and year. | [cpueTargeting](cpuetargeting.qmd), [JARA2](jara.qmd), [FishualizeR](fishualizer.qmd) | Standardised index with SE; length compositions; joint index |
+| **6. Data-type tools** | Standardise CPUE, prepare length compositions by gear and year, and put each dataset into the method templates; simulated data in the same formats for practice. Indices are combined at the start of step 2 (JABBA3, JARA2). | [cpueTargeting](cpuetargeting.qmd), [FishualizeR](fishualizer.qmd), [FLOSS](../simulation/index.qmd) | Standardised index with SE; length compositions; joint index |
 
 ## Checks that most often change the assessment
 
@@ -39,11 +39,36 @@ Each method expects its inputs in a fixed layout. Download a template, fill it f
 
 | Template | For | Columns |
 |---|---|---|
-| [`length_long.csv`](../data/templates/length_long.csv) | FLicc, LBSPR, LBB, fishblicc | `len` (bin lower bound), `year`, `data` (count), `qname` (gear) |
-| [`catch_index.csv`](../data/templates/catch_index.csv) | SPiCT, JABBA, BSM | `year`, `catch`, `index_1`, `se_1` (add `index_2`, `se_2` …) |
+| [`length_long.csv`](../data/templates/length_long.csv) | FLicc, LBSPR, LBB, fishblicc | `gear`, `year`, `len` (lower class limit in cm), `n` (count); optional `sex` (F, M, U). One species per file. |
+| [`alk_long.csv`](../data/templates/alk_long.csv) | FLicc (growth from age-length keys) | `gear`, `year`, `age`, `len` (cm), `n`; or one row per fish with `age` empty for unaged fish; optional `sex` |
+| [`catch_index.csv`](../data/templates/catch_index.csv) | JABBA3, SPiCT, BSM | `year`, `catch`, `index_1`, `se_1` (add `index_2`, `se_2` …) |
 | [`logbook_long.csv`](../data/templates/logbook_long.csv) | cpueTargeting | `trip`, `vessel`, `year`, `month`, `lat`, `lon`, `effort`, `species`, `catch` |
 | [FPAT workbook](https://github.com/Blue-Matter/FPAT/tree/master/inst/shiny_apps/FPAT/Data) (Excel, external) | FPAT App, FPI | Sheets "Fishery Data" (metadata, biology, selectivity, time series, CAA, CAL, reference points) and "FPAT App Questions"; FPI and governance scoresheets |
 | [`life_history.csv`](../data/templates/life_history.csv) | All length-based and per-recruit methods | `parameter`, `value`, `sd`, `sex`, `area`, `source` |
+
+### Readers and converters
+
+Two routes now have common readers, so real and simulated data go into the methods the same way: catch, indices and effort into JABBA3, and length and age data into FLicc. FLOSS writes simulated data straight into both.
+
+**Catch, indices and effort → JABBA3**
+
+| Function | Package | What it does |
+|---|---|---|
+| `jb3_data()` | JABBA3 | Collects catch (`FLQuant`, `FLQuants` by fleet, or a table of year and catch) and indices (`FLIndices` with the log-scale SE in `index.var`, or tables of index and SE by year), plus auxiliary series such as effort, into the assessment data object. |
+| `jb3_data_jabba()`, `jbdat2flr()`, `flr2jbdat()` | JABBA3 | Read classic JABBA input tables, and convert between those tables and FLR objects. |
+| `as_flr()` | FLOSS | Returns, for one species and dataset, catch by fleet, `FLIndices` for the fleet CPUE and survey with SEs from the sampling CV, and effort by fleet: `jb3_data(f$catch, f$indices, auxiliary = f$effort)`. Also writes `floss_flr.rds` with `export_data()`. |
+
+**Length frequencies, age-length keys and life history → FLicc**
+
+| Function | Package | What it does |
+|---|---|---|
+| `lfd_flicc()` | FLicc | Reads length frequencies from a CSV file, a long or wide table, `FLQuants` or LBSPR objects. Accepts `qname`, `fleet` or `source` for the gear and `data`, `count` or `freq` for the counts; converts mm to cm; sums extra columns such as season; stops when several species are pooled; flags survey gears; checks lengths against $L_\infty$. |
+| `lhpar_flicc()` | FLicc | Reads life history (FLOSS `lhpars.csv`, generic tables, LBSPR `LB_pars`) into an `FLPar`, with the length-weight `a` in kg. |
+| `alk_flicc()` | FLicc | Reads age-length keys from per-fish tables, count tables, `FLPar` or `FLPars` by year, and lists by sex. |
+| `raise_lfd()`, `lbspr_flicc()` | FLicc | Raise samples to the catch by gear; convert LBSPR inputs and settings. |
+| `write_flicc()`, `flicc_inputs()` | FLOSS | Write FLicc-ready files, one folder per species, or return them as tables or FLR objects. |
+
+Walkthrough: [From FLOSS to FLicc](../resources/guides/FLOSS_to_FLicc.html), eleven steps from a simulated fishery to a fit, including age-length keys, raising, sexed data and LBSPR inputs. The JABBA3 route is available in the released packages. The FLicc readers are on the FLicc `floss-io` and FLOSS `flicc-io` branches and become available on R-universe once merged. Logbooks (cpueTargeting) are next.
 
 [Templates are first drafts; method owners to confirm.]{.todo}
 

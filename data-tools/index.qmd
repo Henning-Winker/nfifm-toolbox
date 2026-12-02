@@ -45,7 +45,7 @@ css:
 <div class="card" style="left:940px;top:0px"><div class="ch"><span class="num" style="background:#2b8ac7">3</span><h3>Database set-up</h3></div><p>Stores data in long format with one record per observation, supported by validation rules and a change log.</p><div class="chips"><a class="chip db">Database set-up</a><a class="chip tpl"><b>CSV</b>Method data templates</a></div></div>
 <div class="card" style="left:940px;top:360px"><div class="ch"><span class="num" style="background:#2273ae">4</span><h3>Cleaning and outliers</h3></div><p>Standardises names, codes and units, checks numbers and dates, and reviews outliers, retaining those that carry real signal.</p><div class="chips"><a class="chip oth plain">Excel</a><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
 <div class="card" style="left:490px;top:360px"><div class="ch"><span class="num" style="background:#1d7a94">5</span><h3>Exploratory analysis</h3></div><p>Examines coverage over time and space, quality of length compositions, catch and effort trends, and representativeness of indices.</p><div class="chips"><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
-<div class="card" style="left:40px;top:360px"><div class="ch"><span class="num" style="background:#2a9a84">6</span><h3>Data-type tools</h3></div><p>Standardises CPUE, combines indices and prepares length compositions by gear and year, depending on data held.</p><div class="chips"><a class="chip cpue" href="cpuetargeting.qmd">cpueTargeting</a><a class="chip jara" href="jara.qmd">JARA2</a><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
+<div class="card" style="left:40px;top:360px"><div class="ch"><span class="num" style="background:#2a9a84">6</span><h3>Data-type tools</h3></div><p>Standardises CPUE, combines indices and prepares length compositions by gear and year, depending on data held.</p><div class="chips"><a class="chip cpue" href="cpuetargeting.qmd">cpueTargeting</a><a class="chip jara" href="../simulation/index.qmd">FLOSS</a><a class="chip fish" href="fishualizer.qmd">FishualizeR</a></div></div>
 <div class="card" style="left:40px;top:720px;height:110px;border:2px solid #2e8b57"><div class="ch"><span class="num" style="background:#2e8b57">&#8594;</span><h3>Method selector (step 2)*</h3></div><p style="margin:0">Uses the completed inventory to show which methods data can support.</p></div>
 </div></div>
 <p class="fnote">* <b>No dataset is perfect.</b> Whatever cannot be corrected is recorded as a caveat and carried into the next tool, so later advice reflects real limits of the data rather than an assumption of completeness.</p>
@@ -78,7 +78,7 @@ css:
 <div class="band">
 <section id="tools">
 <h2>Tools that support the workflow</h2>
-<p class="sub">Five tools support the workflow. Database set-up serves users beginning without a digital dataset, and casimir those designing or reviewing how catch and effort are sampled; the other three address specific data types, so users choose according to data held. Numbered badges show workflow stages in which each tool applies.</p>
+<p class="sub">Five tools support the workflow. Database set-up serves users beginning without a digital dataset, casimir those designing or reviewing how catch and effort are sampled, and FLOSS those who need simulated data in the same formats; FishualizeR and cpueTargeting prepare length data and CPUE. Indicators and trends computed from the prepared data, such as LBIs and JARA2, belong to step 2. Numbered badges show workflow stages in which each tool applies.</p>
 <div class="tools">
 
 <div class="tool" style="--c:#2e7d4f;--tint:#eef7f1">
@@ -134,16 +134,19 @@ css:
 <a class="lk" href="https://henning-winker.r-universe.dev/cpueTargeting" target="_blank">Install from R-universe <span>&#8594;</span></a>
 </div></div></div>
 
-<div class="tool" style="--c:#6b4fa0;--tint:#f4f0fa">
-<div class="th"><h3>JARA2</h3><span class="tag">R package</span></div>
+<div class="tool" style="--c:#b8540c;--tint:#fdf3ea">
+<div class="th"><h3>FLOSS</h3><span class="tag">R package and Shiny app</span></div>
 <div class="tb">
-<p class="obj">Combines several noisy abundance indices, including series with missing years, into a joint index with a state-space model fitted in seconds, and estimates population trends, rates of change and IUCN Red List categories with uncertainty. Successor of JARA, which GFCM and JRC use for stock-status trends.</p>
-<dl><dt>Use when</dt><dd>Several abundance indices exist, possibly with missing years, and users need one joint trend with its uncertainty.</dd><dt>Works on</dt><dd>One or more abundance indices</dd><dt>Feeds into</dt><dd>Joint index for JABBA3 and other assessments; trend status and IUCN Red List categories</dd><dt>Stage</dt><dd><span class="sn">6</span></dd></dl>
+<p class="obj">Simulates assessment input data with a known truth: catch, effort, CPUE, survey indices, length frequencies and biological samples from multi-fleet, multi-species operating models built from life-history parameters. Output follows the toolbox data templates (<code>as_flr()</code> gives catch, indices with SEs and effort for JABBA3; <code>write_flicc()</code> writes FLicc-ready length, age-length key and life-history files), so simulated data enter the workflow like real data. The full description is on the Data simulation tab; the same operating models condition harvest strategy evaluation in step 3.</p>
+<dl><dt>Use when</dt><dd>No dataset exists yet and users want to practise, or a method must be tested on data whose true status is known.</dd><dt>Works on</dt><dd>Life-history parameters, selectivity, catchability and a target MSY</dd><dt>Feeds into</dt><dd>Any step: exploration and cleaning, FLicc and JABBA3, closed-loop simulation</dd><dt>Stages</dt><dd><span class="sn">3</span><span class="sn">5</span><span class="sn">6</span></dd></dl>
 <div class="links">
-<a class="btn" href="https://henning-winker.github.io/JARA2/" target="_blank">Open user guide &#8599;</a>
-<a class="lk" href="jara.qmd">Toolbox entry page <span>&#8594;</span></a>
-<a class="lk" href="https://github.com/Henning-Winker/JARA2" target="_blank">Code on GitHub <span>&#8594;</span></a>
-<a class="lk" href="https://henning-winker.r-universe.dev/JARA2" target="_blank">Install from R-universe <span>&#8594;</span></a>
+<a class="btn" href="https://henning-winker.github.io/FLOSS/" target="_blank">Open website &#8599;</a>
+<a class="lk" href="https://henning-winker.github.io/FLOSS/articles/floss-02-user-guide.html" target="_blank">User guide <span>&#8594;</span></a>
+<a class="lk" href="data-preparation.qmd#readers-and-converters">Readers for JABBA3 and FLicc <span>&#8594;</span></a>
+<a class="lk" href="../resources/guides/FLOSS_to_FLicc.html">Walkthrough: from FLOSS to FLicc <span>&#8594;</span></a>
+<a class="lk" href="../simulation/index.qmd">Data simulation tab <span>&#8594;</span></a>
+<a class="lk" href="https://github.com/Henning-Winker/FLOSS" target="_blank">Code on GitHub <span>&#8594;</span></a>
+<a class="lk" href="https://henning-winker.r-universe.dev/FLOSS" target="_blank">Install from R-universe <span>&#8594;</span></a>
 </div></div></div>
 
 </div>
