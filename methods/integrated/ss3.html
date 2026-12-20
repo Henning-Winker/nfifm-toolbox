@@ -616,7 +616,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../methods/age-structured/age-structured.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Catch-at-age models (XSA, SAM, a4a)</span></a>
+ <span class="menu-text">Other assessment platforms</span></a>
   </div>
 </li>
       </ul>
@@ -977,6 +977,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Caution:</strong> when <em>catch = incomplete</em>: Stock Synthesis scales the population with the catch. Under-reported catches underestimate biomass; set catch uncertainty and run sensitivities.</li>
 <li><strong>Caution:</strong> when <em>lh = proxy</em>: Growth and M from proxies drive length-based status in Stock Synthesis. Run sensitivities on Linf, k and M.</li>
 <li><strong>Caution:</strong> when <em>species = mixed</em>: Stock Synthesis assesses one stock at a time. Assess the main stocks separately; joint rules for the mixed fishery are evaluated with mmsyFM.</li>
+<li><strong>Caution:</strong> when <em>age_source = pooled</em>: Age compositions built from length frequencies with a key pooled over years repeat the length data and impose one age-length relation. Fit the length frequencies and the raw age-length key (conditional age at length) instead of the constructed age compositions.</li>
+<li><strong>Caution:</strong> when <em>age_source = sliced</em>: Ages sliced from lengths are not observations: they smear cohorts and remove growth variability. Fit the length compositions directly and leave the sliced catch at age out.</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>

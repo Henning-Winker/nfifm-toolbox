@@ -614,7 +614,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../methods/age-structured/age-structured.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Catch-at-age models (XSA, SAM, a4a)</span></a>
+ <span class="menu-text">Other assessment platforms</span></a>
   </div>
 </li>
       </ul>
@@ -859,12 +859,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><a href="../../methods/integrated/ssdl.html">SAC tool (SS-DL)</a>, <a href="../../methods/integrated/flacc.html#data">FLacc</a></td>
 </tr>
 <tr class="even">
-<td>Catch at age + indices</td>
-<td>FLacc (age compositions, age-length keys); established XSA, SAM and a4a for reference</td>
-<td><a href="../../methods/integrated/flacc.html">FLacc</a>, <a href="../../methods/age-structured/age-structured.html">catch-at-age models</a></td>
+<td>Age-length keys; age compositions from aged samples</td>
+<td>FLacc</td>
+<td><a href="../../methods/integrated/flacc.html">FLacc</a></td>
 </tr>
 </tbody>
 </table>
+<p>Established platforms with regional niches (SAM, a4a, XSA, WHAM, CASAL2, Gadget, FIMS) are listed for reference under <a href="../../methods/age-structured/age-structured.html">Other assessment platforms</a>; the method selector does not offer them.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1483,12 +1484,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Catch + lengths (step 1), + index (step 2), + ages (step 3) <span class="pp">|</span> FLacc <span class="pp">|</span> <span class="co">[</span><span class="ot">FLacc</span><span class="co">](flacc.qmd)</span> <span class="pp">|</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> An existing Stock Synthesis model <span class="pp">|</span> SS3 models reproduced in FLacc (<span class="in">`ss3_to_flacc()`</span>, <span class="in">`ss3rep_to_flacc()`</span>) <span class="pp">|</span> <span class="co">[</span><span class="ot">Stock Synthesis</span><span class="co">](ss3.qmd)</span>, <span class="co">[</span><span class="ot">FLacc</span><span class="co">](flacc.qmd#data)</span> <span class="pp">|</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Catch + lengths in the SS-DL format <span class="pp">|</span> SS-CL, as in Jason Cope's SAC tool: the same csv files run in FLacc and FLaccApp <span class="pp">|</span> <span class="co">[</span><span class="ot">SAC tool (SS-DL)</span><span class="co">](ssdl.qmd)</span>, <span class="co">[</span><span class="ot">FLacc</span><span class="co">](flacc.qmd#data)</span> <span class="pp">|</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Catch at age + indices <span class="pp">|</span> FLacc (age compositions, age-length keys); established XSA, SAM and a4a for reference <span class="pp">|</span> <span class="co">[</span><span class="ot">FLacc</span><span class="co">](flacc.qmd)</span>, <span class="co">[</span><span class="ot">catch-at-age models</span><span class="co">](../age-structured/age-structured.qmd)</span> <span class="pp">|</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Age-length keys; age compositions from aged samples <span class="pp">|</span> FLacc <span class="pp">|</span> <span class="co">[</span><span class="ot">FLacc</span><span class="co">](flacc.qmd)</span> <span class="pp">|</span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">## From JABBA3 and FLicc to FLacc</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>FLacc takes catch, indices, catchability and priors from JABBA3, and selectivity forms, growth-type groups, sampling timing and sexes from FLicc. Ages and age-length keys, seasons, areas, sex change and discards are added where the data exist. Inputs, diagnostics (ss3diags2, retrospectives, hindcasts) and advice products (FLRef) look the same whichever step a stock is on.</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>Established platforms with regional niches (SAM, a4a, XSA, WHAM, CASAL2, Gadget, FIMS) are listed for reference under <span class="co">[</span><span class="ot">Other assessment platforms</span><span class="co">](../age-structured/age-structured.qmd)</span>; the method selector does not offer them.</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip}</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## From JABBA3 and FLicc to FLacc</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>FLacc takes catch, indices, catchability and priors from JABBA3, and selectivity forms, growth-type groups, sampling timing and sexes from FLicc. Ages and age-length keys, seasons, areas, sex change and discards are added where the data exist. Inputs, diagnostics (ss3diags2, retrospectives, hindcasts) and advice products (FLRef) look the same whichever step a stock is on.</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">

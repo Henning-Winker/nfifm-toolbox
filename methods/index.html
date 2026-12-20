@@ -403,7 +403,7 @@ window.Quarto = {
 <p class="lead">Numerous stock assessment methods are available, and they differ in quality, in the data they require, and in how widely they are applied. This page maps that landscape, compares established tools with FAO tools, lists the FAO tools with their resources, and links to the method selector, which helps users decide which methods fit their data.</p>
 <div class="jump"><span class="label">On this page</span><a href="#figure">Methods map</a><a href="#compare">FAO tools and other tools</a><a href="#endorsed">FAO tools</a><a href="#selector">Method selector</a><a href="#regional">Regional methods</a><a href="#catalogue">Catalogue entries</a></div></div>
 <div class="band" id="figure"><h2 class="anchored">Methods map</h2><p class="sub">Tools can serve more than one purpose, so the figure groups them by main use. Data simulation, on the left, produces data that can feed any other tool, and arrows show where the output of one tool feeds another.</p>
-<div class="mapw"><div class="mapf"><svg class="mp-svg" width="1500" height="1112"><defs><marker id="mpo" markerunits="userSpaceOnUse" markerwidth="16" markerheight="16" refx="9" refy="5" viewbox="0 0 10 10" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#b8540c"></path></marker><marker id="mpp" markerunits="userSpaceOnUse" markerwidth="16" markerheight="16" refx="9" refy="5" viewbox="0 0 10 10" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#6b3fc0"></path></marker><marker id="mpr" markerunits="userSpaceOnUse" markerwidth="16" markerheight="16" refx="9" refy="5" viewbox="0 0 10 10" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#b23b3b"></path></marker></defs><path d="M244 322H266" stroke="#b8540c" stroke-width="3.5" fill="none" marker-end="url(#mpo)"></path><path d="M120 1060V1088H1220V1066" stroke="#b8540c" stroke-width="3.5" fill="none" marker-end="url(#mpo)"></path><path d="M360 764V828" stroke="#6b3fc0" stroke-width="3.5" fill="none" marker-end="url(#mpp)"></path><path d="M814 939H934" stroke="#b23b3b" stroke-width="3.5" fill="none" marker-end="url(#mpr)"></path></svg><div class="mp-sim"><h3 class="anchored">Data simulation</h3><p>Standalone simulators. Their outputs are inputs for other tools.</p><div class="mp-c " style="--c:#b8540c"><b>FLOSS</b><span>simulated data and operating models</span></div><div class="mp-c " style="--c:#b8540c"><b>casimir <span class="mp-pl" style="--c:#b8540c">PROTOTYPE</span></b><span>catch and effort survey design with a known truth</span></div></div><div class="mp-main"><h3 class="anchored">Single-species stock assessment tools</h3><p class="mp-s">Methods that estimate stock status, grouped by the data and model structure they rely on</p><div class="mp-need"><span>DATA NEEDS</span>Fewer data and simpler outputs on the left; more data, more assumptions and richer outputs on the right.</div><div class="mp-grad"></div><div class="mp-cols"><div class="mp-col" style="--c:#b8731a;background:#fdf6ec"><h4 class="anchored">Empirical indicators and trends</h4><p>Length indicators and trend analysis, on data prepared in step 1</p><div class="mp-lab">Indicators and trend analysis</div><div class="mp-c " style="--c:#b8731a"><b>LBIs (FLicc)</b><span>length data: Lc/Lmat, Lmean/Lopt, Pmega</span></div><div class="mp-c " style="--c:#b8731a"><b>Trend indicators</b><span>catch, standardised CPUE, effort</span></div><div class="mp-c " style="--c:#b8731a"><b>JARA2</b><span>indices or counts: rate of change, P(growth), multistock trends</span></div></div><div class="mp-col" style="--c:#1f6fb5;background:#eef5fb"><h4 class="anchored">Biomass dynamic models</h4><p>Catch, with or without indices</p><div class="mp-c mp-big" style="--c:#1f6fb5"><b>JABBA3</b><span>Bayesian biomass dynamic framework</span><div class="mp-lab">Also provides the methods</div><div class="mp-c mp-sm" style="--c:#1f6fb5"><b>CMSY+</b><span>catch-only</span></div><div class="mp-c mp-sm" style="--c:#1f6fb5"><b>SPiCT</b><span>catch + index, state-space</span></div><div class="mp-c mp-sm" style="--c:#1f6fb5"><b>BSM</b><span>catch + index, Bayesian Schaefer</span></div></div></div><div class="mp-col" style="--c:#1d8a78;background:#eef8f5"><h4 class="anchored">Length-based methods</h4><p>FLicc covers several length-based methods</p><div class="mp-c mp-big" style="--c:#1d8a78"><b>FLicc</b><span>length-based framework: single- and multi-gear, selectivity by gear, length indicators</span><div class="mp-lab">Also provides the methods</div><div class="mp-two"><div class="mp-c mp-sm" style="--c:#1d8a78"><b>LBSPR</b><span>SPR</span></div><div class="mp-c mp-sm" style="--c:#1d8a78"><b>LBB</b><span>B/B0</span></div></div></div><div class="mp-lab" style="margin-top:14px">Life-history tool with wider uses</div><div class="mp-c " style="--c:#1d8a78"><b>TropFishR</b><span>growth estimation; also mortality and YPR</span></div></div><div class="mp-col" style="--c:#4a5fb0;background:#f1f3fb"><h4 class="anchored">Integrated length and age</h4><p>Seasons, areas, sexes, discards; from catch + lengths to age data</p><div class="mp-c mp-big" style="--c:#4a5fb0"><b>FLacc</b><span>integrated length and age; the dynamic step up from FLicc</span><div class="mp-lab">Data: limited → rich</div><div style="display:flex;align-items:center;gap:7px;border-radius:5px;padding:3px 8px;margin:4px 0;font-size:13.5px;color:#1f2a44;background:#f5efd9"><i style="display:inline-block;width:17px;height:17px;border-radius:50%;background:#4a5fb0;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;flex:none;font-style:normal">1</i>catch + length</div><div style="display:flex;align-items:center;gap:7px;border-radius:5px;padding:3px 8px;margin:4px 0;font-size:13.5px;color:#1f2a44;background:#e3f1ec"><i style="display:inline-block;width:17px;height:17px;border-radius:50%;background:#4a5fb0;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;flex:none;font-style:normal">2</i>catch + length + index</div><div style="display:flex;align-items:center;gap:7px;border-radius:5px;padding:3px 8px;margin:4px 0;font-size:13.5px;color:#1f2a44;background:#e4e8f6"><i style="display:inline-block;width:17px;height:17px;border-radius:50%;background:#4a5fb0;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;flex:none;font-style:normal">3</i>+ age: ALKs, age comps</div><div class="mp-lab">Also provides the methods</div><div class="mp-two"><div class="mp-c mp-sm" style="--c:#4a5fb0"><b>SS3</b><span>models reproduced</span></div><div class="mp-c mp-sm" style="--c:#4a5fb0"><b>SS-CL</b><span>catch + length, as the SAC tool</span></div></div></div></div></div></div><div class="mp-mse"><h3 class="anchored">Single-species harvest strategy tools</h3><p>Test harvest control rules and harvest strategies</p><div class="mp-c " style="--c:#6b3fc0"><b>FLR mse</b><span>closed-loop simulation with feedback control</span></div></div><div class="mp-ms"><h3 class="anchored">Multispecies harvest strategy tools</h3><p>Evaluation, not assessment: joint reference points and effort caps built on single-stock assessments</p><div class="mp-two"><div class="mp-c " style="--c:#b23b3b"><b>mmsyFM</b><span>mixed-fishery harvest strategies</span></div><div class="mp-c mp-pn " style="--c:#b23b3b"><b>MSMSE <span class="mp-pl" style="--c:#b23b3b">PLANNED</span></b><span>multispecies closed-loop testing</span></div></div></div><span class="mp-lb" style="left:384px;top:782px;color:#6b3fc0">assessment as estimation model</span><span class="mp-lb" style="left:818px;top:901px;color:#b23b3b">mixed fishery</span></div></div><div class="mp-key"><span><i class="a"></i>Available tool</span><span><i class="p"></i>Planned tool</span><span><i class="l"></i>Output used as input</span></div><script>(function(){function r(){document.querySelectorAll(".mapw").forEach(function(w){var f=w.firstElementChild,s=Math.min(1,w.clientWidth/1500);f.style.transformOrigin="0 0";f.style.transform="scale("+s+")";w.style.height=(f.offsetHeight*s+6)+"px"})}r();addEventListener("resize",r);addEventListener("load",r)})();</script></div>
+<div class="mapw"><div class="mapf"><svg class="mp-svg" width="1500" height="1112"><defs><marker id="mpo" markerunits="userSpaceOnUse" markerwidth="16" markerheight="16" refx="9" refy="5" viewbox="0 0 10 10" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#b8540c"></path></marker><marker id="mpp" markerunits="userSpaceOnUse" markerwidth="16" markerheight="16" refx="9" refy="5" viewbox="0 0 10 10" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#6b3fc0"></path></marker><marker id="mpr" markerunits="userSpaceOnUse" markerwidth="16" markerheight="16" refx="9" refy="5" viewbox="0 0 10 10" orient="auto"><path d="M1 1 L9 5 L1 9 z" fill="#b23b3b"></path></marker></defs><path d="M244 322H266" stroke="#b8540c" stroke-width="3.5" fill="none" marker-end="url(#mpo)"></path><path d="M120 1060V1088H1220V1066" stroke="#b8540c" stroke-width="3.5" fill="none" marker-end="url(#mpo)"></path><path d="M360 764V828" stroke="#6b3fc0" stroke-width="3.5" fill="none" marker-end="url(#mpp)"></path><path d="M814 939H934" stroke="#b23b3b" stroke-width="3.5" fill="none" marker-end="url(#mpr)"></path></svg><div class="mp-sim"><h3 class="anchored">Data simulation</h3><p>Standalone simulators. Their outputs are inputs for other tools.</p><div class="mp-c " style="--c:#b8540c"><b>FLOSS</b><span>simulated data and operating models</span></div><div class="mp-c " style="--c:#b8540c"><b>casimir <span class="mp-pl" style="--c:#b8540c">PROTOTYPE</span></b><span>catch and effort survey design with a known truth</span></div></div><div class="mp-main"><h3 class="anchored">Single-species stock assessment tools</h3><p class="mp-s">Methods that estimate stock status, grouped by the data and model structure they rely on</p><div class="mp-need"><span>DATA NEEDS</span>Fewer data and simpler outputs on the left; more data, more assumptions and richer outputs on the right.</div><div class="mp-grad"></div><div class="mp-cols"><div class="mp-col" style="--c:#b8731a;background:#fdf6ec"><h4 class="anchored">Empirical indicators and trends</h4><p>Length indicators and trend analysis, on data prepared in step 1</p><div class="mp-lab">Indicators and trend analysis</div><div class="mp-c " style="--c:#b8731a"><b>LBIs (FLicc)</b><span>length data: Lc/Lmat, Lmean/Lopt, Pmega</span></div><div class="mp-c " style="--c:#b8731a"><b>Trend indicators</b><span>catch, standardised CPUE, effort</span></div><div class="mp-c " style="--c:#b8731a"><b>JARA2</b><span>indices or counts: rate of change, P(growth), multistock trends</span></div></div><div class="mp-col" style="--c:#1f6fb5;background:#eef5fb"><h4 class="anchored">Biomass dynamic models</h4><p>Catch, with or without indices</p><div class="mp-c mp-big" style="--c:#1f6fb5"><b>JABBA3</b><span>Bayesian biomass dynamic framework</span><div class="mp-lab">Also provides the methods</div><div class="mp-c mp-sm" style="--c:#1f6fb5"><b>CMSY+</b><span>catch-only</span></div><div class="mp-c mp-sm" style="--c:#1f6fb5"><b>SPiCT</b><span>catch + index, state-space</span></div><div class="mp-c mp-sm" style="--c:#1f6fb5"><b>BSM</b><span>catch + index, Bayesian Schaefer</span></div></div></div><div class="mp-col" style="--c:#1d8a78;background:#eef8f5"><h4 class="anchored">Length-based methods</h4><p>FLicc covers several length-based methods</p><div class="mp-c mp-big" style="--c:#1d8a78"><b>FLicc</b><span>length-based framework: single- and multi-gear, selectivity by gear, length indicators</span><div class="mp-lab">Also provides the methods</div><div class="mp-two"><div class="mp-c mp-sm" style="--c:#1d8a78"><b>LBSPR</b><span>SPR</span></div><div class="mp-c mp-sm" style="--c:#1d8a78"><b>LBB</b><span>B/B0</span></div></div></div><div class="mp-lab" style="margin-top:14px">Life-history tool with wider uses</div><div class="mp-c " style="--c:#1d8a78"><b>TropFishR</b><span>growth estimation; also mortality and YPR</span></div></div><div class="mp-col" style="--c:#4a5fb0;background:#f1f3fb"><h4 class="anchored">Integrated length and age</h4><p>Seasons, areas, sexes, discards; from catch + lengths to age data</p><div class="mp-c mp-big" style="--c:#4a5fb0"><b>FLacc</b><span>integrated length and age; the dynamic step up from FLicc</span><div class="mp-lab">Data: limited → rich</div><div style="display:flex;align-items:center;gap:7px;border-radius:5px;padding:3px 8px;margin:4px 0;font-size:13.5px;color:#1f2a44;background:#f5efd9"><i style="display:inline-block;width:17px;height:17px;border-radius:50%;background:#4a5fb0;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;flex:none;font-style:normal">1</i>catch + length</div><div style="display:flex;align-items:center;gap:7px;border-radius:5px;padding:3px 8px;margin:4px 0;font-size:13.5px;color:#1f2a44;background:#e3f1ec"><i style="display:inline-block;width:17px;height:17px;border-radius:50%;background:#4a5fb0;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;flex:none;font-style:normal">2</i>catch + length + index</div><div style="display:flex;align-items:center;gap:7px;border-radius:5px;padding:3px 8px;margin:4px 0;font-size:13.5px;color:#1f2a44;background:#e4e8f6"><i style="display:inline-block;width:17px;height:17px;border-radius:50%;background:#4a5fb0;color:#fff;font-size:11px;font-weight:700;line-height:17px;text-align:center;flex:none;font-style:normal">3</i>+ ages: ALKs, sampled age comps</div><div class="mp-lab">Also provides the methods</div><div class="mp-two"><div class="mp-c mp-sm" style="--c:#4a5fb0"><b>SS3</b><span>models reproduced</span></div><div class="mp-c mp-sm" style="--c:#4a5fb0"><b>SS-CL</b><span>catch + length, as the SAC tool</span></div></div></div></div></div></div><div class="mp-mse"><h3 class="anchored">Single-species harvest strategy tools</h3><p>Test harvest control rules and harvest strategies</p><div class="mp-c " style="--c:#6b3fc0"><b>FLR mse</b><span>closed-loop simulation with feedback control</span></div></div><div class="mp-ms"><h3 class="anchored">Multispecies harvest strategy tools</h3><p>Evaluation, not assessment: joint reference points and effort caps built on single-stock assessments</p><div class="mp-two"><div class="mp-c " style="--c:#b23b3b"><b>mmsyFM</b><span>mixed-fishery harvest strategies</span></div><div class="mp-c mp-pn " style="--c:#b23b3b"><b>MSMSE <span class="mp-pl" style="--c:#b23b3b">PLANNED</span></b><span>multispecies closed-loop testing</span></div></div></div><span class="mp-lb" style="left:384px;top:782px;color:#6b3fc0">assessment as estimation model</span><span class="mp-lb" style="left:818px;top:901px;color:#b23b3b">mixed fishery</span></div></div><div class="mp-key"><span><i class="a"></i>Available tool</span><span><i class="p"></i>Planned tool</span><span><i class="l"></i>Output used as input</span></div><script>(function(){function r(){document.querySelectorAll(".mapw").forEach(function(w){var f=w.firstElementChild,s=Math.min(1,w.clientWidth/1500);f.style.transformOrigin="0 0";f.style.transform="scale("+s+")";w.style.height=(f.offsetHeight*s+6)+"px"})}r();addEventListener("resize",r);addEventListener("load",r)})();</script></div>
 <div class="band tint" id="compare"><h2 class="anchored">FAO tools and other tools</h2>
 <p class="sub">Methods already in use have real strengths, and FAO tools add documentation and support. The comparison below sets out the trade-offs of each.</p><div class="cmp2">
 <div class="cl"><div class="ch" style="background:#6b7a86"><small>Current practice</small><b>Established and regional tools</b><p>Methods already in use in countries and regions, many developed locally or over several decades.</p></div><div class="bd"><div class="pro"><h5 class="anchored">Strengths</h5><ul><li>Familiar to analysts and institutions, so teams can start without retraining</li><li>Long records of results support continuity of time series and comparison with past assessments</li><li>Already embedded in national and regional reporting routines</li><li>Suited to local fisheries and data where they were developed</li></ul></div><div class="con"><h5 class="anchored">Limitations</h5><ul><li>Documentation, assumptions and outputs vary, so results are hard to compare between countries</li><li>Some tools are older software with limited maintenance and limited treatment of uncertainty</li><li>Limited guidance on which data conditions suit each method</li><li>Training and support depend on individual institutes and a few experts</li></ul></div></div></div>
@@ -417,7 +417,7 @@ window.Quarto = {
 <div id="catalogue" class="cat-list">
 <section id="catalogue-entries" class="level2">
 <h2 class="anchored" data-anchor-id="catalogue-entries">Catalogue entries</h2>
-<p>Methods provided within JABBA3, FLicc and FLacc (CMSY+, SPiCT, BSM, LBSPR, LBB, SS-CL and reproduced SS3 models), together with TropFishR and the established catch-at-age models, are listed here. Every entry follows the <a href="../index.html#steps">standard catalogue structure</a>, including misuse prevention. Not sure which method fits? Start with the <a href="../select/index.html">method selector</a>.</p>
+<p>Methods provided within JABBA3, FLicc and FLacc (CMSY+, SPiCT, BSM, LBSPR, LBB, SS-CL and reproduced SS3 models), together with TropFishR, are listed here; established platforms with regional niches (SAM, a4a, WHAM and others) are listed for reference under Other assessment platforms. Every entry follows the <a href="../index.html#steps">standard catalogue structure</a>, including misuse prevention. Not sure which method fits? Start with the <a href="../select/index.html">method selector</a>.</p>
 <div id="listing-methods" class="quarto-listing quarto-listing-container-table">
 <div class="listing-actions-group">
    <div class="input-group input-group-sm quarto-listing-sort">
@@ -451,7 +451,7 @@ Subtitle
 </thead>
 <tbody class="list">
 
-<tr data-index="0" data-categories="YmlvbWFzcyUyMGR5bmFtaWMlMkNjYXRjaC1vbmx5JTJDQmF5ZXNpYW4=" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="10" data-listing-word-count-sort="1827" data-listing-title-sort="CMSY+" data-listing-filename-sort="cmsy.qmd">
+<tr data-index="0" data-categories="YmlvbWFzcyUyMGR5bmFtaWMlMkNjYXRjaC1vbmx5JTJDQmF5ZXNpYW4=" data-listing-file-modified-sort="1797797659302" data-listing-reading-time-sort="10" data-listing-word-count-sort="1827" data-listing-title-sort="CMSY+" data-listing-filename-sort="cmsy.qmd">
 <td>
 <a href="../methods/biomass-dynamic/cmsy.html" class="title listing-title">CMSY+</a>
 </td>
@@ -461,7 +461,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="1" data-categories="ZW1waXJpY2FsJTJDZmlzaGVyeSUyMGluZGljYXRvcnMlMkN0cmVuZHM=" data-listing-file-modified-sort="1797796451172" data-listing-reading-time-sort="4" data-listing-word-count-sort="704" data-listing-title-sort="Catch, CPUE and effort trend indicators" data-listing-filename-sort="trend-indicators.qmd">
+<tr data-index="1" data-categories="ZW1waXJpY2FsJTJDZmlzaGVyeSUyMGluZGljYXRvcnMlMkN0cmVuZHM=" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="4" data-listing-word-count-sort="704" data-listing-title-sort="Catch, CPUE and effort trend indicators" data-listing-filename-sort="trend-indicators.qmd">
 <td>
 <a href="../methods/empirical/trend-indicators.html" class="title listing-title">Catch, CPUE and effort trend indicators</a>
 </td>
@@ -471,17 +471,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="2" data-categories="ZHluYW1pYyUyMHBvb2wlMkNhZ2Utc3RydWN0dXJlZA==" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="4" data-listing-word-count-sort="747" data-listing-title-sort="Catch-at-age models (XSA, SAM, a4a)" data-listing-filename-sort="age-structured.qmd">
-<td>
-<a href="../methods/age-structured/age-structured.html" class="title listing-title">Catch-at-age models (XSA, SAM, a4a)</a>
-</td>
-<td>
-<span class="listing-subtitle">Catch-at-age + indices</span>
-</td>
-
-</tr>
-
-<tr data-index="3" data-categories="ZW1waXJpY2FsJTJDZmlzaGVyeSUyMGluZGljYXRvcnMlMkNjYXRjaCUyMGhpc3Rvcnk=" data-listing-file-modified-sort="1797796451172" data-listing-reading-time-sort="4" data-listing-word-count-sort="705" data-listing-title-sort="Exploitation history indicators" data-listing-filename-sort="exploitation-history.qmd">
+<tr data-index="2" data-categories="ZW1waXJpY2FsJTJDZmlzaGVyeSUyMGluZGljYXRvcnMlMkNjYXRjaCUyMGhpc3Rvcnk=" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="4" data-listing-word-count-sort="705" data-listing-title-sort="Exploitation history indicators" data-listing-filename-sort="exploitation-history.qmd">
 <td>
 <a href="../methods/empirical/exploitation-history.html" class="title listing-title">Exploitation history indicators</a>
 </td>
@@ -491,7 +481,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="4" data-categories="aW50ZWdyYXRlZCUyQ2xlbmd0aC1iYXNlZCUyQ2FnZS1zdHJ1Y3R1cmVkJTJDUlRNQiUyQ0ZMUiUyQ1NTMw==" data-listing-file-modified-sort="1797796451172" data-listing-reading-time-sort="10" data-listing-word-count-sort="1807" data-listing-title-sort="FLacc" data-listing-filename-sort="flacc.qmd">
+<tr data-index="3" data-categories="aW50ZWdyYXRlZCUyQ2xlbmd0aC1iYXNlZCUyQ2FnZS1zdHJ1Y3R1cmVkJTJDUlRNQiUyQ0ZMUiUyQ1NTMw==" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="10" data-listing-word-count-sort="1862" data-listing-title-sort="FLacc" data-listing-filename-sort="flacc.qmd">
 <td>
 <a href="../methods/integrated/flacc.html" class="title listing-title">FLacc</a>
 </td>
@@ -501,7 +491,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="5" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2xlbmd0aC1iYXNlZCUyQ211bHRpLWdlYXIlMkNGTFI=" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="10" data-listing-word-count-sort="1810" data-listing-title-sort="FLicc" data-listing-filename-sort="flicc.qmd">
+<tr data-index="4" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2xlbmd0aC1iYXNlZCUyQ211bHRpLWdlYXIlMkNGTFI=" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="10" data-listing-word-count-sort="1810" data-listing-title-sort="FLicc" data-listing-filename-sort="flicc.qmd">
 <td>
 <a href="../methods/dynamic-pool/flicc.html" class="title listing-title">FLicc</a>
 </td>
@@ -511,7 +501,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="6" data-categories="ZW1waXJpY2FsJTJDc29jaW8tZWNvbm9taWMlMkNnb3Zlcm5hbmNlJTJDRlBBVA==" data-listing-file-modified-sort="1797796451172" data-listing-reading-time-sort="4" data-listing-word-count-sort="772" data-listing-title-sort="Fishery Performance Indicators (FPI) and governance" data-listing-filename-sort="fpi.qmd">
+<tr data-index="5" data-categories="ZW1waXJpY2FsJTJDc29jaW8tZWNvbm9taWMlMkNnb3Zlcm5hbmNlJTJDRlBBVA==" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="4" data-listing-word-count-sort="772" data-listing-title-sort="Fishery Performance Indicators (FPI) and governance" data-listing-filename-sort="fpi.qmd">
 <td>
 <a href="../methods/empirical/fpi.html" class="title listing-title">Fishery Performance Indicators (FPI) and governance</a>
 </td>
@@ -521,7 +511,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="7" data-categories="YmlvbWFzcyUyMGR5bmFtaWMlMkNzdGF0ZS1zcGFjZSUyQ0JheWVzaWFu" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="8" data-listing-word-count-sort="1428" data-listing-title-sort="JABBA" data-listing-filename-sort="jabba.qmd">
+<tr data-index="6" data-categories="YmlvbWFzcyUyMGR5bmFtaWMlMkNzdGF0ZS1zcGFjZSUyQ0JheWVzaWFu" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="8" data-listing-word-count-sort="1428" data-listing-title-sort="JABBA" data-listing-filename-sort="jabba.qmd">
 <td>
 <a href="../methods/biomass-dynamic/jabba.html" class="title listing-title">JABBA</a>
 </td>
@@ -531,7 +521,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="8" data-categories="ZW1waXJpY2FsJTJDdHJlbmQlMjBhbmFseXNpcyUyQ3N0YXRlLXNwYWNlJTJDd2VpZ2h0JTIwb2YlMjBldmlkZW5jZSUyQ1JUTUI=" data-listing-file-modified-sort="1797796451172" data-listing-reading-time-sort="8" data-listing-word-count-sort="1437" data-listing-title-sort="JARA2: trend analysis" data-listing-filename-sort="jara2.qmd">
+<tr data-index="7" data-categories="ZW1waXJpY2FsJTJDdHJlbmQlMjBhbmFseXNpcyUyQ3N0YXRlLXNwYWNlJTJDd2VpZ2h0JTIwb2YlMjBldmlkZW5jZSUyQ1JUTUI=" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="8" data-listing-word-count-sort="1437" data-listing-title-sort="JARA2: trend analysis" data-listing-filename-sort="jara2.qmd">
 <td>
 <a href="../methods/empirical/jara2.html" class="title listing-title">JARA2: trend analysis</a>
 </td>
@@ -541,7 +531,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="9" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2xlbmd0aC1iYXNlZA==" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="4" data-listing-word-count-sort="670" data-listing-title-sort="LBB" data-listing-filename-sort="lbb.qmd">
+<tr data-index="8" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2xlbmd0aC1iYXNlZA==" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="4" data-listing-word-count-sort="670" data-listing-title-sort="LBB" data-listing-filename-sort="lbb.qmd">
 <td>
 <a href="../methods/dynamic-pool/lbb.html" class="title listing-title">LBB</a>
 </td>
@@ -551,7 +541,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="10" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2xlbmd0aC1iYXNlZA==" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="4" data-listing-word-count-sort="681" data-listing-title-sort="LBSPR" data-listing-filename-sort="lbspr.qmd">
+<tr data-index="9" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2xlbmd0aC1iYXNlZA==" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="4" data-listing-word-count-sort="681" data-listing-title-sort="LBSPR" data-listing-filename-sort="lbspr.qmd">
 <td>
 <a href="../methods/dynamic-pool/lbspr.html" class="title listing-title">LBSPR</a>
 </td>
@@ -561,7 +551,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="11" data-categories="ZW1waXJpY2FsJTJDbGVuZ3RoLWJhc2VkJTIwaW5kaWNhdG9ycw==" data-listing-file-modified-sort="1797796451172" data-listing-reading-time-sort="4" data-listing-word-count-sort="731" data-listing-title-sort="Length-based indicators (LBI)" data-listing-filename-sort="lbi.qmd">
+<tr data-index="10" data-categories="ZW1waXJpY2FsJTJDbGVuZ3RoLWJhc2VkJTIwaW5kaWNhdG9ycw==" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="4" data-listing-word-count-sort="731" data-listing-title-sort="Length-based indicators (LBI)" data-listing-filename-sort="lbi.qmd">
 <td>
 <a href="../methods/empirical/lbi.html" class="title listing-title">Length-based indicators (LBI)</a>
 </td>
@@ -571,7 +561,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="12" data-categories="ZW1waXJpY2FsJTJDZmlzaGVyeSUyMGluZGljYXRvcnMlMkN0cmFmZmljJTIwbGlnaHQlMkNsb2NhbCUyMGtub3dsZWRnZQ==" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="4" data-listing-word-count-sort="675" data-listing-title-sort="Multi-indicator dashboards (traffic light)" data-listing-filename-sort="dashboard.qmd">
+<tr data-index="11" data-categories="ZW1waXJpY2FsJTJDZmlzaGVyeSUyMGluZGljYXRvcnMlMkN0cmFmZmljJTIwbGlnaHQlMkNsb2NhbCUyMGtub3dsZWRnZQ==" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="4" data-listing-word-count-sort="675" data-listing-title-sort="Multi-indicator dashboards (traffic light)" data-listing-filename-sort="dashboard.qmd">
 <td>
 <a href="../methods/empirical/dashboard.html" class="title listing-title">Multi-indicator dashboards (traffic light)</a>
 </td>
@@ -581,7 +571,17 @@ Subtitle
 
 </tr>
 
-<tr data-index="13" data-categories="ZW1waXJpY2FsJTJDcmlzayUyQ3RyaWFnZQ==" data-listing-file-modified-sort="1797796451172" data-listing-reading-time-sort="4" data-listing-word-count-sort="666" data-listing-title-sort="Productivity–susceptibility analysis (PSA)" data-listing-filename-sort="psa.qmd">
+<tr data-index="12" data-categories="cmVmZXJlbmNlJTJDYWdlLXN0cnVjdHVyZWQlMkNpbnRlZ3JhdGVk" data-listing-file-modified-sort="1797797659302" data-listing-reading-time-sort="3" data-listing-word-count-sort="474" data-listing-title-sort="Other assessment platforms" data-listing-filename-sort="age-structured.qmd">
+<td>
+<a href="../methods/age-structured/age-structured.html" class="title listing-title">Other assessment platforms</a>
+</td>
+<td>
+<span class="listing-subtitle">Established models used in regional working groups, listed for reference; not developed in the toolbox</span>
+</td>
+
+</tr>
+
+<tr data-index="13" data-categories="ZW1waXJpY2FsJTJDcmlzayUyQ3RyaWFnZQ==" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="4" data-listing-word-count-sort="666" data-listing-title-sort="Productivity–susceptibility analysis (PSA)" data-listing-filename-sort="psa.qmd">
 <td>
 <a href="../methods/empirical/psa.html" class="title listing-title">Productivity–susceptibility analysis (PSA)</a>
 </td>
@@ -591,7 +591,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="14" data-categories="aW50ZWdyYXRlZCUyQ2xlbmd0aC1iYXNlZCUyQ2RhdGEtbGltaXRlZCUyQ1NTMw==" data-listing-file-modified-sort="1797796451173" data-listing-reading-time-sort="2" data-listing-word-count-sort="269" data-listing-title-sort="SAC tool (SS-DL)" data-listing-filename-sort="ssdl.qmd">
+<tr data-index="14" data-categories="aW50ZWdyYXRlZCUyQ2xlbmd0aC1iYXNlZCUyQ2RhdGEtbGltaXRlZCUyQ1NTMw==" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="2" data-listing-word-count-sort="269" data-listing-title-sort="SAC tool (SS-DL)" data-listing-filename-sort="ssdl.qmd">
 <td>
 <a href="../methods/integrated/ssdl.html" class="title listing-title">SAC tool (SS-DL)</a>
 </td>
@@ -601,7 +601,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="15" data-categories="YmlvbWFzcyUyMGR5bmFtaWMlMkNzdGF0ZS1zcGFjZSUyQ2xpa2VsaWhvb2Q=" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="8" data-listing-word-count-sort="1530" data-listing-title-sort="SPiCT" data-listing-filename-sort="spict.qmd">
+<tr data-index="15" data-categories="YmlvbWFzcyUyMGR5bmFtaWMlMkNzdGF0ZS1zcGFjZSUyQ2xpa2VsaWhvb2Q=" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="8" data-listing-word-count-sort="1530" data-listing-title-sort="SPiCT" data-listing-filename-sort="spict.qmd">
 <td>
 <a href="../methods/biomass-dynamic/spict.html" class="title listing-title">SPiCT</a>
 </td>
@@ -611,7 +611,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="16" data-categories="ZHluYW1pYyUyMHBvb2wlMkNsZW5ndGgtYmFzZWQlMkNpbnRlZ3JhdGVk" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="4" data-listing-word-count-sort="665" data-listing-title-sort="Statistical catch-at-length" data-listing-filename-sort="scal.qmd">
+<tr data-index="16" data-categories="ZHluYW1pYyUyMHBvb2wlMkNsZW5ndGgtYmFzZWQlMkNpbnRlZ3JhdGVk" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="4" data-listing-word-count-sort="665" data-listing-title-sort="Statistical catch-at-length" data-listing-filename-sort="scal.qmd">
 <td>
 <a href="../methods/dynamic-pool/scal.html" class="title listing-title">Statistical catch-at-length</a>
 </td>
@@ -621,7 +621,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="17" data-categories="aW50ZWdyYXRlZCUyQ2xlbmd0aC1iYXNlZCUyQ2FnZS1zdHJ1Y3R1cmVkJTJDU1Mz" data-listing-file-modified-sort="1797796451173" data-listing-reading-time-sort="2" data-listing-word-count-sort="325" data-listing-title-sort="Stock Synthesis (SS3)" data-listing-filename-sort="ss3.qmd">
+<tr data-index="17" data-categories="aW50ZWdyYXRlZCUyQ2xlbmd0aC1iYXNlZCUyQ2FnZS1zdHJ1Y3R1cmVkJTJDU1Mz" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="2" data-listing-word-count-sort="325" data-listing-title-sort="Stock Synthesis (SS3)" data-listing-filename-sort="ss3.qmd">
 <td>
 <a href="../methods/integrated/ss3.html" class="title listing-title">Stock Synthesis (SS3)</a>
 </td>
@@ -631,7 +631,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="18" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2xlbmd0aC1iYXNlZCUyQ2dyb3d0aA==" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="6" data-listing-word-count-sort="1119" data-listing-title-sort="TropFishR (ELEFAN_GA + YPR/SBPR)" data-listing-filename-sort="tropfishr.qmd">
+<tr data-index="18" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2xlbmd0aC1iYXNlZCUyQ2dyb3d0aA==" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="6" data-listing-word-count-sort="1119" data-listing-title-sort="TropFishR (ELEFAN_GA + YPR/SBPR)" data-listing-filename-sort="tropfishr.qmd">
 <td>
 <a href="../methods/dynamic-pool/tropfishr.html" class="title listing-title">TropFishR (ELEFAN_GA + YPR/SBPR)</a>
 </td>
@@ -641,7 +641,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="19" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2FnZS1iYXNlZA==" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="4" data-listing-word-count-sort="691" data-listing-title-sort="YPR / SPR / Thompson &amp; Bell" data-listing-filename-sort="ypr-spr.qmd">
+<tr data-index="19" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ2FnZS1iYXNlZA==" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="4" data-listing-word-count-sort="691" data-listing-title-sort="YPR / SPR / Thompson &amp; Bell" data-listing-filename-sort="ypr-spr.qmd">
 <td>
 <a href="../methods/dynamic-pool/ypr-spr.html" class="title listing-title">YPR / SPR / Thompson &amp; Bell</a>
 </td>
@@ -651,7 +651,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="20" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ211bHRpLWdlYXIlMkNCYXllc2lhbg==" data-listing-file-modified-sort="1797796451171" data-listing-reading-time-sort="4" data-listing-word-count-sort="682" data-listing-title-sort="fishblicc" data-listing-filename-sort="fishblicc.qmd">
+<tr data-index="20" data-categories="ZHluYW1pYyUyMHBvb2wlMkNwZXItcmVjcnVpdCUyQ211bHRpLWdlYXIlMkNCYXllc2lhbg==" data-listing-file-modified-sort="1797797659303" data-listing-reading-time-sort="4" data-listing-word-count-sort="682" data-listing-title-sort="fishblicc" data-listing-filename-sort="fishblicc.qmd">
 <td>
 <a href="../methods/dynamic-pool/fishblicc.html" class="title listing-title">fishblicc</a>
 </td>
@@ -661,7 +661,7 @@ Subtitle
 
 </tr>
 
-<tr data-index="21" data-categories="bXVsdGlzcGVjaWVzJTJDbWl4ZWQlMjBmaXNoZXJpZXMlMkNoYXJ2ZXN0JTIwc3RyYXRlZ2llcyUyQ2hhcnZlc3QlMjBzdHJhdGVneSUyMGV2YWx1YXRpb24lMkNTaGlueQ==" data-listing-file-modified-sort="1797796451173" data-listing-reading-time-sort="7" data-listing-word-count-sort="1210" data-listing-title-sort="mmsyFM" data-listing-filename-sort="mmsyfm.qmd">
+<tr data-index="21" data-categories="bXVsdGlzcGVjaWVzJTJDbWl4ZWQlMjBmaXNoZXJpZXMlMkNoYXJ2ZXN0JTIwc3RyYXRlZ2llcyUyQ2hhcnZlc3QlMjBzdHJhdGVneSUyMGV2YWx1YXRpb24lMkNTaGlueQ==" data-listing-file-modified-sort="1797797659304" data-listing-reading-time-sort="7" data-listing-word-count-sort="1210" data-listing-title-sort="mmsyFM" data-listing-filename-sort="mmsyfm.qmd">
 <td>
 <a href="../methods/multispecies/mmsyfm.html" class="title listing-title">mmsyFM</a>
 </td>

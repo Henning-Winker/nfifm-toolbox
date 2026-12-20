@@ -4,7 +4,6 @@
     "items": [
       "/methods/biomass-dynamic/cmsy.html",
       "/methods/empirical/trend-indicators.html",
-      "/methods/age-structured/age-structured.html",
       "/methods/empirical/exploitation-history.html",
       "/methods/integrated/flacc.html",
       "/methods/dynamic-pool/flicc.html",
@@ -15,6 +14,7 @@
       "/methods/dynamic-pool/lbspr.html",
       "/methods/empirical/lbi.html",
       "/methods/empirical/dashboard.html",
+      "/methods/age-structured/age-structured.html",
       "/methods/empirical/psa.html",
       "/methods/integrated/ssdl.html",
       "/methods/biomass-dynamic/spict.html",

@@ -616,7 +616,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../methods/age-structured/age-structured.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Catch-at-age models (XSA, SAM, a4a)</span></a>
+ <span class="menu-text">Other assessment platforms</span></a>
   </div>
 </li>
       </ul>
@@ -930,8 +930,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><strong>3</strong></td>
-<td>+ age-length keys, catch at age</td>
-<td>Growth estimated inside the model; age compositions with ageing error.</td>
+<td>+ age-length keys; age compositions where fish were aged</td>
+<td>Year-specific keys fitted as conditional age at length, so growth is estimated inside the model without discarding the lengths; age compositions from aged samples (surveys, national sampling programmes) with ageing error. Age compositions constructed from length frequencies with a pooled key, or by slicing, are not fitted as observations: fit the lengths and the raw key instead.</td>
 </tr>
 </tbody>
 </table>
@@ -966,7 +966,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td><strong>Place in the toolbox</strong></td>
-<td>Step 2, <em>Integrated length and age</em>: the data-rich end of the Methods ladder, above <a href="../../methods/biomass-dynamic/jabba.html">JABBA3</a> and <a href="../../methods/dynamic-pool/flicc.html">FLicc</a>, whose data formats, selectivity forms, index treatment and diagnostics it shares. Age-based assessments (catch at age, age-length keys) are run in FLacc; established <a href="../../methods/age-structured/age-structured.html">catch-at-age models</a> (XSA, SAM, a4a) are listed for reference.</td>
+<td>Step 2, <em>Integrated length and age</em>: the data-rich end of the Methods ladder, above <a href="../../methods/biomass-dynamic/jabba.html">JABBA3</a> and <a href="../../methods/dynamic-pool/flicc.html">FLicc</a>, whose data formats, selectivity forms, index treatment and diagnostics it shares. Age-based assessments (catch at age, age-length keys) are run in FLacc; established platforms such as SAM and a4a are listed under <a href="../../methods/age-structured/age-structured.html">Other assessment platforms</a> for reference.</td>
 </tr>
 </tbody>
 </table>
@@ -1126,6 +1126,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Caution:</strong> when <em>index = 0</em>: With catch and lengths alone, status is unbiased on average in simulation but about twice as variable as with an index. Report the uncertainty and treat the result as weight of evidence unless tested for this stock type.</li>
 <li><strong>Caution:</strong> when <em>lh = proxy</em>: Growth and M from proxies drive length-based status. Estimate growth from age-length keys where they exist, or run sensitivities on Linf, k and M.</li>
 <li><strong>Caution:</strong> when <em>species = mixed</em>: FLacc assesses one stock at a time. Assess the main stocks separately; joint rules for the mixed fishery are evaluated with mmsyFM.</li>
+<li><strong>Caution:</strong> when <em>age_source = pooled</em>: Age compositions built from length frequencies with a key pooled over years repeat the length data and impose one age-length relation. Fit the length frequencies and the raw age-length key (conditional age at length) instead of the constructed age compositions.</li>
+<li><strong>Caution:</strong> when <em>age_source = sliced</em>: Ages sliced from lengths are not observations: they smear cohorts and remove growth variability. Fit the length compositions directly and leave the sliced catch at age out.</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>
@@ -1908,7 +1910,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="pp">|---|---|---|</span></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **1** <span class="pp">|</span> Catch + length compositions <span class="pp">|</span> An age-structured production model with length data: the catch scales the population, the lengths inform selectivity and recent mortality. A short series can start where the lengths start, with a spin-up before the first data year. <span class="pp">|</span></span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **2** <span class="pp">|</span> + one or more indices <span class="pp">|</span> The index anchors the trend. In simulation the spread of status estimates across iterations roughly halves when an index is added. <span class="pp">|</span></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **3** <span class="pp">|</span> + age-length keys, catch at age <span class="pp">|</span> Growth estimated inside the model; age compositions with ageing error. <span class="pp">|</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **3** <span class="pp">|</span> + age-length keys; age compositions where fish were aged <span class="pp">|</span> Year-specific keys fitted as conditional age at length, so growth is estimated inside the model without discarding the lengths; age compositions from aged samples (surveys, national sampling programmes) with ageing error. Age compositions constructed from length frequencies with a pooled key, or by slicing, are not fitted as observations: fit the lengths and the raw key instead. <span class="pp">|</span></span>
 <span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>The same engine reproduces the structures of Stock Synthesis (SS3) assessments: seasons, two sexes and sex change, several areas, retention and discards, time-varying selectivity. This is the niche in which integrated analysis started, from the age-structured production model (ASPM; Hilborn 1990; Punt 1991–1993) to Stock Synthesis (Methot and Wetzel 2013).</span>
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
@@ -1919,7 +1921,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Short description** <span class="pp">|</span> Age-structured model in R with RTMB (automatic differentiation, Laplace approximation), fitted to catch, indices, length compositions, age-length keys and catch at age; growth-type groups as in FLicc and FLOSS; annual or seasonal, one or two sexes, one or several areas; extensions switched off by default. <span class="pp">|</span></span>
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Main outputs** <span class="pp">|</span> SSB, F, recruitment and SPR with uncertainty; MSY and proxy reference points; status draws; FLR objects (<span class="in">`FLStock`</span>, <span class="in">`FLStockR`</span>); SS3-style report for ss3diags2 <span class="pp">|</span></span>
 <span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Typical use case** <span class="pp">|</span> Catch and length data, with or without an index; a FLicc assessment to be extended to a dynamic model; an SS3 assessment to be reproduced, checked, simplified or refitted <span class="pp">|</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Place in the toolbox** <span class="pp">|</span> Step 2, *Integrated length and age*: the data-rich end of the Methods ladder, above <span class="co">[</span><span class="ot">JABBA3</span><span class="co">](../biomass-dynamic/jabba.qmd)</span> and <span class="co">[</span><span class="ot">FLicc</span><span class="co">](../dynamic-pool/flicc.qmd)</span>, whose data formats, selectivity forms, index treatment and diagnostics it shares. Age-based assessments (catch at age, age-length keys) are run in FLacc; established <span class="co">[</span><span class="ot">catch-at-age models</span><span class="co">](../age-structured/age-structured.qmd)</span> (XSA, SAM, a4a) are listed for reference. <span class="pp">|</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Place in the toolbox** <span class="pp">|</span> Step 2, *Integrated length and age*: the data-rich end of the Methods ladder, above <span class="co">[</span><span class="ot">JABBA3</span><span class="co">](../biomass-dynamic/jabba.qmd)</span> and <span class="co">[</span><span class="ot">FLicc</span><span class="co">](../dynamic-pool/flicc.qmd)</span>, whose data formats, selectivity forms, index treatment and diagnostics it shares. Age-based assessments (catch at age, age-length keys) are run in FLacc; established platforms such as SAM and a4a are listed under <span class="co">[</span><span class="ot">Other assessment platforms</span><span class="co">](../age-structured/age-structured.qmd)</span> for reference. <span class="pp">|</span></span>
 <span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1 · Data {#data}</span></span>
 <span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
