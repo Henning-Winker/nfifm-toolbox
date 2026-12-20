@@ -1,0 +1,18 @@
+---
+title: "Integrated length and age"
+subtitle: "Age-structured models fitted to catch, indices, lengths and ages, from catch + lengths to full Stock Synthesis structures"
+---
+
+Integrated models fit all the data of a stock in one likelihood: catch, indices, length compositions and, where they exist, age-length keys and catch at age. They sit at the data-rich end of the Methods ladder. In the toolbox the integrated column is built around one engine, so that a stock moves up a step by adding data and modules, not by changing software:
+
+| Data | Tool | Entry |
+|---|---|---|
+| Catch + lengths (step 1), + index (step 2), + ages (step 3) | FLacc | [FLacc](flacc.qmd) |
+| An existing Stock Synthesis model | SS3 models reproduced in FLacc (`ss3_to_flacc()`, `ss3rep_to_flacc()`) | [FLacc](flacc.qmd#data) |
+| Catch + lengths in the SS-DL format | SS-CL, as in Jason Cope's SAC tool: the same csv files run in FLacc and FLaccApp | [FLacc](flacc.qmd#data) |
+| Catch at age + indices | XSA, SAM, a4a (planned) | [Catch-at-age models](../age-structured/age-structured.qmd) |
+
+::: {.callout-tip}
+## From JABBA3 and FLicc to FLacc
+FLacc takes catch, indices, catchability and priors from JABBA3, and selectivity forms, growth-type groups, sampling timing and sexes from FLicc. Ages and age-length keys, seasons, areas, sex change and discards are added where the data exist. Inputs, diagnostics (ss3diags2, retrospectives, hindcasts) and advice products (FLRef) look the same whichever step a stock is on.
+:::

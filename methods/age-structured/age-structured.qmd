@@ -1,5 +1,5 @@
 ---
-title: "Age-structured models (XSA, SAM, a4a, SS3)"
+title: "Catch-at-age models (XSA, SAM, a4a)"
 subtitle: "Catch-at-age + indices"
 categories: [dynamic pool, age-structured]
 ---
@@ -21,9 +21,9 @@ method_attributes("agestr")
 
 | Field | Entry |
 |---|---|
-| **Family / class** | Dynamic pool models → Age-structured dynamic |
-| **Method name** | Age-structured models (XSA, SAM, a4a, SS3) |
-| **Short description** | Age-structured assessments (XSA, SAM, a4a, Stock Synthesis) for data-moderate and data-rich stocks with catch-at-age; listed here as the next step when more data become available. |
+| **Family / class** | Integrated length and age → Age-structured catch-at-age |
+| **Method name** | Catch-at-age models (XSA, SAM, a4a), planned |
+| **Short description** | Age-structured catch-at-age assessments (XSA, SAM, a4a) for data-rich stocks. Integrated length- and age-based assessment, including Stock Synthesis models, is covered by [FLacc](../integrated/flacc.qmd), which also fits catch at age; listed here as the next step when more data become available. |
 | **Main outputs** | SSB, F, recruitment, reference points, forecasts |
 | **Typical use case** | Catch-at-age + indices |
 

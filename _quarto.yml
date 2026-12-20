@@ -89,7 +89,11 @@ website:
               - methods/empirical/dashboard.qmd
               - methods/empirical/psa.qmd
               - methods/empirical/fpi.qmd
-          - methods/age-structured/age-structured.qmd
+          - section: "Integrated length and age"
+            contents:
+              - methods/integrated/index.qmd
+              - methods/integrated/flacc.qmd
+              - methods/age-structured/age-structured.qmd
       - section: "Data preparation and tools"
         contents:
           - data-tools/index.qmd

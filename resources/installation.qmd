@@ -46,6 +46,8 @@ options(repos = c(hw   = "https://henning-winker.r-universe.dev",
                   CRAN = "https://cloud.r-project.org"))
 ```
 
+**FLacc and FLaccApp** are in development and not yet on R-universe. Install them from GitHub: `remotes::install_github("Henning-Winker/FLacc")`, then `remotes::install_github("Henning-Winker/FLaccApp")` and `FLaccApp::run_app()`. User guide: [henning-winker.github.io/FLacc](https://henning-winker.github.io/FLacc/).
+
 If R reports *package 'X' is not available*, check that all three repositories are in `repos` and that R is version 4.1 or later. If installation asks to compile from source, answer **No** to get the binary.
 
 The sections below cover R itself, Rtools, and the classic packages SPiCT, JABBA and JARA, which are installed from GitHub and need Rtools or JAGS.

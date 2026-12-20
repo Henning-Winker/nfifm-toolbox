@@ -13,7 +13,7 @@ The toolbox is built on a **hierarchical assessment framework** (Kell *et al.*, 
 | 1 | Length compositions (by gear) | [FLicc](../methods/dynamic-pool/flicc.qmd), with [LBSPR](../methods/dynamic-pool/lbspr.qmd), [LBB](../methods/dynamic-pool/lbb.qmd) and [fishblicc](../methods/dynamic-pool/fishblicc.qmd) as special cases; [TropFishR](../methods/dynamic-pool/tropfishr.qmd) | Size structure: SPR, F/F~SPR~, selectivity |
 | 2 | Catch + length | FLicc-SPM (in development) | Scale from catch, depletion from SPR, trend from length-based indicators |
 | 3 | Catch + length + abundance indices | FLicc-SPM (in development); [JABBA](../methods/biomass-dynamic/jabba.qmd) and [SPiCT](../methods/biomass-dynamic/spict.qmd) with length-based F/F~MSY~ as auxiliary data | As tier 2, plus index trends |
-| 4 | Catch-at-age, surveys, full integrated data | [Age-structured and integrated models](../methods/age-structured/age-structured.qmd) | All data in one likelihood |
+| 4 | Catch-at-age, surveys, full integrated data | [Integrated length and age: FLacc](../methods/integrated/flacc.qmd); [catch-at-age models](../methods/age-structured/age-structured.qmd) | All data in one likelihood |
 
 Catch-only methods ([CMSY+](../methods/biomass-dynamic/cmsy.qmd)) sit beside the ladder rather than on it: without length data or an index, their depletion is set by priors, so they are used for triage and with explicit caution.
 

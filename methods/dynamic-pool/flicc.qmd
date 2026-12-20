@@ -44,6 +44,12 @@ The complete [FLicc user guide](../../resources/guides/FLicc_user_guide.html) (H
 :::
 
 
+
+::: {.callout-tip}
+## Next step: FLacc
+With a catch series, the same length data, selectivity forms and growth-type groups carry over to [FLacc](../integrated/flacc.qmd), the dynamic, age-structured step up from FLicc. `fitacc()` takes FLicc's `fiticc()` arguments.
+:::
+
 ## 1 · Data {#data}
 
 | Field | Entry |

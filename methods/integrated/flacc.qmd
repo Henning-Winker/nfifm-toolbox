@@ -1,0 +1,148 @@
+---
+title: "FLacc"
+subtitle: "Integrated length- and age-based assessment in FLR: from catch + lengths to age data and Stock Synthesis structures"
+categories: [integrated, length-based, age-structured, RTMB, FLR, SS3]
+---
+
+[Draft]{.status-badge .status-draft}
+
+::: {.path}
+[1 · Data](#data){.step} [→]{.arrow} [2 · Method](#method){.step} [→]{.arrow} [3 · Outputs](#outputs-diagnostics-and-sensitivities){.step} [·]{.arrow} [Use and misuse](#use-and-misuse){.step} [·]{.arrow} [Case studies](#case-studies-and-references){.step}
+:::
+
+```{r}
+#| echo: false
+source("R/toolbox.R")
+method_attributes("flacc")
+```
+
+## Overview
+
+FLacc is the dynamic, age-structured step up from [FLicc](../dynamic-pool/flicc.qmd) on the same data. Each year's length composition, by fleet and sex, is built up from the cohorts that produced it, with their own recruitment strength and accumulated fishing mortality, instead of an equilibrium catch curve at that year's F. It covers the data-limited to data-moderate core of assessment work and adds complexity only where the data exist:
+
+| Step | Data | What FLacc adds |
+|---|---|---|
+| **1** | Catch + length compositions | An age-structured production model with length data: the catch scales the population, the lengths inform selectivity and recent mortality. A short series can start where the lengths start, with a spin-up before the first data year. |
+| **2** | + one or more indices | The index anchors the trend. In simulation the spread of status estimates across iterations roughly halves when an index is added. |
+| **3** | + age-length keys, catch at age | Growth estimated inside the model; age compositions with ageing error. |
+
+The same engine reproduces the structures of Stock Synthesis (SS3) assessments: seasons, two sexes and sex change, several areas, retention and discards, time-varying selectivity. This is the niche in which integrated analysis started, from the age-structured production model (ASPM; Hilborn 1990; Punt 1991–1993) to Stock Synthesis (Methot and Wetzel 2013).
+
+| Field | Entry |
+|---|---|
+| **Family / class** | Integrated length and age → Integrated length- and age-structured |
+| **Method name** | FLacc: Length-Based Assessment of Cohort Compositions in FLR · [user guide](https://henning-winker.github.io/FLacc/) · [GitHub](https://github.com/Henning-Winker/FLacc) · Shiny app [FLaccApp](https://github.com/Henning-Winker/FLaccApp) |
+| **Short description** | Age-structured model in R with RTMB (automatic differentiation, Laplace approximation), fitted to catch, indices, length compositions, age-length keys and catch at age; growth-type groups as in FLicc and FLOSS; annual or seasonal, one or two sexes, one or several areas; extensions switched off by default. |
+| **Main outputs** | SSB, F, recruitment and SPR with uncertainty; MSY and proxy reference points; status draws; FLR objects (`FLStock`, `FLStockR`); SS3-style report for ss3diags2 |
+| **Typical use case** | Catch and length data, with or without an index; a FLicc assessment to be extended to a dynamic model; an SS3 assessment to be reproduced, checked, simplified or refitted |
+| **Place in the toolbox** | Step 2, *Integrated length and age*: the data-rich end of the Methods ladder, above [JABBA3](../biomass-dynamic/jabba.qmd) and [FLicc](../dynamic-pool/flicc.qmd), whose data formats, selectivity forms, index treatment and diagnostics it shares. [Catch-at-age models](../age-structured/age-structured.qmd) (XSA, SAM, a4a) are planned alongside it. |
+
+## 1 · Data {#data}
+
+| Field | Entry |
+|---|---|
+| **Minimum data** | Catch by fleet (a short series is allowed with a spin-up); length compositions by fleet; life-history parameters (growth, M, maturity, length-weight) or proxies. |
+| **Preferred data** | One or more abundance indices with CVs; age-length keys or catch at age; sexed length compositions where growth or selectivity differs by sex. |
+| **Optional auxiliary data** | Discards and retention; seasonal catch and length samples; several areas; ageing error definitions. |
+| **Data quality considerations** | Completeness of the catch (it scales the population); representativeness of the length samples by fleet and year; sampling timing within the year (continuous fishery samples or point samples such as surveys). |
+| **Pre-processing steps** | Length compositions with [FishualizeR](../../data-tools/fishualizer.qmd); indices standardised with [cpueTargeting](../../data-tools/cpuetargeting.qmd); see [readers and converters](../../data-tools/data-preparation.qmd#readers-and-converters). |
+| **Fleet / gear handling** | Several fleets and surveys, each with its own selectivity (FLicc forms, SS3 half-normal, double normal with sex offsets), mirrored fleets, shared catchability groups. |
+| **Missing data handling** | Years without lengths or indices are simply not fitted; catch before the first data year can be replaced by a spin-up. |
+
+**Data input.** One entry point, `flacc_input()`, reads:
+
+- the four csv files of the SS-DL tool (`read_ssdl()`; the same files FLaccApp and Jason Cope's SAC tool use);
+- FLR objects: FLicc `FLQuants` and `FLStockLen`, JABBA3 `FLIndices`, so a FLicc or JABBA3 stock moves up without reformatting;
+- an SS3 input folder (`ss3_to_flacc()`) or an SS3 report (`ss3rep_to_flacc()`), which keeps SS3's estimates for comparison;
+- csv files or R objects (`flacc_data()`).
+
+Simulated data from [FLOSS](../../simulation/index.qmd) enter the same way, with the truth known.
+
+## 2 · Method {#method}
+
+| Field | Entry |
+|---|---|
+| **Software / tools** | R package `FLacc` (R, RTMB, FLR): `remotes::install_github("Henning-Winker/FLacc")`; [user guide](https://henning-winker.github.io/FLacc/); [code on GitHub](https://github.com/Henning-Winker/FLacc). Shiny app [FLaccApp](https://github.com/Henning-Winker/FLaccApp) for catch + lengths, with or without an index: `remotes::install_github("Henning-Winker/FLaccApp"); FLaccApp::run_app()`. |
+| **A model in three objects** | *Settings* (model-wide switches: growth-type groups, seasons, recruitment, initial state), the *fleet table* (per fleet, gear or index: catch SD, F method, selectivity form, likelihood weights, shared catchability) and the *parameter table* (every estimable parameter on its natural scale, with value, estimated or fixed, bounds and prior), passed to `fit_flacc()`. FLicc's `fiticc()` arguments also work with `fitacc()`. |
+| **Population dynamics** | Age-structured, annual or seasonal; growth-type groups for persistent growth variability (Lee's phenomenon); two sexes and protandrous sex change; several areas (no movement yet); start unfished, at an equilibrium initial F, or with a spin-up before the first data year. |
+| **Growth and natural mortality** | Von Bertalanffy fixed or estimated, also in SS3's L1 form and age-specific k; male offsets; M at age or Lorenzen M from the model's own growth. |
+| **Recruitment** | Beverton-Holt (steepness fixed or with a prior) or hockey stick; SS3 options: penalised or random deviations, bias-adjustment ramp, AR(1), regimes of R0 or productivity. |
+| **Likelihoods** | Length compositions multinomial or Dirichlet-multinomial, Francis reweighting; indices as in JABBA3 (additive observation error, variance groups, catchability priors); age-length keys, catch at age with ageing error; SS3 variance adjustments. |
+| **Error structure** | Observation error on all data; recruitment and selectivity deviations penalised or as random effects (Laplace). |
+| **State-space formulation** | Partial: random effects through the Laplace approximation; numbers-at-age random effects not yet. Bayesian sampling with NUTS (`flacc_nuts()`). |
+
+## 3 · Outputs, diagnostics and sensitivities {#outputs-diagnostics-and-sensitivities}
+
+| Field | Entry |
+|---|---|
+| **Main outputs** | Every state and rate as an R object: numbers at age by year, season, area, sex and growth group; F and Z at age by fleet; predicted compositions. Status (SSB/SSB<sub>0</sub>, SSB/SSB<sub>MSY</sub>, F/F<sub>MSY</sub>), reference points (MSY, F<sub>SPR</sub>, F<sub>0.1</sub>, dynamic B<sub>0</sub>), status draws (`flacc_mvln()`). |
+| **To advice** | `flacc2FLStockR()` gives an `FLStockR` with parameter draws for [FLRef](../../advice/index.qmd) advice plots, as for SS3 and JABBA3 assessments. |
+| **To harvest strategy evaluation** | `flacc2flr()` gives an FLR operating model for [FLOSS](../../simulation/index.qmd) and [closed-loop simulation](../../mse/index.qmd). |
+| **Diagnostics** | Residuals and runs tests, retrospective peels with Mohn's rho, hindcast cross-validation (MASE), jitter and likelihood profiles; cohort check of survey decline against model-expected mortality; `flacc2ss3rep()` so that every [ss3diags2](https://github.com/Henning-Winker/ss3diags2) diagnostic runs on a FLacc fit. |
+| **Main sensitivities** | Growth and M (especially from proxies); data weighting of length compositions against indices; steepness; the start of the series (spin-up or equilibrium initial F). |
+| **Likely violations** | Incomplete catch; length samples not representative of the fleet; selectivity changing over time without time-varying selectivity; growth differing by sex but modelled as one sex. |
+| **Warning signs** | Strong retrospective pattern; runs tests failing on the index; cohort check disagreeing with the estimated mortality; status changing with the number of growth-type groups or the data weighting. |
+
+## Use and misuse {#use-and-misuse}
+
+```{r}
+#| echo: false
+#| results: asis
+method_warnings("flacc")
+```
+
+| Field | Entry |
+|---|---|
+| **Do not use when** | There are no catch data (use [FLicc](../dynamic-pool/flicc.qmd)); only an index is available (use [JABBA3](../biomass-dynamic/jabba.qmd) with catch, or [JARA2](../empirical/jara2.qmd) for the trend). |
+| **Common misuses** | Adding structure (sexes, seasons, areas) that the data cannot inform; reporting a catch + length fit without the wider uncertainty it carries; assuming an unfished start in a year when the stock was already fished. |
+| **Pre-use checklist** | Data plot reviewed by fleet and year; convergence and Hessian; diagnostics passed (runs tests, retrospective, hindcast skill); sensitivity to growth, M and data weighting; for an SS3 conversion, FLacc evaluated at SS3's estimates before refitting. |
+| **Advice suitability** | Status and short-term forecasts; estimation model or operating model for harvest strategy evaluation. A catch + length fit without an index is weight of evidence unless tested in simulation for the stock type. |
+
+## Case studies and references {#case-studies-and-references}
+
+**FLacc against Stock Synthesis.** Nine SS3 assessments were reproduced step by step (FLaccWorld; one R script and one guide per stock). Base models with the Hessian; FLacc on a 2-core cloud machine.
+
+| Stock | Structure | FLacc against SS3 | SS3 / FLacc run time |
+|---|---|---|---|
+| Northern shrimp pra.27.3a4a (ICES) | 4 seasons, 2 areas, sex change, retention and discards | SSB 0.9994–1.0003 × SS3 | 15.9 × faster |
+| Blackspot seabream GSA 1–3 (GFCM) | protandrous sex change | SSB 0.976–1.013 × SS3 | 1.8 × |
+| Shortfin mako N Atlantic (ICCAT) | survival-based stock–recruitment | SSB 0.995–1.005 × SS3 | 22.6 × |
+| Blue shark N Atlantic (ICCAT) | two sexes, sex-specific selectivity | SSB/SSB<sub>MSY</sub> 1.009 vs 1.055 | 3.6 × |
+| Hake GSA 17–18 (GFCM) | age-specific growth rate | SSB/SSB<sub>MSY</sub> 0.682 vs 0.690 | 1.2 × |
+| Baltic herring (ICES) | M at age by year | SSB and F within 1% | 24 × |
+| North Sea sole (ICES) | Dirichlet-multinomial, discard fleet | SSB 2025 −2% | 7.5 × |
+| Pacific hake 2019 | 45 ageing-error definitions | SSB 2019 equal | 6.5 × |
+| ss3simple | SS3 test model | SSB 1.00–1.03 × SS3 | 5 × |
+
+The [user guide](https://henning-winker.github.io/FLacc/) works through simulated reef fisheries with the truth known (emperor: catch + lengths and spin-up; snapper: two sexes and age-length keys; rabbitfish: seasons), age-based assessments (North Sea sole, Baltic herring, Pacific hake) and integrated SS3 conversions (Pandalus, black-bellied anglerfish).
+
+| Field | Entry |
+|---|---|
+| **References** | Age-structured production model: Hilborn (1990); Punt (1991–1993) (full references to be added). Methot, R.D. & Wetzel, C.R. (2013) Stock synthesis: a biological and statistical framework for fish stock assessment and fishery management. *Fisheries Research* 142: 86–99. Kristensen, K. *et al.* (2016) TMB: automatic differentiation and Laplace approximation. *Journal of Statistical Software* 70(5). FLacc concept note and paper in preparation (Winker). |
+| **Model origin** | Model structure adapted from SAMtool's RCM (Blue Matter Science, GPL-3). |
+
+::: {.catalogue-example-grid}
+::: {.catalogue-example}
+::: {.catalogue-example-title}
+Suitable example
+:::
+A reef fishery with catches by three fleets and length samples from 2001, plus a survey index: FLacc with a spin-up from the first length year, compared with the FLicc fit on the same lengths.
+:::
+::: {.catalogue-example}
+::: {.catalogue-example-title}
+Assumption sensitivity
+:::
+Growth and M from regional proxies: refit with alternative Linf, k and M, and with growth estimated from age-length keys where available; compare status.
+:::
+::: {.catalogue-example}
+::: {.catalogue-example-title}
+Unsuitable example
+:::
+Length samples from one landing site and one season used to represent a multi-gear fishery with no catch records.
+:::
+:::
+
+::: {.callout-note}
+## Status of the software
+FLacc is in development (version 0.0.1), installed from GitHub; it is not yet on R-universe. FLaccApp is version 0.1.0. Not yet available: movement between areas, spawning units, numbers-at-age random effects.
+:::
