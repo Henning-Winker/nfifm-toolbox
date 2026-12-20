@@ -41,3 +41,8 @@ jara,goal,status,caution,"A trend is not stock status: it shows where the stock 
 jara,goal,catch advice,caution,"Trend analysis gives no catch level. Use an empirical rule tuned by simulation, or an assessment, for catch advice."
 jara,dynamics,changing,caution,"Fit a time block at the year of the change, supported by management records or a STARS change point confirmed by the likelihood. A block at a short recruitment pulse can suggest a recovery that is not there."
 lbi,goal,catch advice,caution,"Length-based indicators flag the exploitation pattern; a catch level needs an indicator-based rule (e.g. FLicc lbi.hcr() or rfb) tested in closed-loop simulation."
+flacc,catch,incomplete,caution,"FLacc scales the population with the catch. Under-reported catches underestimate biomass: set the catch uncertainty in the fleet table and compare with a length-only FLicc fit."
+flacc,catch_pattern,short,caution,"With a short catch series, start the model where the lengths start and use a spin-up before the first data year; assuming an unfished start in a fished year biases status."
+flacc,index,0,caution,"With catch and lengths alone, status is unbiased on average in simulation but about twice as variable as with an index. Report the uncertainty and treat the result as weight of evidence unless tested for this stock type."
+flacc,lh,proxy,caution,"Growth and M from proxies drive length-based status. Estimate growth from age-length keys where they exist, or run sensitivities on Linf, k and M."
+flacc,species,mixed,caution,"FLacc assesses one stock at a time. Assess the main stocks separately; joint rules for the mixed fishery are evaluated with mmsyFM."

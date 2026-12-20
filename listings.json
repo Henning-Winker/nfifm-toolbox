@@ -2,10 +2,11 @@
   {
     "listing": "/methods/index.html",
     "items": [
-      "/methods/age-structured/age-structured.html",
       "/methods/biomass-dynamic/cmsy.html",
       "/methods/empirical/trend-indicators.html",
+      "/methods/age-structured/age-structured.html",
       "/methods/empirical/exploitation-history.html",
+      "/methods/integrated/flacc.html",
       "/methods/dynamic-pool/flicc.html",
       "/methods/empirical/fpi.html",
       "/methods/biomass-dynamic/jabba.html",

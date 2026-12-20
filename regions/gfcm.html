@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9d46d3dbec77bfecb516e4b74401a113.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-78ad8211fa2868fbb196dd9b2eb13eba.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9d46d3dbec77bfecb516e4b74401a113.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8987aa135a3731f3a4b3046ce4da86f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1fdd483dca5f198c1203b549c4ab3a4d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8987aa135a3731f3a4b3046ce4da86f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -378,7 +378,7 @@ ul.task-list li input[type="checkbox"] {
 <li><b>Model summary sheets.</b> Examples include European hake in GSAs 12–16 (Stock Synthesis) and round sardinella in GSAs 26 and 27 (SPiCT).<sup class="cite"><a href="#g6">6</a></sup></li></ul></div>
 <p class="note">Placeholder: user guides, example summary sheets and a worked FLRef example are to be added.</p></div><div class="band" id="tools"><h2 class="anchored">Tools used in the Mediterranean and Black Sea</h2>
 <p class="sub">Assessment platforms used for GFCM quantitative advice, as listed in the FLRef user guides, with other methods in use.<sup class="cite"><a href="#g5">5</a></sup> Select a data situation or a tool to see its limits and the toolbox option.</p>
-<div class="tsel"><label for="toolsel">Find by data situation or by tool or method</label><select id="toolsel"><optgroup label="Data situation"><option value="g|Catch-at-age">Catch-at-age</option><option value="g|Integrated">Integrated</option><option value="g|Catch and index">Catch and index</option><option value="g|Catch-only">Catch-only</option><option value="g|Length-based">Length-based</option><option value="g|Surveys">Surveys</option></optgroup><optgroup label="Tool or method"><option value="t|Catch-at-age|a4a (FLa4a)">a4a (FLa4a)</option><option value="t|Catch-at-age|XSA">XSA</option><option value="t|Catch-at-age|FLSAM (SAM)">FLSAM (SAM)</option><option value="t|Integrated|Stock Synthesis">Stock Synthesis</option><option value="t|Catch and index|SPiCT">SPiCT</option><option value="t|Catch and index|JABBA">JABBA</option><option value="t|Catch-only|CMSY">CMSY</option><option value="t|Length-based|LBSPR, length indicators">LBSPR, length indicators</option><option value="t|Surveys|MEDITS, MEDIAS and Black Sea surveys">MEDITS, MEDIAS and Black Sea surveys</option></optgroup></select><span id="toolcount"></span></div>
+<div class="tsel"><label for="toolsel">Find by data situation or by tool or method</label><select id="toolsel"><optgroup label="Data situation"><option value="g|Catch-at-age">Catch-at-age</option><option value="g|Integrated">Integrated</option><option value="g|Catch and index">Catch and index</option><option value="g|Catch-only">Catch-only</option><option value="g|Length-based">Length-based</option><option value="g|Surveys">Surveys</option></optgroup><optgroup label="Tool or method"><option value="t|Catch-at-age|a4a (FLa4a)">a4a (FLa4a)</option><option value="t|Catch-at-age|XSA">XSA</option><option value="t|Catch-at-age|FLSAM (SAM)">FLSAM (SAM)</option><option value="t|Integrated|Stock Synthesis">Stock Synthesis</option><option value="t|Integrated|FLacc">FLacc</option><option value="t|Catch and index|SPiCT">SPiCT</option><option value="t|Catch and index|JABBA">JABBA</option><option value="t|Catch-only|CMSY">CMSY</option><option value="t|Length-based|LBSPR, length indicators">LBSPR, length indicators</option><option value="t|Surveys|MEDITS, MEDIAS and Black Sea surveys">MEDITS, MEDIAS and Black Sea surveys</option></optgroup></select><span id="toolcount"></span></div>
 
 <table id="tooltab" class="tt wide rt caption-top table">
 <tbody>
@@ -415,42 +415,49 @@ ul.task-list li input[type="checkbox"] {
 <td><strong>Stock Synthesis</strong></td>
 <td>Integrated length- and age-structured model, multi-fleet</td>
 <td class="cv">Complex: many settings to agree; diagnostics are essential. Few national scientists run it.</td>
-<td class="sp rec">Keep for key stocks. Review with ss3diags2 and cross-check with JABBA3 and FLicc.</td>
+<td class="sp rec">Keep for key stocks. Review with ss3diags2 and cross-check with JABBA3 and FLicc; reproduce and refit with FLacc.</td>
 </tr>
-<tr class="even" data-g="Catch and index" data-t="SPiCT">
+<tr class="even" data-g="Integrated" data-t="FLacc">
+<td class="g">Integrated</td>
+<td><strong>FLacc</strong></td>
+<td>Integrated length- and age-based model in FLR (RTMB); reads SS3 runs and SS-DL files</td>
+<td class="cv">In development; installed from GitHub. Reproduces GFCM SS3 runs for hake GSA 17–18 and blackspot seabream GSA 1–3.</td>
+<td class="sp rec">Use to reproduce, check and refit SS3 assessments, and as the step up from FLicc for catch + length stocks. Report through FLRef.</td>
+</tr>
+<tr class="odd" data-g="Catch and index" data-t="SPiCT">
 <td class="g">Catch and index</td>
 <td><strong>SPiCT</strong></td>
 <td>Surplus production model in continuous time</td>
 <td class="cv">Needs an index that tracks abundance. Priors on the shape and process error affect status.</td>
 <td class="sp rec">Keep, following the good practice guidelines. Cross-check with JABBA3.</td>
 </tr>
-<tr class="odd" data-g="Catch and index" data-t="JABBA">
+<tr class="even" data-g="Catch and index" data-t="JABBA">
 <td class="g">Catch and index</td>
 <td><strong>JABBA</strong></td>
 <td>Bayesian surplus production model</td>
 <td class="cv">Needs an informative index and priors for data-poor stocks.</td>
 <td class="sp rec">Switch to JABBA3. Prepare indices with cpueTargeting.</td>
 </tr>
-<tr class="even" data-g="Catch-only" data-t="CMSY">
+<tr class="odd" data-g="Catch-only" data-t="CMSY">
 <td class="g">Catch-only</td>
 <td><strong>CMSY</strong></td>
 <td>Catch-only stock status</td>
 <td class="cv">Prior-driven; not suitable for validated advice.</td>
 <td class="sp rec">Use CMSY+ in JABBA3 for screening only.</td>
 </tr>
-<tr class="odd" data-g="Length-based" data-t="LBSPR, length indicators">
+<tr class="even" data-g="Length-based" data-t="LBSPR, length indicators">
 <td class="g">Length-based</td>
 <td><strong>LBSPR, length indicators</strong></td>
 <td>Spawning potential ratio and length-based indicators</td>
 <td class="cv">Assume equilibrium and representative samples; sensitive to M/K and asymptotic length.</td>
 <td class="sp rec">Use FLicc, including its length-based indicators.</td>
 </tr>
-<tr class="even" data-g="Surveys" data-t="MEDITS, MEDIAS and Black Sea surveys">
+<tr class="odd" data-g="Surveys" data-t="MEDITS, MEDIAS and Black Sea surveys">
 <td class="g">Surveys</td>
 <td><strong>MEDITS, MEDIAS and Black Sea surveys</strong></td>
 <td>Trawl and acoustic surveys for demersal and small pelagic stocks</td>
 <td class="cv">Coverage and timing differ between areas and years.</td>
-<td class="sp rec">Use survey indices in JABBA3 and SPiCT; trends with JARA.</td>
+<td class="sp rec">Use survey indices in JABBA3 and SPiCT; trends with JARA2.</td>
 </tr>
 </tbody>
 </table>
