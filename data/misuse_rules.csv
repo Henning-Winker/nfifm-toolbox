@@ -54,3 +54,5 @@ ss3|ssdl,catch,incomplete,caution,"Stock Synthesis scales the population with th
 ssdl,index,0,caution,"Catch + length without an index: status and forecasts depend strongly on M, growth and steepness. Report the uncertainty and compare with FLacc on the same files."
 ss3|ssdl,lh,proxy,caution,"Growth and M from proxies drive length-based status in Stock Synthesis. Run sensitivities on Linf, k and M."
 ss3|ssdl,species,mixed,caution,"Stock Synthesis assesses one stock at a time. Assess the main stocks separately; joint rules for the mixed fishery are evaluated with mmsyFM."
+flacc|ss3|ssdl,age_source,pooled,caution,"Age compositions built from length frequencies with a key pooled over years repeat the length data and impose one age-length relation. Fit the length frequencies and the raw age-length key (conditional age at length) instead of the constructed age compositions."
+flacc|ss3|ssdl,age_source,sliced,caution,"Ages sliced from lengths are not observations: they smear cohorts and remove growth variability. Fit the length compositions directly and leave the sliced catch at age out."

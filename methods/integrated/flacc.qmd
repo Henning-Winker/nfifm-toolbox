@@ -24,7 +24,7 @@ FLacc is the dynamic, age-structured step up from [FLicc](../dynamic-pool/flicc.
 |---|---|---|
 | **1** | Catch + length compositions | An age-structured production model with length data: the catch scales the population, the lengths inform selectivity and recent mortality. A short series can start where the lengths start, with a spin-up before the first data year. |
 | **2** | + one or more indices | The index anchors the trend. In simulation the spread of status estimates across iterations roughly halves when an index is added. |
-| **3** | + age-length keys, catch at age | Growth estimated inside the model; age compositions with ageing error. |
+| **3** | + age-length keys; age compositions where fish were aged | Year-specific keys fitted as conditional age at length, so growth is estimated inside the model without discarding the lengths; age compositions from aged samples (surveys, national sampling programmes) with ageing error. Age compositions constructed from length frequencies with a pooled key, or by slicing, are not fitted as observations: fit the lengths and the raw key instead. |
 
 The same engine reproduces the structures of Stock Synthesis (SS3) assessments: seasons, two sexes and sex change, several areas, retention and discards, time-varying selectivity. This is the niche in which integrated analysis started, from the age-structured production model (ASPM; Hilborn 1990; Punt 1991–1993) to Stock Synthesis (Methot and Wetzel 2013).
 
@@ -35,7 +35,7 @@ The same engine reproduces the structures of Stock Synthesis (SS3) assessments: 
 | **Short description** | Age-structured model in R with RTMB (automatic differentiation, Laplace approximation), fitted to catch, indices, length compositions, age-length keys and catch at age; growth-type groups as in FLicc and FLOSS; annual or seasonal, one or two sexes, one or several areas; extensions switched off by default. |
 | **Main outputs** | SSB, F, recruitment and SPR with uncertainty; MSY and proxy reference points; status draws; FLR objects (`FLStock`, `FLStockR`); SS3-style report for ss3diags2 |
 | **Typical use case** | Catch and length data, with or without an index; a FLicc assessment to be extended to a dynamic model; an SS3 assessment to be reproduced, checked, simplified or refitted |
-| **Place in the toolbox** | Step 2, *Integrated length and age*: the data-rich end of the Methods ladder, above [JABBA3](../biomass-dynamic/jabba.qmd) and [FLicc](../dynamic-pool/flicc.qmd), whose data formats, selectivity forms, index treatment and diagnostics it shares. Age-based assessments (catch at age, age-length keys) are run in FLacc; established [catch-at-age models](../age-structured/age-structured.qmd) (XSA, SAM, a4a) are listed for reference. |
+| **Place in the toolbox** | Step 2, *Integrated length and age*: the data-rich end of the Methods ladder, above [JABBA3](../biomass-dynamic/jabba.qmd) and [FLicc](../dynamic-pool/flicc.qmd), whose data formats, selectivity forms, index treatment and diagnostics it shares. Age-based assessments (catch at age, age-length keys) are run in FLacc; established platforms such as SAM and a4a are listed under [Other assessment platforms](../age-structured/age-structured.qmd) for reference. |
 
 ## 1 · Data {#data}
 

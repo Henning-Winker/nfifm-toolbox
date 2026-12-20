@@ -36,7 +36,7 @@ Stock assessment methods
 
 - [Catch-at-length]{.app-label}<br>[[Statistical catch-at-length](../methods/dynamic-pool/scal.qmd)]{.method-label}
 - [Catch + lengths, + index, + ages; SS3 structures]{.app-label}<br>[[FLacc](../methods/integrated/flacc.qmd)]{.method-label}
-- [Catch-at-age (established, for reference)]{.app-label}<br>[[XSA, SAM, a4a](../methods/age-structured/age-structured.qmd)]{.method-label}
+- [Other platforms, for reference]{.app-label}<br>[[SAM, a4a, XSA, WHAM, CASAL2, Gadget](../methods/age-structured/age-structured.qmd)]{.method-label}
 :::
 
 ::: {.class-card .dyn-card}
