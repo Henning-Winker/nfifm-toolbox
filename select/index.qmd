@@ -225,7 +225,12 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     });
     function dataUse(m) {
       // weights: indices and age data carry more information than life-history proxies
-      return (m.req_catch === "reliable" ? 1 : 0) + 2 * (+m.req_index || 0) + (lvl.length[m.req_length] || 0) + (m.req_age === "yes" ? 2 : 0) + 0.5 * (lvl.lh[m.req_lh] || 0);
+      // integrated models also use optional data when they exist (indices, more length data, ages)
+      var opt = {flacc: 1, ss3: 1, ssdl: 1}[m.id];
+      var idx = opt ? Math.max(+m.req_index || 0, Math.min(a.index, 2)) : (+m.req_index || 0);
+      var len = opt ? Math.max(lvl.length[m.req_length] || 0, lvl.length[a.length] || 0) : (lvl.length[m.req_length] || 0);
+      var age = (m.req_age === "yes" || (opt && a.age === "yes")) ? 2 : 0;
+      return (m.req_catch === "reliable" ? 1 : 0) + 2 * idx + len + age + 0.5 * (lvl.lh[m.req_lh] || 0);
     }
     function isInd(m) { return m.class === "Empirical indicators" ? 1 : 0; }
     function gearMiss(m) { return (a.gears === "multiple" && m.gears === "single") ? 1 : 0; }
