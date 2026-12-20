@@ -1,0 +1,45 @@
+---
+title: "SAC tool (SS-DL)"
+subtitle: "Data-limited Stock Synthesis: catch + length (SS-CL), length only, with or without an index; the same files run in FLacc"
+categories: [integrated, length-based, data-limited, SS3]
+---
+
+[Basic]{.status-badge .status-basic}
+
+```{r}
+#| echo: false
+source("R/toolbox.R")
+method_attributes("ssdl")
+```
+
+## Overview
+
+| Field | Entry |
+|---|---|
+| **Family / class** | Integrated length and age → Data-limited Stock Synthesis |
+| **Method name** | SAC tool (formerly SS-DL, Stock Synthesis data-limited tool), Jason Cope (NOAA) |
+| **Short description** | Shiny app that sets up and runs Stock Synthesis for data-limited stocks from four csv files (catches, lengths, index, life history): length only (SS-LO), catch + length (SS-CL), and with an index or ages. |
+| **Main outputs** | SSB/SSB<sub>0</sub>, F, SPR, reference points; forecasts when catches are given |
+| **Typical use case** | Catch and length compositions, with or without an index, for stocks where a full SS3 model has not been built |
+| **Place in the toolbox** | Shown as SS-CL under [FLacc](flacc.qmd). FLacc reads the same SS-DL csv files (`read_ssdl()`), and so does [FLaccApp](https://github.com/Henning-Winker/FLaccApp), so one dataset can be run in both and compared. FLacc reproduces SAC-tool runs with spin-up from the first length year. |
+
+## Data, method and outputs
+
+| Field | Entry |
+|---|---|
+| **Minimum data** | Length compositions and life history (length only); with catches for SS-CL and forecasts |
+| **Data format** | `Catches.csv`, `Lengths.csv`, `Index.csv` (optional), `Ages.csv` (optional), `Life history file.csv` |
+| **Software / tools** | SAC tool, formerly SS-DL ([github.com/shcaba/SS-DL-tool](https://github.com/shcaba/SS-DL-tool)); Stock Synthesis; FLacc `read_ssdl()` and `write_ssdl()` |
+
+## Use and misuse
+
+```{r}
+#| echo: false
+#| results: asis
+method_warnings("ssdl")
+```
+
+| Field | Entry |
+|---|---|
+| **Common misuses** | Length-only runs reported as status without the uncertainty from M, growth and steepness; catch + length runs without checking the start of the series |
+| **Advice suitability** | Status as weight of evidence; short-term forecasts only with a catch series and tested settings |

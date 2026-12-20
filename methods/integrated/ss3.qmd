@@ -1,0 +1,47 @@
+---
+title: "Stock Synthesis (SS3)"
+subtitle: "Integrated length- and age-structured assessment; reproduced and refitted in FLacc"
+categories: [integrated, length-based, age-structured, SS3]
+---
+
+[Basic]{.status-badge .status-basic}
+
+```{r}
+#| echo: false
+source("R/toolbox.R")
+method_attributes("ss3")
+```
+
+## Overview
+
+| Field | Entry |
+|---|---|
+| **Family / class** | Integrated length and age → Integrated length- and age-structured |
+| **Method name** | Stock Synthesis (SS3), NOAA Fisheries (Methot and Wetzel 2013) |
+| **Short description** | Integrated statistical catch-at-age model fitted to catch, indices, length and age compositions, with seasons, sexes, areas, retention and discards. The workhorse of integrated assessment in tuna RFMOs, ICES, GFCM and the US. Built on ADMB; in maintenance mode. |
+| **Main outputs** | SSB, F, recruitment with uncertainty; MSY and SPR reference points; short-term forecasts and catch options |
+| **Typical use case** | Data-moderate to data-rich stocks with an agreed SS3 base model |
+| **Place in the toolbox** | Reached through [FLacc](flacc.qmd): an SS3 input folder or report is converted (`ss3_to_flacc()`, `ss3rep_to_flacc()`), reproduced at SS3's estimates and refitted. FLacc then gives FLRef advice plots, FLOSS operating models and ss3diags2 diagnostics. |
+
+## Data, method and outputs
+
+| Field | Entry |
+|---|---|
+| **Minimum data** | Catch by fleet; at least one index; length or age compositions; life-history parameters |
+| **Software / tools** | [Stock Synthesis](https://github.com/nmfs-ost/ss3-source-code) (ADMB executable); r4ss; [ss3diags2](https://github.com/Henning-Winker/ss3diags2) for diagnostics; [FLacc](flacc.qmd) to convert, reproduce and extend |
+| **Diagnostics** | Residuals and runs tests, retrospective (Mohn's rho), hindcast cross-validation (MASE), jitter, likelihood profiles (ss3diags2); the same diagnostics run on a FLacc refit through `flacc2ss3rep()` |
+| **Forecasts** | SS3's own forecast module; in the toolbox, short-term forecasts and catch options through FLacc and FLRef |
+
+## Use and misuse
+
+```{r}
+#| echo: false
+#| results: asis
+method_warnings("ss3")
+```
+
+| Field | Entry |
+|---|---|
+| **Common misuses** | Adding structure the data cannot inform; data weighting chosen without diagnostics; few people able to run or review the model |
+| **Advice suitability** | Status, short-term forecasts and catch advice once diagnostics pass; estimation or operating model in harvest strategy evaluation (via FLacc and FLOSS) |
+| **References** | Methot, R.D. & Wetzel, C.R. (2013) Stock synthesis: a biological and statistical framework for fish stock assessment and fishery management. *Fisheries Research* 142: 86–99. |

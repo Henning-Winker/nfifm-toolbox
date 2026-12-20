@@ -93,6 +93,8 @@ website:
             contents:
               - methods/integrated/index.qmd
               - methods/integrated/flacc.qmd
+              - methods/integrated/ss3.qmd
+              - methods/integrated/ssdl.qmd
               - methods/age-structured/age-structured.qmd
       - section: "Data preparation and tools"
         contents:

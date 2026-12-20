@@ -132,6 +132,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 <div class="sel-field" data-q="goal"><div class="sel-label">Purpose</div>
 <label><input type="radio" name="goal" id="q-goal-status" value="status" checked> Stock status</label>
 <label><input type="radio" name="goal" id="q-goal-catch-advice" value="catch advice"> Catch advice</label>
+<label><input type="radio" name="goal" id="q-goal-short-term-forecast" value="short-term forecast"> Short-term forecast (catch options)</label>
 <label><input type="radio" name="goal" id="q-goal-management-options" value="management options"> Compare management options</label>
 <label><input type="radio" name="goal" id="q-goal-HCR-testing" value="HCR testing"> Test a harvest control rule</label>
 </div>
@@ -235,6 +236,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     var ok = fit.filter(function (x) { return !x.stops; }).length;
     document.getElementById("sel-summary").innerHTML = '<span class="sel-count">' + ok + '</span> candidate methods · <span class="sel-count">' + (fit.length - ok) + '</span> not recommended for your data · <span class="sel-count">' + nofit.length + "</span> need data you don't have";
     if (a.species === "mixed") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px">The toolbox has no multispecies assessment tool yet. Assess the main stocks one by one with the methods below and report technical interactions as a caveat. Joint reference points and effort caps for the mixed fishery are evaluated afterwards with <a href="../methods/multispecies/mmsyfm.html">mmsyFM</a> on the <a href="../mse/index.html">Harvest strategy evaluation</a> subtab, which uses these single-stock assessments as inputs.</p>';
+    if (a.goal === "short-term forecast") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px">Short-term forecasts project biomass and catch under alternative catch or F options, so they need a dynamic model fitted to a time series: catch-only and equilibrium per-recruit methods are marked <b>Do not use</b>, and indicators are shown as weight of evidence only. Forecasts are run with JABBA3, SPiCT, FLacc or Stock Synthesis and reported through <a href="../advice/index.html">FLRef</a> as catch options with their probabilities.</p>';
     var shown = expanded ? fit : fit.slice(0, CAP);
     document.getElementById("sel-fit").innerHTML = fit.length ? shown.map(function (x) {
       var cls = x.stops ? "sel-stop" : (x.cautions ? "sel-caution" : "sel-ok");
