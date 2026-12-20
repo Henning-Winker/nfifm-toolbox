@@ -632,6 +632,18 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../methods/integrated/ss3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stock Synthesis (SS3)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methods/integrated/ssdl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SAC tool (SS-DL)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../methods/age-structured/age-structured.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Catch-at-age models (XSA, SAM, a4a)</span></a>
   </div>
@@ -1161,6 +1173,7 @@ window.Quarto = {
 <li><strong>Caution:</strong> when <em>gears = multiple</em>: ELEFAN and the catch curve assume one selectivity; pooled gears blur the growth modes and the catch curve. Analyse a single gear.</li>
 <li><strong>Caution:</strong> when <em>lifehistory = long-lived</em>: ELEFAN needs clear modal progression; for slow-growing, long-lived species the length modes overlap and growth estimates are unreliable. Prefer independent growth estimates.</li>
 <li><strong>Caution:</strong> when <em>goal = management options</em>: An assessment fit alone does not compare management options. Use it to condition an operating model and compare options in simulation (FPAT App for screening, FLR mse for HCR testing).</li>
+<li><strong>Do not use:</strong> when <em>goal = short-term forecast</em>: Equilibrium per-recruit methods give status against SPR or YPR targets, not projections of biomass and catch. Short-term forecasts need a dynamic model fitted to a time series (JABBA3, SPiCT, FLacc, SS3).</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>

@@ -603,6 +603,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="../../methods/integrated/ss3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stock Synthesis (SS3)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../methods/integrated/ssdl.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">SAC tool (SS-DL)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="../../methods/age-structured/age-structured.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Catch-at-age models (XSA, SAM, a4a)</span></a>
   </div>
@@ -1141,6 +1153,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Caution:</strong> when <em>goal = status</em>: A trend is not stock status: it shows where the stock is heading, not how far biomass is from a reference point. Report the rate of change and P(growth) as trend evidence in the weight of evidence.</li>
 <li><strong>Caution:</strong> when <em>goal = catch advice</em>: Trend analysis gives no catch level. Use an empirical rule tuned by simulation, or an assessment, for catch advice.</li>
 <li><strong>Caution:</strong> when <em>dynamics = changing</em>: Fit a time block at the year of the change, supported by management records or a STARS change point confirmed by the likelihood. A block at a short recruitment pulse can suggest a recovery that is not there.</li>
+<li><strong>Caution:</strong> when <em>goal = short-term forecast</em>: JARA2 projects the trend of an index, not catch options. Use it as weight of evidence beside a dynamic model.</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>
