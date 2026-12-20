@@ -44,7 +44,7 @@ listing:
 ::: {.cat-list #catalogue}
 ## Catalogue entries
 
-Methods provided within JABBA3, FLicc and FLacc (CMSY+, SPiCT, BSM, LBSPR, LBB, SS-CL and reproduced SS3 models), together with TropFishR and the planned catch-at-age models, are listed here. Every entry follows the [standard catalogue structure](../index.qmd#steps), including misuse prevention. Not sure which method fits? Start with the [method selector](../select/index.qmd).
+Methods provided within JABBA3, FLicc and FLacc (CMSY+, SPiCT, BSM, LBSPR, LBB, SS-CL and reproduced SS3 models), together with TropFishR and the established catch-at-age models, are listed here. Every entry follows the [standard catalogue structure](../index.qmd#steps), including misuse prevention. Not sure which method fits? Start with the [method selector](../select/index.qmd).
 
 ::: {#methods}
 :::

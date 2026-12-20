@@ -35,7 +35,7 @@ The same engine reproduces the structures of Stock Synthesis (SS3) assessments: 
 | **Short description** | Age-structured model in R with RTMB (automatic differentiation, Laplace approximation), fitted to catch, indices, length compositions, age-length keys and catch at age; growth-type groups as in FLicc and FLOSS; annual or seasonal, one or two sexes, one or several areas; extensions switched off by default. |
 | **Main outputs** | SSB, F, recruitment and SPR with uncertainty; MSY and proxy reference points; status draws; FLR objects (`FLStock`, `FLStockR`); SS3-style report for ss3diags2 |
 | **Typical use case** | Catch and length data, with or without an index; a FLicc assessment to be extended to a dynamic model; an SS3 assessment to be reproduced, checked, simplified or refitted |
-| **Place in the toolbox** | Step 2, *Integrated length and age*: the data-rich end of the Methods ladder, above [JABBA3](../biomass-dynamic/jabba.qmd) and [FLicc](../dynamic-pool/flicc.qmd), whose data formats, selectivity forms, index treatment and diagnostics it shares. [Catch-at-age models](../age-structured/age-structured.qmd) (XSA, SAM, a4a) are planned alongside it. |
+| **Place in the toolbox** | Step 2, *Integrated length and age*: the data-rich end of the Methods ladder, above [JABBA3](../biomass-dynamic/jabba.qmd) and [FLicc](../dynamic-pool/flicc.qmd), whose data formats, selectivity forms, index treatment and diagnostics it shares. Age-based assessments (catch at age, age-length keys) are run in FLacc; established [catch-at-age models](../age-structured/age-structured.qmd) (XSA, SAM, a4a) are listed for reference. |
 
 ## 1 · Data {#data}
 

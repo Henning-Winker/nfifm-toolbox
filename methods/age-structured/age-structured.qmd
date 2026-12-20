@@ -22,8 +22,8 @@ method_attributes("agestr")
 | Field | Entry |
 |---|---|
 | **Family / class** | Integrated length and age → Age-structured catch-at-age |
-| **Method name** | Catch-at-age models (XSA, SAM, a4a), planned |
-| **Short description** | Age-structured catch-at-age assessments (XSA, SAM, a4a) for data-rich stocks. Integrated length- and age-based assessment, including Stock Synthesis models, is covered by [FLacc](../integrated/flacc.qmd), which also fits catch at age; listed here as the next step when more data become available. |
+| **Method name** | Catch-at-age models (XSA, SAM, a4a) |
+| **Short description** | Established catch-at-age assessments (XSA, SAM, a4a), used in ICES and GFCM working groups. They are not developed further in the toolbox: age-based and integrated assessment is covered by [FLacc](../integrated/flacc.qmd), which fits catch at age as age compositions, age-length keys and length compositions directly (see the North Sea sole, Baltic herring and Pacific hake examples in its user guide). Where catch at age is derived by slicing lengths or from one average age-length key, fit the length compositions with FLacc instead; listed here as the next step when more data become available. |
 | **Main outputs** | SSB, F, recruitment, reference points, forecasts |
 | **Typical use case** | Catch-at-age + indices |
 

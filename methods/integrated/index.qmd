@@ -10,7 +10,7 @@ Integrated models fit all the data of a stock in one likelihood: catch, indices,
 | Catch + lengths (step 1), + index (step 2), + ages (step 3) | FLacc | [FLacc](flacc.qmd) |
 | An existing Stock Synthesis model | SS3 models reproduced in FLacc (`ss3_to_flacc()`, `ss3rep_to_flacc()`) | [Stock Synthesis](ss3.qmd), [FLacc](flacc.qmd#data) |
 | Catch + lengths in the SS-DL format | SS-CL, as in Jason Cope's SAC tool: the same csv files run in FLacc and FLaccApp | [SAC tool (SS-DL)](ssdl.qmd), [FLacc](flacc.qmd#data) |
-| Catch at age + indices | XSA, SAM, a4a (planned) | [Catch-at-age models](../age-structured/age-structured.qmd) |
+| Catch at age + indices | FLacc (age compositions, age-length keys); established XSA, SAM and a4a for reference | [FLacc](flacc.qmd), [catch-at-age models](../age-structured/age-structured.qmd) |
 
 ::: {.callout-tip}
 ## From JABBA3 and FLicc to FLacc
