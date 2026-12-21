@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -45,14 +45,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-8987aa135a3731f3a4b3046ce4da86f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1fdd483dca5f198c1203b549c4ab3a4d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-8987aa135a3731f3a4b3046ce4da86f2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-f3deb62d3b28ad0233495cf7cd83b0b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-24ca7055d926ebcabe8f1fcbfe7ef8c5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-f3deb62d3b28ad0233495cf7cd83b0b8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -386,7 +386,7 @@ ul.task-list li input[type="checkbox"] {
 <fieldset class="selector-q"><legend>Catch and abundance data</legend>
 <div class="sel-field" data-q="catch"><div class="sel-label">Catch time series</div>
 <label><input type="radio" name="catch" id="q-catch-none" value="none"> No catch series</label>
-<label><input type="radio" name="catch" id="q-catch-incomplete" value="incomplete"> Incomplete or under-reported</label>
+<label><input type="radio" name="catch" id="q-catch-incomplete" value="incomplete"> Incomplete or under-reported (including unrecorded discards or subsistence catch)</label>
 <label><input type="radio" name="catch" id="q-catch-reliable" value="reliable" checked=""> Reasonably complete</label>
 </div>
 <div class="sel-field" data-q="catch_pattern"><div class="sel-label">Catch history</div>
@@ -493,7 +493,7 @@ ul.task-list li input[type="checkbox"] {
 <fieldset class="selector-q"><legend>Management context</legend>
 <div class="sel-field" data-q="index_behaviour"><div class="sel-label">Does the index track abundance?</div>
 <label><input type="radio" name="index_behaviour" id="q-index_behaviour-proportional" value="proportional" checked=""> Proportional, or no evidence otherwise</label>
-<label><input type="radio" name="index_behaviour" id="q-index_behaviour-hyperstable" value="hyperstable"> Hyperstable (catch rates stay high as the stock declines)</label>
+<label><input type="radio" name="index_behaviour" id="q-index_behaviour-hyperstable" value="hyperstable"> Hyperstable (catch rates stay high as the stock declines, e.g. fishing on spawning aggregations)</label>
 <label><input type="radio" name="index_behaviour" id="q-index_behaviour-hyperdepletion" value="hyperdepletion"> Hyperdepleting (declines faster than the stock)</label>
 </div>
 <div class="sel-field" data-q="effort_creep"><div class="sel-label">Fishing efficiency over time</div>
