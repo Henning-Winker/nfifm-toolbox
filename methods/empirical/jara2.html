@@ -1152,8 +1152,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Caution:</strong> when <em>goal = management options</em>: An assessment fit alone does not compare management options. Use it to condition an operating model and compare options in simulation (FPAT App for screening, FLR mse for HCR testing).</li>
 <li><strong>Caution:</strong> when <em>goal = status</em>: A trend is not stock status: it shows where the stock is heading, not how far biomass is from a reference point. Report the rate of change and P(growth) as trend evidence in the weight of evidence.</li>
 <li><strong>Caution:</strong> when <em>goal = catch advice</em>: Trend analysis gives no catch level. Use an empirical rule tuned by simulation, or an assessment, for catch advice.</li>
-<li><strong>Caution:</strong> when <em>dynamics = changing</em>: Fit a time block at the year of the change, supported by management records or a STARS change point confirmed by the likelihood. A block at a short recruitment pulse can suggest a recovery that is not there.</li>
+<li><strong>Caution:</strong> when <em>dynamics = rebuilding</em>: Fit a time block at the year management changed, supported by management records or a STARS change point confirmed by the likelihood. A block at a short recruitment pulse can suggest a recovery that is not there.</li>
 <li><strong>Caution:</strong> when <em>goal = short-term forecast</em>: JARA2 projects the trend of an index, not catch options. Use it as weight of evidence beside a dynamic model.</li>
+<li><strong>Caution:</strong> when <em>dynamics = recruitment shift</em>: Fit a time block at a recruitment shift only where it is confirmed by a STARS change point and the likelihood; otherwise the shift is absorbed into the trend.</li>
+<li><strong>Caution:</strong> when <em>dynamics = fishing down</em>: Fit a time block where management or effort changed, so that the current rate of change is not averaged with earlier periods.</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>

@@ -1133,6 +1133,7 @@ window.Quarto = {
 <li><strong>Caution:</strong> when <em>goal = management options</em>: An assessment fit alone does not compare management options. Use it to condition an operating model and compare options in simulation (FPAT App for screening, FLR mse for HCR testing).</li>
 <li><strong>Caution:</strong> when <em>goal = catch advice</em>: Length-based indicators flag the exploitation pattern; a catch level needs an indicator-based rule (e.g.&nbsp;FLicc lbi.hcr() or rfb) tested in closed-loop simulation.</li>
 <li><strong>Caution:</strong> when <em>goal = short-term forecast</em>: Indicators give no projection of catch or biomass. Use them as weight of evidence beside a dynamic model that provides the forecast.</li>
+<li><strong>Do not use:</strong> when <em>dynamics = recruitment shift</em>: A change in recruitment not caused by spawning biomass (regime shift, strong year class) is indistinguishable from a change in mortality in an equilibrium length composition, as for Iberian hake. Use a dynamic model with recruitment deviations (FLacc) or an index-based assessment.</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>

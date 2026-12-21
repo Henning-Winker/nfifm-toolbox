@@ -1128,6 +1128,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Caution:</strong> when <em>species = mixed</em>: FLacc assesses one stock at a time. Assess the main stocks separately; joint rules for the mixed fishery are evaluated with mmsyFM.</li>
 <li><strong>Caution:</strong> when <em>age_source = pooled</em>: Age compositions built from length frequencies with a key pooled over years repeat the length data and impose one age-length relation. Fit the length frequencies and the raw age-length key (conditional age at length) instead of the constructed age compositions.</li>
 <li><strong>Caution:</strong> when <em>age_source = sliced</em>: Ages sliced from lengths are not observations: they smear cohorts and remove growth variability. Fit the length compositions directly and leave the sliced catch at age out.</li>
+<li><strong>Caution:</strong> when <em>lifehistory = short-lived</em>: Fit recruitment deviations, and use seasonal time steps where growth within the year matters. A short series with few cohorts and variable recruitment limits what any model can estimate.</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>
