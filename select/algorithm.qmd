@@ -62,8 +62,11 @@ Methods whose data requirements are met are sorted by, in order: no *Do not use*
 | Production models; fast turnover | Caution | Early maturers remain optimistic even with lag and AR(1): sardine +0.28, shrimp +0.22 (JABBA3 manuscript) |
 | SPiCT, BSM; fast turnover and episodic recruitment | Major limitation | Process variation larger than the models allow (JABBA3 manuscript) |
 | JABBA3; fast turnover and episodic recruitment | Caution | Process-error prior σ<sub>LH</sub> = σ<sub>R</sub> × min(0.9 H<sub>MSY</sub>, 1.15) (JABBA3 manuscript) |
-| Production models; selection after maturity, dome | Caution | Late maturers remain optimistic: +0.19 and +0.31 (JABBA3 manuscript) |
-| Length methods; selection after maturity, dome | Caution | Adult-selecting fleet overestimates SPR (Pons *et al.* 2019); dome biases SPR low (Hordyk *et al.* 2015) |
+| Production models; selection after maturity | Caution | Late maturers selected at or after maturity remain optimistic: +0.19 (JABBA3 manuscript) |
+| Production models; dome-shaped selectivity | Major limitation | Bias of +0.31 in B/BMSY remains with lag and AR(1) (JABBA3 manuscript); large spawners outside the fishery |
+| Length methods; selection after maturity | Caution | Adult-selecting fleet overestimates SPR (Pons *et al.* 2019) |
+| LBSPR, LBB; dome-shaped selectivity | Major limitation | Logistic selectivity assumed; missing large fish read as high F, SPR biased low (Hordyk *et al.* 2015). FLicc, fishblicc and FLacc fit the dome (configuration note), with a caution if no gear or survey catches the largest fish |
+| Recruit or juvenile survey | Caution (production models), configuration (FLacc, SS3, trends) | Leads biomass by about the age at maturity; fit as a recruitment index |
 | JABBA3; short-term forecast | Caution | Forecasts with independent process error optimistic: truth at the 11th percentile against 40th–45th with lag and AR(1) (JABBA3 manuscript) |
 | Single-sex length methods; strong dimorphism or sex change | Major limitation | Growth, mortality and spawning potential differ by sex; sex-structured FLicc and FLacc models available |
 | Equilibrium length methods, production models; strong seasonality | Caution | Season of sampling and within-year growth change the length composition |

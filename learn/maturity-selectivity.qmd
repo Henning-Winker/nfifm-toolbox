@@ -11,9 +11,22 @@ subtitle: "Maturity, gear selectivity, dome-shaped selection and representative 
 
 **How can I recognise it?** Length compositions that differ strongly between gears; few large fish in a sample from a gear that is known to avoid them; the smallest fish in the catch already mature.
 
-**Which methods are affected?** Single-gear length methods (LBSPR, LBB) and any length method fitted to pooled gears; production models when selection starts at or after maturity or is dome-shaped.
+**Which methods are affected?** Single-gear length methods (LBSPR, LBB) and any length method fitted to pooled gears; production models when selection starts at or after maturity, and most strongly when it is dome-shaped.
 
 **What can I do?** Identify all important gears and their catch shares; keep length samples separate by gear and season; fit gears jointly in FLicc or FLacc, including one gear with asymptotic selectivity where it exists. For production models with selection after maturity, compare exploitable and spawning biomass and alternative lag assumptions.
+
+### How to tell whether selectivity is dome-shaped
+
+- **Gear type.** Gillnets, hooks and traps often catch fewer of the largest fish; trawls usually keep catching them (asymptotic selectivity).
+- **Comparison with other sources.** Large fish appear in a survey or another gear but are rare in the catch.
+- **Largest fish in the catch.** The largest fish caught are well below the asymptotic length (Linf), even in years of light fishing.
+- **Behaviour and habitat.** Large fish live deeper or farther offshore than the fishery operates.
+
+**What the selector does with it.** Production models (JABBA3, SPiCT, BSM, CMSY+) and LBSPR or LBB get a *major limitation*; FLicc, fishblicc and FLacc are preferred, with a note to fit the dome. Without a gear or survey that catches the largest fish, the dome cannot be separated from fishing mortality: fix its descending limb from gear studies and run sensitivities.
+
+### Which sizes does the survey cover?
+
+A **recruitment or juvenile survey** follows year classes before they reach the fishery. It is valuable for short-lived stocks, but it is not a biomass index: fit it as a recruitment index in FLacc or SS3, or lag it. A **length-structured survey** that catches all sizes is the best anchor for dome-shaped selectivity in the commercial gears.
 
 ::: {.callout-note collapse="true"}
 ## Technical detail

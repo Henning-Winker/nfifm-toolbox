@@ -86,6 +86,11 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 <label><input type="radio" name="index_type" id="q-index_type-survey" value="survey"> Fishery-independent survey</label>
 <label><input type="radio" name="index_type" id="q-index_type-commercial" value="commercial" checked> Commercial CPUE</label>
 </div>
+<div class="sel-field" data-q="index_size"><div class="sel-label">What sizes does the main index cover?</div>
+<label><input type="radio" name="index_size" id="q-index_size-juvenile" value="juvenile"> Mainly recruits or juveniles (e.g. recruitment survey)</label>
+<label><input type="radio" name="index_size" id="q-index_size-exploitable" value="exploitable" checked> Exploitable or adult stock</label>
+<label><input type="radio" name="index_size" id="q-index_size-lengths" value="lengths"> All sizes, with length data (length-structured survey)</label>
+</div>
 <div class="sel-field" data-q="index_length"><div class="sel-label">Index length</div>
 <label><input type="radio" name="index_length" id="q-index_length-short" value="short" checked> Short (under ~10 years, or much shorter than catch)</label>
 <label><input type="radio" name="index_length" id="q-index_length-long" value="long"> Long, with contrast</label>
@@ -129,7 +134,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 <div class="sel-field" data-q="selectivity"><div class="sel-label">Which fish are mainly caught?</div>
 <label><input type="radio" name="selectivity" id="q-selectivity-before" value="before" checked> Juveniles and adults (selected before maturity)</label>
 <label><input type="radio" name="selectivity" id="q-selectivity-after" value="after"> Mainly adults (selected at or after maturity)</label>
-<label><input type="radio" name="selectivity" id="q-selectivity-dome" value="dome"> Dome-shaped (large fish escape the main gears)</label>
+<label><input type="radio" name="selectivity" id="q-selectivity-dome" value="dome"> Dome-shaped: large fish escape the main gears (gillnets, hooks or traps dominate; large fish seen in surveys or other gears but rare in the catch)</label>
 <label><input type="radio" name="selectivity" id="q-selectivity-unknown" value="unknown"> Unknown</label>
 </div>
 <div class="sel-field" data-q="dynamics"><div class="sel-label">Exploitation phase</div>
@@ -148,7 +153,8 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 <fieldset class="selector-q"><legend>Fishery and purpose</legend>
 <div class="sel-field" data-q="gears"><div class="sel-label">Gears</div>
 <label><input type="radio" name="gears" id="q-gears-single" value="single"> One main gear</label>
-<label><input type="radio" name="gears" id="q-gears-multiple" value="multiple" checked> Several gears with different selectivity</label>
+<label><input type="radio" name="gears" id="q-gears-multiple" value="multiple" checked> Several gears; at least one catches the largest fish (e.g. trawl)</label>
+<label><input type="radio" name="gears" id="q-gears-multiple_dome" value="multiple_dome"> Several gears, all likely dome-shaped (gillnets, hooks, traps)</label>
 </div>
 <div class="sel-field" data-q="species"><div class="sel-label">Fishery</div>
 <label><input type="radio" name="species" id="q-species-single" value="single" checked> Single stock</label>
@@ -224,7 +230,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     form.querySelectorAll('input[name="age_source"]').forEach(function (el) { el.disabled = a.age !== "yes"; });
     if (a.age !== "yes") a.age_source = "none";
     var noIdx = a.index === 0;
-    ["index_type", "index_length", "index_behaviour"].forEach(function (k) {
+    ["index_type", "index_size", "index_length", "index_behaviour"].forEach(function (k) {
       form.querySelectorAll('input[name="' + k + '"]').forEach(function (el) { el.disabled = noIdx; });
       if (noIdx) a[k] = "none";
     });
@@ -284,10 +290,11 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
       var idx = opt ? Math.max(+m.req_index || 0, Math.min(a.index, 2)) : (+m.req_index || 0);
       var len = opt ? Math.max(lvl.length[m.req_length] || 0, lvl.length[a.length] || 0) : (lvl.length[m.req_length] || 0);
       var age = (m.req_age === "yes" || (opt && a.age === "yes" && a.age_source === "direct")) ? 2 : 0;
-      return (m.req_catch === "reliable" ? 1 : 0) + 2 * idx + len + age + 0.5 * (lvl.lh[m.req_lh] || 0);
+      var surv = (a.index > 0 && ((a.index_size === "juvenile" && (m.id === "flacc" || m.id === "ss3")) || (a.index_size === "lengths" && (m.id === "flacc" || m.id === "ss3" || m.id === "flicc")))) ? 1 : 0;
+      return (m.req_catch === "reliable" ? 1 : 0) + 2 * idx + len + age + surv + 0.5 * (lvl.lh[m.req_lh] || 0);
     }
     function isInd(m) { return m.class === "Empirical indicators" ? 1 : 0; }
-    function gearMiss(m) { return (a.gears === "multiple" && m.gears === "single") ? 1 : 0; }
+    function gearMiss(m) { return ((a.gears === "multiple" || a.gears === "multiple_dome") && m.gears === "single") ? 1 : 0; }
     // rank: no "Do not use", then no major limitation; model-based before indicators; methods using more of the data first; then fewer cautions
     var fit = ass.filter(function (x) { return !x.miss.length; }).sort(function (p, q) {
       return p.stops - q.stops || p.majors - q.majors || isInd(p.m) - isInd(q.m) || gearMiss(p.m) - gearMiss(q.m) || dataUse(q.m) - dataUse(p.m) || p.cautions - q.cautions; });
@@ -298,6 +305,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     if (a.lifehistory === "short-lived" && a.recruitment === "episodic") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Fast turnover with episodic recruitment.</b> The length composition holds few cohorts, and a strong or weak year class is read as a change in mortality, so equilibrium length-based methods are not a basis for absolute status. Production models work but tend to overestimate status for such stocks. Prefer a dynamic model that resolves cohorts (FLacc with recruitment deviations, seasonal where growth within the year matters) and report production-model status as an upper bound. <a href="../learn/recruitment.html">Why?</a></p>';
     else if (a.lifehistory === "short-lived") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Fast turnover.</b> Status depends on how variable recruitment is: set the recruitment question, or leave it as Unknown to see where it matters. <a href="../learn/turnover.html">Why?</a></p>';
     if (a.dynamics === "rebuilding" || (a.lifehistory === "long-lived" && a.dynamics !== "stable" && a.dynamics !== "unknown")) document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Lags in rebuilding.</b> A stock responds to a cut in fishing only as new year classes grow up, and the delay is longer for slow-turnover species. Production models without a production lag tend to declare stocks rebuilt too early: in JABBA3, use the lag at age at maturity with autocorrelated process error. Length-based SPR also recovers more slowly than the current F: it describes the stock structure that past fishing has shaped. <a href="../learn/spr-state-pressure.html">Why?</a></p>';
+    if (a.selectivity === "dome") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Dome-shaped selectivity.</b> Prefer methods that fit selectivity by gear: FLicc or fishblicc on lengths, or FLacc. Production models and LBSPR or LBB are biased when the largest fish escape. A gear or survey that catches the largest fish is needed to estimate the dome; without one, fix it from gear studies and run sensitivities. <a href="../learn/maturity-selectivity.html">Why?</a></p>';
     if (a.goal === "short-term forecast") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px">Short-term forecasts project biomass and catch under alternative catch or F options, so they need a dynamic model fitted to a time series: catch-only and equilibrium per-recruit methods are marked <b>Do not use</b>, and indicators are shown as weight of evidence only. Forecasts are run with JABBA3, SPiCT, FLacc or Stock Synthesis and reported through <a href="../advice/index.html">FLRef</a> as catch options with their probabilities.</p>';
     var shown = expanded ? fit : fit.slice(0, CAP);
     document.getElementById("sel-fit").innerHTML = fit.length ? shown.map(function (x) {
