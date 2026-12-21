@@ -55,7 +55,7 @@ Each method card shows two levels. **Start** is what a standard run needs, throu
 | LBIs | Entry | Entry | none |
 | LBSPR, LBB, YPR | Entry | Intermediate | life-history sensitivities |
 | CMSY+ | Entry | Intermediate | catch and prior settings |
-| BSM | Entry | Intermediate | designed with preset priors; prior sensitivity runs (changing defaults needs R coding) |
+| BSM | Entry | Intermediate | fixed structure with preset priors; little scope beyond prior sensitivity runs; for more, step up to JABBA3 |
 | JARA2 | Entry | Advanced | time blocks, change points, multistock indicators |
 | JABBA3 | Intermediate | Advanced | Select option, production lag, AR(1) process error |
 | SPiCT | Intermediate | Advanced | priors, seasonal models, time-varying productivity |
