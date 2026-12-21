@@ -298,7 +298,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     function gearMiss(m) { return ((a.gears === "multiple" || a.gears === "multiple_dome") && m.gears === "single") ? 1 : 0; }
     // rank: no "Do not use", then no major limitation; model-based before indicators; methods using more of the data first; then fewer cautions
     var fit = ass.filter(function (x) { return !x.miss.length; }).sort(function (p, q) {
-      return p.stops - q.stops || p.majors - q.majors || isInd(p.m) - isInd(q.m) || gearMiss(p.m) - gearMiss(q.m) || dataUse(q.m) - dataUse(p.m) || (+p.m.priority || 9) - (+q.m.priority || 9) || p.cautions - q.cautions; });
+      return p.stops - q.stops || p.majors - q.majors || isInd(p.m) - isInd(q.m) || gearMiss(p.m) - gearMiss(q.m) || (p.m.class === q.m.class ? (+p.m.priority || 9) - (+q.m.priority || 9) : 0) || dataUse(q.m) - dataUse(p.m) || (+p.m.priority || 9) - (+q.m.priority || 9) || p.cautions - q.cautions; });
     var nofit = ass.filter(function (x) { return x.miss.length; });
     var ok = fit.filter(function (x) { return !x.stops; }).length, maj = fit.filter(function (x) { return !x.stops && x.majors; }).length;
     document.getElementById("sel-summary").innerHTML = '<span class="sel-count">' + ok + '</span> candidate methods' + (maj ? ' (<span class="sel-count">' + maj + '</span> with a major limitation)' : '') + ' · <span class="sel-count">' + (fit.length - ok) + '</span> not recommended for your data · <span class="sel-count">' + nofit.length + "</span> need data you don't have";

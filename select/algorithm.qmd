@@ -36,7 +36,7 @@ Each row of `misuse_rules.csv` applies to one or more methods (`methods`, separa
 
 ## 3. Ranking
 
-Methods whose data requirements are met are sorted by, in order: no *Do not use*; no *Major limitation*; model-based before indicators; one selectivity for multi-gear data last; data used (catch 1, each index 2, length 1–2, ages 2, life history 0.5–1; FLacc, SS3 and SS-CL count optional indices, lengths and directly aged data, constructed ages give no credit; a recruitment or length-structured survey gives FLacc, SS3 and FLicc one point); toolbox support within a family (JABBA3 → SPiCT → BSM → CMSY+; FLicc → LBSPR → fishblicc → LBB; FLacc → SS3 → SS-CL); fewer cautions. There is no suitability score. Indicators are shown as complementary evidence. Each card states what the method estimates: trend, indicator, equilibrium SPR or per-recruit, dynamic state, forecast.
+Methods whose data requirements are met are sorted by, in order: no *Do not use*; no *Major limitation*; model-based before indicators; one selectivity for multi-gear data last; within a method family, toolbox support (JABBA3 → SPiCT → BSM → CMSY+; FLicc → LBSPR → fishblicc → LBB; FLacc → SS3 → SS-CL); across families, data used (catch 1, each index 2, length 1–2, ages 2, life history 0.5–1; FLacc, SS3 and SS-CL count optional indices, lengths and directly aged data, constructed ages give no credit; a recruitment or length-structured survey gives FLacc, SS3 and FLicc one point); fewer cautions. There is no suitability score. Indicators are shown as complementary evidence. Each card states what the method estimates: trend, indicator, equilibrium SPR or per-recruit, dynamic state, forecast.
 
 
 ### Expertise level and step-up path
