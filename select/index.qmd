@@ -111,10 +111,15 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 <label><input type="radio" name="lh" id="q-lh-proxy" value="proxy" checked> Proxies (e.g. FishBase, resilience)</label>
 <label><input type="radio" name="lh" id="q-lh-local" value="local"> Local estimates (growth, M, maturity)</label>
 </div>
-<div class="sel-field" data-q="lifehistory"><div class="sel-label">Life history</div>
-<label><input type="radio" name="lifehistory" id="q-lifehistory-short-lived" value="short-lived"> Short-lived (e.g. small pelagics)</label>
-<label><input type="radio" name="lifehistory" id="q-lifehistory-medium" value="medium" checked> Medium</label>
-<label><input type="radio" name="lifehistory" id="q-lifehistory-long-lived" value="long-lived"> Long-lived</label>
+<div class="sel-field" data-q="lifehistory"><div class="sel-label">Stock traits: life history</div>
+<label><input type="radio" name="lifehistory" id="q-lifehistory-short-lived" value="short-lived"> Short-lived, early-maturing, recruitment-driven (maturity at 1–2 years, generation time under about 3 years; small pelagics, shrimp, squid)</label>
+<label><input type="radio" name="lifehistory" id="q-lifehistory-medium" value="medium" checked> Intermediate (maturity at about 2–4 years)</label>
+<label><input type="radio" name="lifehistory" id="q-lifehistory-long-lived" value="long-lived"> Long-lived, late-maturing (maturity at 5 years or more; many cohorts in the stock)</label>
+</div>
+<div class="sel-field" data-q="selectivity"><div class="sel-label">Stock traits: gear selection relative to maturity</div>
+<label><input type="radio" name="selectivity" id="q-selectivity-before" value="before" checked> Juveniles and adults (selected before maturity)</label>
+<label><input type="radio" name="selectivity" id="q-selectivity-after" value="after"> Mainly adults (selected at or after maturity)</label>
+<label><input type="radio" name="selectivity" id="q-selectivity-dome" value="dome"> Dome-shaped (large fish escape the main gears)</label>
 </div>
 </fieldset>
 <fieldset class="selector-q"><legend>Fishery and purpose</legend>
@@ -126,9 +131,11 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 <label><input type="radio" name="species" id="q-species-single" value="single" checked> Single stock</label>
 <label><input type="radio" name="species" id="q-species-mixed" value="mixed"> Mixed or multispecies fishery</label>
 </div>
-<div class="sel-field" data-q="dynamics"><div class="sel-label">Recent F or recruitment</div>
-<label><input type="radio" name="dynamics" id="q-dynamics-stable" value="stable" checked> Fairly stable</label>
-<label><input type="radio" name="dynamics" id="q-dynamics-changing" value="changing"> Changed strongly</label>
+<div class="sel-field" data-q="dynamics"><div class="sel-label">Exploitation phase</div>
+<label><input type="radio" name="dynamics" id="q-dynamics-stable" value="stable" checked> Fairly stable F and recruitment</label>
+<label><input type="radio" name="dynamics" id="q-dynamics-fishing-down" value="fishing down"> Fishing down (F increasing)</label>
+<label><input type="radio" name="dynamics" id="q-dynamics-rebuilding" value="rebuilding"> Rebuilding (F reduced)</label>
+<label><input type="radio" name="dynamics" id="q-dynamics-recruitment-shift" value="recruitment shift"> Recruitment shift not caused by fishing (regime shift, strong year classes)</label>
 </div>
 <div class="sel-field" data-q="capacity"><div class="sel-label">Analyst setup</div>
 <label><input type="radio" name="capacity" id="q-capacity-r" value="r" checked> Can run R scripts</label>
@@ -248,6 +255,8 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     var ok = fit.filter(function (x) { return !x.stops; }).length;
     document.getElementById("sel-summary").innerHTML = '<span class="sel-count">' + ok + '</span> candidate methods · <span class="sel-count">' + (fit.length - ok) + '</span> not recommended for your data · <span class="sel-count">' + nofit.length + "</span> need data you don't have";
     if (a.species === "mixed") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px">The toolbox has no multispecies assessment tool yet. Assess the main stocks one by one with the methods below and report technical interactions as a caveat. Joint reference points and effort caps for the mixed fishery are evaluated afterwards with <a href="../methods/multispecies/mmsyfm.html">mmsyFM</a> on the <a href="../mse/index.html">Harvest strategy evaluation</a> subtab, which uses these single-stock assessments as inputs.</p>';
+    if (a.lifehistory === "short-lived") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Short-lived, recruitment-driven stock.</b> The length composition holds few cohorts, and recruitment that varies independently of spawning biomass is read as a change in mortality, so equilibrium length-based methods are not a basis for advice. Production models work but remain optimistic for early-maturing stocks (B/B<sub>MSY</sub> about +0.2 to +0.3 in simulation, even with a production lag and autocorrelated process error). Prefer a dynamic model that resolves cohorts (FLacc with recruitment deviations, seasonal where growth within the year matters), and report production-model status as an upper bound.</p>';
+    if (a.dynamics === "rebuilding" || (a.lifehistory === "long-lived" && a.dynamics !== "stable")) document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Lags in rebuilding.</b> Production responds to the biomass of several years earlier, and the lag grows with generation time. Surplus production models with independent process error overestimated B/B<sub>MSY</sub> by 25–40% during rebuilding and classified about two thirds of stocks still below B<sub>MSY</sub> as rebuilt. In JABBA3, use the production lag at the age at maturity with AR(1) process error (&rho; = exp(&minus;2.25/GT)). Equilibrium length-based SPR lags the change in F by up to the generation time (about eight years for species with maximum ages near 20 years): it describes the stock structure that past F has shaped, not the current F.</p>';
     if (a.goal === "short-term forecast") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px">Short-term forecasts project biomass and catch under alternative catch or F options, so they need a dynamic model fitted to a time series: catch-only and equilibrium per-recruit methods are marked <b>Do not use</b>, and indicators are shown as weight of evidence only. Forecasts are run with JABBA3, SPiCT, FLacc or Stock Synthesis and reported through <a href="../advice/index.html">FLRef</a> as catch options with their probabilities.</p>';
     var shown = expanded ? fit : fit.slice(0, CAP);
     document.getElementById("sel-fit").innerHTML = fit.length ? shown.map(function (x) {
