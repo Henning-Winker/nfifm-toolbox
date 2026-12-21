@@ -263,6 +263,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     });
     return out;
   }
+  var LVL = {Entry: "Few settings and one data type; results in hours", Intermediate: "Priors, several data sets, diagnostics and sensitivity runs", Advanced: "Integrated data, selectivity, data weighting and tuning; days to weeks"};
   var SEV = {stop: "Do not use:", major: "Major limitation:", caution: "Caution:", config: "Configure:", unresolved: "Unresolved:"};
   function warnList(w) {
     if (!w.length) return "";
@@ -297,7 +298,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     function gearMiss(m) { return ((a.gears === "multiple" || a.gears === "multiple_dome") && m.gears === "single") ? 1 : 0; }
     // rank: no "Do not use", then no major limitation; model-based before indicators; methods using more of the data first; then fewer cautions
     var fit = ass.filter(function (x) { return !x.miss.length; }).sort(function (p, q) {
-      return p.stops - q.stops || p.majors - q.majors || isInd(p.m) - isInd(q.m) || gearMiss(p.m) - gearMiss(q.m) || dataUse(q.m) - dataUse(p.m) || p.cautions - q.cautions; });
+      return p.stops - q.stops || p.majors - q.majors || isInd(p.m) - isInd(q.m) || gearMiss(p.m) - gearMiss(q.m) || dataUse(q.m) - dataUse(p.m) || (+p.m.priority || 9) - (+q.m.priority || 9) || p.cautions - q.cautions; });
     var nofit = ass.filter(function (x) { return x.miss.length; });
     var ok = fit.filter(function (x) { return !x.stops; }).length, maj = fit.filter(function (x) { return !x.stops && x.majors; }).length;
     document.getElementById("sel-summary").innerHTML = '<span class="sel-count">' + ok + '</span> candidate methods' + (maj ? ' (<span class="sel-count">' + maj + '</span> with a major limitation)' : '') + ' · <span class="sel-count">' + (fit.length - ok) + '</span> not recommended for your data · <span class="sel-count">' + nofit.length + "</span> need data you don't have";
@@ -311,7 +312,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     document.getElementById("sel-fit").innerHTML = fit.length ? shown.map(function (x) {
       var cls = x.stops ? "sel-stop" : (x.majors ? "sel-major" : (x.cautions ? "sel-caution" : "sel-ok"));
       var pill = x.stops ? "Do not use" : (x.majors ? "Major limitation" : (x.cautions ? x.cautions + " caution" + (x.cautions > 1 ? "s" : "") : "No flags")) + (x.unres ? " · " + x.unres + " unresolved" : "");
-      var body = (isInd(x.m) ? '<div class="sel-meta"><b>Complementary indicator</b></div>' : '') + '<div class="sel-meta">' + esc(x.m.class) + " · " + esc(x.m.application) + (x.m.estimand ? ' · <b>Estimates:</b> ' + esc(x.m.estimand) : '') + '</div><div class="sel-meta"><b>Gives:</b> ' + esc(x.m.outputs) + " · <b>Role:</b> " + esc(x.m.advice_role) + "</div>" + (x.m.app ? '<div class="sel-meta"><b>No-code app:</b> ' + esc(x.m.app) + "</div>" : "");
+      var body = (isInd(x.m) ? '<div class="sel-meta"><b>Complementary indicator</b></div>' : '') + '<div class="sel-meta">' + esc(x.m.class) + " · " + esc(x.m.application) + (x.m.estimand ? ' · <b>Estimates:</b> ' + esc(x.m.estimand) : '') + '</div>' + (x.m.expertise ? '<div class="sel-meta"><span class="sel-lvl sel-lvl-' + x.m.expertise.toLowerCase() + '" title="' + esc(LVL[x.m.expertise] || '') + '">' + esc(x.m.expertise) + '</span>' + (x.m.step_up ? ' <b>Step up:</b> ' + esc(x.m.step_up) : '') + (+x.m.priority === 1 ? ' · <b>Toolbox core method</b>' : '') + '</div>' : '') + '<div class="sel-meta"><b>Gives:</b> ' + esc(x.m.outputs) + " · <b>Role:</b> " + esc(x.m.advice_role) + "</div>" + (x.m.app ? '<div class="sel-meta"><b>No-code app:</b> ' + esc(x.m.app) + "</div>" : "");
       body += warnList(x.w);
       return card(x.m, cls, pill, body);
     }).join("") : '<p class="sel-none">No assessment method fits these data. See the table below for what each method would need.</p>';
