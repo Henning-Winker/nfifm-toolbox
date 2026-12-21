@@ -945,15 +945,15 @@ window.Quarto = {
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 16%">
-<col style="width: 3%">
-<col style="width: 4%">
-<col style="width: 10%">
-<col style="width: 4%">
-<col style="width: 6%">
 <col style="width: 30%">
+<col style="width: 2%">
+<col style="width: 3%">
+<col style="width: 8%">
+<col style="width: 6%">
+<col style="width: 5%">
+<col style="width: 24%">
+<col style="width: 8%">
 <col style="width: 10%">
-<col style="width: 12%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -970,12 +970,12 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Catch + one or more indices (+ auxiliary)</td>
+<td style="text-align: left;">Catch + one or more indices (+ auxiliary); Select option: life history and selectivity by fleet</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Yes</td>
 <td style="text-align: left;">Process + observation error</td>
-<td style="text-align: left;">No</td>
-<td style="text-align: left;">No</td>
+<td style="text-align: left;">Yes (Select option)</td>
+<td style="text-align: left;">Option (Select)</td>
 <td style="text-align: left;">Posterior biomass and F, MSY reference points, Kobe probabilities, projections</td>
 <td style="text-align: left;">Status, catch advice, risk</td>
 <td style="text-align: left;">Stock Monitoring Tool (iMarine)</td>
@@ -1245,6 +1245,9 @@ window.Quarto = {
 <li><strong>Caution:</strong> when <em>special_seasonal = yes</em>: Strong seasonality: an annual production model averages within-year dynamics. <em>What to do:</em> Check index timing; consider a seasonal FLacc configuration.</li>
 <li><strong>Major limitation:</strong> when <em>selectivity = dome</em>: Dome-shaped selectivity: the largest spawners escape the fishery, so catch and CPUE track only part of the stock. Production models stay optimistic; in simulation B/BMSY was overestimated by about 0.3 even with a production lag and AR(1) process error. <em>What to do:</em> Prefer FLicc or fishblicc (dome-shaped selectivity by gear) or FLacc; report production-model status as an upper bound only.</li>
 <li><strong>Caution:</strong> when <em>index_size = juvenile</em>: A recruit or juvenile index leads stock biomass by about the time to maturity; fitted as a biomass index it adds noise and can bias status. <em>What to do:</em> In JABBA3, lag it or leave it out; better, fit it as a recruitment index in FLacc or SS3.</li>
+<li><strong>Configure:</strong> when <em>gears = multiple</em>: Use the JABBA3 Select option: give each fleet its own selectivity, so the model separates exploitable from spawning biomass and adjusts productivity to the catch mix (Winker et al.&nbsp;2020). <em>What to do:</em> Needs growth, maturity, natural mortality and a selectivity per fleet; handles moderate differences and changes in selectivity, such as a new size limit.</li>
+<li><strong>Configure:</strong> when <em>gears = multiple_dome</em>: Use the JABBA3 Select option: give each fleet its own selectivity, so the model separates exploitable from spawning biomass and adjusts productivity to the catch mix (Winker et al.&nbsp;2020). <em>What to do:</em> Specify the dome per fleet from gear studies; with all gears dome-shaped the bias in status remains (see the dome flag).</li>
+<li><strong>Configure:</strong> when <em>selectivity = after</em>: Use the JABBA3 Select option so the index follows exploitable biomass while production comes from spawning biomass. <em>What to do:</em> Needs growth, maturity, natural mortality and the fleet selectivity.</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>
