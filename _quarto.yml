@@ -53,6 +53,15 @@ website:
     contents:
       - index.qmd
       - select/index.qmd
+      - section: "Stock and fishery properties"
+        contents:
+          - learn/index.qmd
+          - learn/turnover.qmd
+          - learn/recruitment.qmd
+          - learn/spr-state-pressure.qmd
+          - learn/process-error.qmd
+          - learn/maturity-selectivity.qmd
+          - select/algorithm.qmd
       - section: "Framework"
         contents:
           - framework/index.qmd

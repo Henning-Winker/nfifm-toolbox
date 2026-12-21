@@ -1,0 +1,21 @@
+---
+title: "Are we sampling the fish that are actually being caught?"
+subtitle: "Maturity, gear selectivity, dome-shaped selection and representative sampling"
+---
+
+**What does this mean?** Different gears catch different parts of the population. A hook fishery may catch mainly adults, a net fishery juveniles and adults, and some gears let the largest fish escape.
+
+![Maturity curve and the selectivity of three gears over fish length. Conceptual illustration.](figures/maturity-selectivity.png){fig-alt="Curves over length: maturity at about 30 cm; a net selecting from about 18 cm; a hook selecting from about 38 cm; a dome-shaped gear peaking near 28 cm and missing the largest fish."}
+
+**Why does it matter?** If only one gear is sampled, its length composition may not show the mortality that the other gears impose. A fleet that catches mainly adults misses the fishing on younger fish and overestimates spawning potential. A dome-shaped gear misses the largest fish, which a model can read as high mortality. Where fishing starts at or after maturity, production models also respond differently, and the standard correction for delayed production may not apply.
+
+**How can I recognise it?** Length compositions that differ strongly between gears; few large fish in a sample from a gear that is known to avoid them; the smallest fish in the catch already mature.
+
+**Which methods are affected?** Single-gear length methods (LBSPR, LBB) and any length method fitted to pooled gears; production models when selection starts at or after maturity or is dome-shaped.
+
+**What can I do?** Identify all important gears and their catch shares; keep length samples separate by gear and season; fit gears jointly in FLicc or FLacc, including one gear with asymptotic selectivity where it exists. For production models with selection after maturity, compare exploitable and spawning biomass and alternative lag assumptions.
+
+::: {.callout-note collapse="true"}
+## Technical detail
+Pons *et al.* (2019) showed for albacore that SPR from LBSPR and LIME depended on which fleet supplied the lengths and was overestimated with a fleet targeting adults. Dome-shaped selectivity biases SPR low because missing large fish are read as mortality (Hordyk *et al.*, 2015), and dome-shaped gears alone leave selectivity and F partly confounded; one asymptotic gear anchors F (FLicc manuscript). In the JABBA3 simulations, late-maturing stocks selected at or after maturity remained optimistic (B/B<sub>MSY</sub> +0.19) and with dome-shaped selectivity +0.31, even with a production lag and AR(1) process error. Sources: Pons *et al.* (2019) and Hordyk *et al.* (2015), as reviewed in the FLicc manuscript; JABBA3 and FLicc manuscripts (Winker *et al.*, in preparation).
+:::

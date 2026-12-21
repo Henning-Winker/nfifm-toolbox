@@ -1,0 +1,89 @@
+---
+title: "How the method selector decides"
+subtitle: "The method selector's algorithm, rules and evidence, for developers and reviewers"
+---
+
+The [method selector](index.qmd) is a transparent screening aid, not a validated expert system. It runs in the browser from two registries, [`data/methods.csv`](https://github.com/Henning-Winker/nfifm-toolbox/blob/main/data/methods.csv) and [`data/misuse_rules.csv`](https://github.com/Henning-Winker/nfifm-toolbox/blob/main/data/misuse_rules.csv), and every result can be traced to a row in one of them. Users see short, plain-language messages; the logic and evidence behind them are documented here. Plain explanations of the stock and fishery properties are under [Stock and fishery properties](../learn/index.qmd).
+
+**Principle.** Data availability determines what can be fitted; stock traits and dynamics determine which assumptions are plausible; diagnostics and simulation determine how much confidence to place in the result. The selector takes selected elements of the FishPath decision algorithm (minimum data, conditional caveats, unknown answers; Dowling *et al.*) but stays focused on a direct path from data to assessment, diagnostics, scientific advice and harvest strategy evaluation.
+
+## 1. Screening for data
+
+For every method in the *Assessment* category the selector compares the method's minimum data with the answers. A method that lacks a required data type is listed under *Methods that need data you don't have*, with what is missing.
+
+| Requirement | Met when |
+|---|---|
+| `req_catch = reliable` | Catch series is not *none* |
+| `req_index` (0, 1, 2) | Number of indices at least this |
+| `req_length` (none, some, annual) | Length data at least this level; for FLacc and SS3, also met by aged samples or year-specific age-length keys |
+| `req_age = yes` | Age data given |
+| `req_lh` (none, proxy, local) | Life-history information at least this level |
+| `species = mixed` | Mixed fishery selected |
+
+## 2. Rules
+
+Each row of `misuse_rules.csv` applies to one or more methods (`methods`, separated by `|`, or `*` for all) and has one or two conditions (`question = value`, optional `question2 = value2`, both must hold), a severity, a plain-language message, an optional action (*What to do*) and an optional helper page (*Why?*).
+
+| Severity | Shown as | Meaning |
+|---|---|---|
+| `stop` | Do not use | The method cannot give the requested output, or a required condition fails |
+| `major` | Major limitation | The method can be fitted, but a material assumption is likely to fail; qualify or withhold the affected output |
+| `caution` | Caution | A sensitivity, diagnostic or data check is needed |
+| `config` | Configure | A configuration of the method that fits the stock (not counted as a flag) |
+| — | Unresolved | A condition depends on an answer given as *Unknown* |
+
+**Unknown answers.** Trait questions accept *Unknown*. For each rule, a known false condition removes the rule; if all known conditions hold and one is unknown, the method shows *Unresolved: … is unknown, and it matters for this method*, once per question and method. *Unresolved* is neither a caution nor a rejection, and no flag does not mean the method is validated for the stock.
+
+## 3. Ranking
+
+Methods whose data requirements are met are sorted by, in order: no *Do not use*; no *Major limitation*; model-based before indicators; one selectivity for multi-gear data last; data used (catch 1, each index 2, length 1–2, ages 2, life history 0.5–1; FLacc, SS3 and SS-CL count optional indices, lengths and directly aged data, constructed ages give no credit); fewer cautions. There is no suitability score. Indicators are shown as complementary evidence. Each card states what the method estimates: trend, indicator, equilibrium SPR or per-recruit, dynamic state, forecast.
+
+## 4. Notes above the results
+
+| Condition | Note |
+|---|---|
+| Mixed fishery | No multispecies assessment tool; assess main stocks one by one, evaluate joint rules with mmsyFM |
+| Fast turnover and episodic recruitment | Length composition holds few cohorts; prefer FLacc; production-model status as an upper bound |
+| Fast turnover, other recruitment | Points to the recruitment question |
+| Rebuilding, or slow turnover with a known change | Lags in rebuilding; JABBA3 production lag and autocorrelated process error; length-based SPR as stock structure |
+| Purpose: short-term forecast | Forecasts need a dynamic model; catch-only and equilibrium methods excluded |
+
+## 5. Evidence behind the trait rules
+
+| Rule (methods; condition) | Severity | Evidence |
+|---|---|---|
+| Equilibrium length methods; fast turnover and episodic recruitment | Major limitation | Recruitment not driven by spawning biomass is read as mortality (FLicc manuscript; Iberian hake); higher recruitment variability reduces discrimination (Kell & Sharma 2025) |
+| Equilibrium length methods; fast turnover and variable recruitment | Caution | As above, weaker |
+| Equilibrium length methods; recruitment shift | Major limitation | FLicc manuscript |
+| Equilibrium length methods; fishing down or rebuilding | Caution | SPR from lengths lags the true SPR by up to about the generation time (about eight years for maximum ages near 20); status still classified correctly in 76% of years against 78% from the true SPR (FLicc manuscript) |
+| Equilibrium length methods; slow turnover and rebuilding | Major limitation | As above; SPR from lengths is not current F |
+| Production models; slow turnover, or rebuilding | Caution | With independent process error, B/B<sub>MSY</sub> overestimated by 25–40% in rebuilding; two thirds of stocks below B<sub>MSY</sub> classified rebuilt; lag at age at maturity + AR(1), ρ ≈ exp(−2.25/GT), removed most of the bias (JABBA3 manuscript) |
+| SPiCT, BSM; slow turnover and rebuilding | Major limitation | No production lag available (JABBA3 manuscript) |
+| Production models; fast turnover | Caution | Early maturers remain optimistic even with lag and AR(1): sardine +0.28, shrimp +0.22 (JABBA3 manuscript) |
+| SPiCT, BSM; fast turnover and episodic recruitment | Major limitation | Process variation larger than the models allow (JABBA3 manuscript) |
+| JABBA3; fast turnover and episodic recruitment | Caution | Process-error prior σ<sub>LH</sub> = σ<sub>R</sub> × min(0.9 H<sub>MSY</sub>, 1.15) (JABBA3 manuscript) |
+| Production models; selection after maturity, dome | Caution | Late maturers remain optimistic: +0.19 and +0.31 (JABBA3 manuscript) |
+| Length methods; selection after maturity, dome | Caution | Adult-selecting fleet overestimates SPR (Pons *et al.* 2019); dome biases SPR low (Hordyk *et al.* 2015) |
+| JABBA3; short-term forecast | Caution | Forecasts with independent process error optimistic: truth at the 11th percentile against 40th–45th with lag and AR(1) (JABBA3 manuscript) |
+| Single-sex length methods; strong dimorphism or sex change | Major limitation | Growth, mortality and spawning potential differ by sex; sex-structured FLicc and FLacc models available |
+| Equilibrium length methods, production models; strong seasonality | Caution | Season of sampling and within-year growth change the length composition |
+| FLacc, SS3, SS-CL; pooled key or sliced ages | Caution | Constructed age compositions repeat the length data and remove growth variability |
+
+Draft results are from the FLicc and JABBA3 manuscripts (Winker *et al.*, in preparation) and will be updated on publication. The severities and classes are expert judgement, to be refined with working groups. Kell, L.T. & Sharma, R. (2025) *Sustainability* 17: 4791, <https://doi.org/10.3390/su17114791>.
+
+## 6. All rules
+
+```{r}
+#| echo: false
+r <- read.csv("data/misuse_rules.csv", stringsAsFactors = FALSE, check.names = FALSE)
+r[is.na(r)] <- ""
+when <- ifelse(nzchar(r$question2), paste0(r$question, " = ", r$value, " and ", r$question2, " = ", r$value2), paste0(r$question, " = ", r$value))
+knitr::kable(data.frame(Methods = gsub("|", ", ", r$methods, fixed = TRUE), When = when, Severity = r$severity, Message = r$message, `What to do` = r$action, check.names = FALSE), row.names = FALSE)
+```
+
+## 7. Adding or changing a rule
+
+1. Add a row to `data/misuse_rules.csv` with the method ids from `data/methods.csv`, the question names and answer values used in the selector (for example `lifehistory = short-lived`, `recruitment = episodic`, `dynamics = rebuilding`, `selectivity = after`, `special_seasonal = yes`), a severity, a short plain-language message, an action, and a helper page id (`turnover`, `recruitment`, `spr-state-pressure`, `process-error`, `maturity-selectivity`).
+2. Quote fields that contain commas.
+3. Add the evidence to section 5 of this page.
+4. Check the result in the selector before publishing.

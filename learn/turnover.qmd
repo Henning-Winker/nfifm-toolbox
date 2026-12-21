@@ -1,0 +1,21 @@
+---
+title: "How quickly does a fish population replace itself?"
+subtitle: "Generation time, longevity and the buffering effect of many year classes"
+---
+
+**What does this mean?** Some populations depend on fish born in the last year or two; others hold many surviving year classes.
+
+![Share of fish by age in a fast-turnover stock (left) and a slow-turnover stock (right). Conceptual illustration: constant recruitment, natural mortality 1.0 and 0.15 per year.](figures/turnover.png){fig-alt="Bar charts of share of fish by age: the fast-turnover stock has 93% of its fish in the first two ages, the slow-turnover stock 34%, spread over 25 ages."}
+
+**Why does it matter?** In a fast-turnover stock, such as sardine, shrimp or squid, one strong or weak year class changes the whole stock within a year, so biomass follows recruitment closely. In a slow-turnover stock, such as many snappers, groupers and hakes, the older fish buffer a poor year class, but the stock also responds slowly when fishing changes: its recovery takes years. Turnover therefore sets how much a stock fluctuates, how fast it reacts to management and how long its memory of past fishing lasts.
+
+**How can I recognise it?** Age at maturity and maximum age are the simplest clues: maturity at one to two years and few ages in the catch point to fast turnover; maturity at five years or more and many ages to slow turnover. Generation time, the average age of parents, is the best single measure. Fishing itself can make a long-lived stock behave like a short-lived one by removing the older fish.
+
+**Which methods are affected?** Equilibrium length-based methods (LBSPR, LBB, FLicc) assume that the length composition reflects mortality; this works best where several year classes make up the catch. Surplus production models (JABBA3, SPiCT, BSM) treat the stock as one biomass; in slow-turnover stocks production responds to the biomass of several years earlier.
+
+**What can I do?** Give the turnover class in the method selector; use the selector's cautions to choose a model configuration (for example the JABBA3 production lag for slow-turnover stocks, or FLacc with recruitment deviations for fast-turnover stocks). See also [recruitment](recruitment.qmd) and [process variation](process-error.qmd).
+
+::: {.callout-note collapse="true"}
+## Technical detail
+Generation time (GT) is the mean age of parents of newborn offspring in the unfished life table. It is not maximum age, age at maturity or 1/M. In the JABBA3 analysis of 486 bony-fish species, the persistence of production anomalies rose with GT and was well described by ρ ≈ exp(−2.25/GT) for exploitable biomass on an annual time step. The selector's classes (fast: maturity at 1–2 years and GT under about 3 years; slow: maturity at 5 years or more and GT over about 10 years) are communication categories, not validated thresholds. Sources: JABBA3 manuscript (Winker *et al.*, in preparation); FLicc manuscript (Winker *et al.*, in preparation).
+:::

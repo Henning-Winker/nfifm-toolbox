@@ -1,0 +1,21 @@
+---
+title: "Why do good and bad years sometimes persist?"
+subtitle: "Process variation, autocorrelation, generation time and delayed production"
+---
+
+**What does this mean?** Fish populations do not produce the same amount every year. When a strong year class survives for several years, its effect lasts; good and bad years then come in runs.
+
+![Yearly production deviations with the same variance: independent (top) and persistent (bottom). Conceptual illustration.](figures/process-error.png){fig-alt="Two line plots over 40 years: independent deviations alternate from year to year; persistent deviations stay above or below zero for several years at a time."}
+
+**Why does it matter?** Simple production models assume that each year's surplus is the expected value plus an independent random deviation. In stocks with many year classes the deviations persist, and production responds to the biomass of several years earlier, because fish must grow up before they add to the stock. When this delay is ignored, the model reads a slow recovery as high productivity: status during rebuilding tends to be overestimated and stocks are declared rebuilt too early. In fast-turnover stocks, the deviations are large and less persistent, and production follows recruitment closely.
+
+**How can I recognise it?** Runs of positive or negative residuals in a production model; a stock that was expected to recover quickly but did not; a long-lived species with a recent cut in fishing. A run of years alone does not prove a change in environmental regime: persistence is expected from age structure.
+
+**Which methods are affected?** Surplus production models (SPiCT, BSM, standard JABBA). JABBA3 offers a production lag at the age at maturity and autocorrelated process error, with defaults derived from life history. Dynamic models with age structure (FLacc) represent the delay directly.
+
+**What can I do?** For slow-turnover stocks, and for any stock in rebuilding, use JABBA3 with the production lag and autocorrelated process error as the base case and the standard model as a sensitivity; check forecasts with hindcasts. The lag is not a universal fix: where fishing starts at or after maturity, or for early-maturing stocks, compare with FLacc. See [turnover](turnover.qmd) and [lengths that remember past fishing](spr-state-pressure.qmd).
+
+::: {.callout-note collapse="true"}
+## Technical detail
+In the JABBA3 analysis of 72 ICES assessments and nine stock-conditioned operating models, process deviations were strongly autocorrelated, and with independent process error B/B<sub>MSY</sub> was overestimated by 25–40% during rebuilding; about two thirds of stocks still below B<sub>MSY</sub> were classified as rebuilt. A production lag at the age at maturity with AR(1) process error removed most of this bias for intermediate- and late-maturing stocks selected before maturity, but not for early-maturing stocks (sardine +0.28, shrimp +0.22) or for late maturers selected at or after maturity (+0.19) or with dome-shaped selectivity (+0.31). Across 486 bony-fish species, autocorrelation followed ρ ≈ exp(−2.25/GT) and the magnitude of process error scaled with recruitment variability and the harvest rate at MSY: σ<sub>LH</sub> = σ<sub>R</sub> × min(0.9 H<sub>MSY</sub>, 1.15), used as the lower bound of the process-error prior. Forecasts with independent process error were optimistic: the true status fell at the 11th percentile of the estimated distribution, against the 40th–45th with lag and AR(1). Source: JABBA3 manuscript (Winker *et al.*, in preparation); Dick & MacCall (2011).
+:::

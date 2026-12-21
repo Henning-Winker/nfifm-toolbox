@@ -1,0 +1,28 @@
+---
+title: "Stock and fishery properties"
+subtitle: "Why the same data can call for different methods: short illustrated explanations behind the method selector"
+---
+
+Two fisheries can have the same catches, indices and length samples and still need different analyses. How fast the population turns over, how much recruitment varies, what has happened to fishing, and which fish the gears catch decide which assumptions of a method are plausible. The [method selector](../select/index.qmd) asks about these properties and links each warning to one of the pages below. Each takes two to four minutes to read. The technical rules are set out under [How the selector decides](../select/algorithm.qmd).
+
+```{=html}
+<style>
+.lrn{display:flex;flex-direction:column;gap:0;margin:18px 0 8px}
+.lrn a.it{display:flex;gap:18px;align-items:center;padding:16px 4px;border-top:1px solid #dde4ea;text-decoration:none;color:inherit}
+.lrn a.it:last-child{border-bottom:1px solid #dde4ea}
+.lrn a.it:hover{background:rgba(31,95,168,.04)}
+.lrn img{width:170px;flex:none;border:1px solid #e6eaee;border-radius:4px;background:#fff}
+.lrn b{display:block;font-size:1.05rem;margin-bottom:3px}
+.lrn span{display:block;color:#55636e;font-size:.95rem}
+@media (max-width:560px){.lrn a.it{flex-direction:column;align-items:flex-start}.lrn img{width:100%}}
+</style>
+<div class="lrn">
+<a class="it" href="turnover.html"><img src="figures/turnover.png" alt="Bar charts: a fast-turnover stock concentrated in its first two ages, a slow-turnover stock spread over 25 ages"><div><b>1. How quickly does a fish population replace itself?</b><span>Generation time, longevity and the buffering effect of many year classes.</span></div></a>
+<a class="it" href="recruitment.html"><img src="figures/recruitment.png" alt="Three length frequencies under the same fishing with ordinary, strong and weak new year classes"><div><b>2. Why are there suddenly so many small fish?</b><span>How recruitment pulses can be confused with changes in fishing mortality.</span></div></a>
+<a class="it" href="spr-state-pressure.html"><img src="figures/spr-state-pressure.png" alt="After a cut in fishing, SPR at current fishing jumps while SPR from the stock's structure and spawning biomass recover slowly"><div><b>3. Why do fish lengths remember past fishing?</b><span>Current fishing pressure, accumulated mortality, SPR and actual stock status.</span></div></a>
+<a class="it" href="process-error.html"><img src="figures/process-error.png" alt="Independent yearly deviations alternate; persistent deviations come in runs"><div><b>4. Why do good and bad years sometimes persist?</b><span>Process variation, autocorrelation, generation time and delayed production.</span></div></a>
+<a class="it" href="maturity-selectivity.html"><img src="figures/maturity-selectivity.png" alt="Maturity curve with net, hook and dome-shaped gear selectivity curves"><div><b>5. Are we sampling the fish that are actually being caught?</b><span>Maturity, gear selectivity, dome-shaped selection and representative sampling.</span></div></a>
+</div>
+```
+
+All figures are conceptual illustrations computed from simple population models, not data or FLOSS simulation results.

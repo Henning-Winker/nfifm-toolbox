@@ -1,0 +1,30 @@
+---
+title: "Why do fish lengths remember past fishing?"
+subtitle: "Current fishing pressure, accumulated mortality, SPR and actual stock status"
+---
+
+**What does this mean?** Lower fishing pressure today does not mean the stock has recovered today. The fish that remain still carry the effect of earlier fishing.
+
+![After fishing is cut in year 10, SPR at the current fishing level jumps at once, while SPR from the stock's actual structure and the spawning biomass recover over many years. Conceptual illustration of a slow-turnover stock.](figures/spr-state-pressure.png){fig-alt="Line plot over 40 years. After fishing is cut in year 10, SPR at current fishing jumps from 0.16 to 0.51; SPR from the stock's structure reaches 0.47 and spawning biomass 0.41 only by year 40."}
+
+**Why does it matter?** Three different quantities are often called "status":
+
+| Question | Quantity | What it tells you |
+|---|---|---|
+| Are we fishing too hard now? | Current F, or SPR at current F | Responds at once to a change in fishing |
+| What does the size composition show? | SPR estimated from lengths | The structure that past fishing and recruitment have shaped; it changes over several years |
+| Is the stock depleted now? | Spawning biomass relative to unfished or B<sub>MSY</sub> | Depends on survival and on recruitment; recovers slowest |
+| Is the stock improving? | Trend | Direction only, not whether the level is sustainable |
+
+When fishing is cut, the first improves immediately, the others follow over years; when fishing increases, the opposite happens. The delay is longer for slow-turnover species.
+
+**How can I recognise it?** A recent change in effort, fleet size or regulations; length-based results that change more slowly than the fishing pressure; disagreement between a length-based assessment and a dynamic model.
+
+**Which methods are affected?** Equilibrium length-based methods (LBSPR, LBB, FLicc) estimate the second quantity. Read it as stock structure, not as current fishing pressure, after a change in fishing. Surplus production models without a production lag tend to overestimate the recovery. SPR targets such as SPR40% are proxies; they are not the same as B<sub>MSY</sub>.
+
+**What can I do?** Give the exploitation phase in the method selector. Report SPR and biomass status separately, with their assumptions; compare with a dynamic model (FLacc, or JABBA3 with a production lag) where possible. See [process variation](process-error.qmd) and [how quickly a population replaces itself](turnover.qmd).
+
+::: {.callout-note collapse="true"}
+## Technical detail
+Equilibrium SPR at current F is a per-recruit property of the current fishing mortality. SPR estimated from the length composition reflects the mortality experienced by the surviving cohorts and the recruitment history. Approximately, SSB/SSB<sub>0</sub> ≈ estimated SPR × recent recruitment / unfished recruitment. With Beverton–Holt recruitment and steepness *h*, equilibrium SSB/SSB<sub>0</sub> = [4h·SPR − (1 − h)] / (5h − 1). In the FLicc simulations the length-based SPR lagged the true SPR by up to about the generation time (about eight years for species with maximum ages near 20 years, little for a species with natural mortality near 1), yet classified status against the target correctly in 76% of years, close to the 78% from the true SPR, because recruitment trends that follow spawning biomass are imprinted in the lengths. Classification against an SPR target is independent of the assumed steepness; classification against B<sub>MSY</sub> is not. Figure: an age-structured model with natural mortality 0.15, maturity near age 5, Beverton–Holt steepness 0.7, F cut from 0.28 to 0.08. Sources: FLicc manuscript (Winker *et al.*, in preparation); Hordyk *et al.* (2015).
+:::

@@ -1,0 +1,28 @@
+---
+title: "Why are there suddenly so many small fish?"
+subtitle: "How recruitment pulses can be confused with changes in fishing mortality"
+---
+
+**What does this mean?** Recruitment is the number of young fish entering the population, or the part of it we sample. Some years produce many more than others.
+
+![Length frequencies of the catch under the same fishing, with an ordinary, a strong and a weak new year class. Conceptual illustration of a fast-turnover stock; only the youngest year class changes.](figures/recruitment.png){fig-alt="Three length-frequency bar charts. With the same fishing, mean length of the catch is 17 cm with ordinary recruitment, 14 cm with a strong new year class and 20 cm with a weak one."}
+
+**Why does it matter?** With the same fishing, a strong year class fills the catch with small fish and lowers the mean length; a weak one raises it. A method that reads the length composition as the result of mortality takes many small fish as heavy fishing and few small fish as light fishing. The effect is largest where the stock holds only a few year classes, and where recruitment changes for reasons other than the size of the spawning stock, such as the environment.
+
+| | Ordinary year | Strong year class | Weak year class |
+|---|---|---|---|
+| Fishing pressure | same | same | same |
+| Small fish in the catch | moderate | many | few |
+| Mean length | intermediate | lower | higher |
+| Can be mistaken for | — | high fishing mortality | low fishing mortality |
+
+**How can I recognise it?** A sudden mode of small fish that moves up in length in the following samples; a survey or recruitment index that rises or falls at the same time; differences between samples taken in different seasons. A small mean length alone does not prove either high recruitment or high fishing.
+
+**Which methods are affected?** Equilibrium length-based methods (LBSPR, LBB, FLicc, fishblicc) can confuse a recruitment pulse with a change in mortality. Dynamic models such as FLacc estimate recruitment deviations, where the data can separate them. Surplus production models need a realistic size of year-to-year variation in production. JARA2 describes trends in an index without estimating stock status.
+
+**What can I do?** Compare length samples from the same season and gear; check abundance or recruitment indices; fit several years jointly; for fast-turnover stocks with episodic recruitment, assess status with a dynamic model (FLacc) and keep length indicators for screening. Prepare length data with [FishualizeR](../data-tools/fishualizer.qmd); simulate stronger and weaker recruitment in [FLOSS](../simulation/index.qmd). Pooling several years does not remove the problem.
+
+::: {.callout-note collapse="true"}
+## Technical detail
+Recruitment variability is measured as the standard deviation of log recruitment deviations (σ<sub>R</sub>), and persistence as their autocorrelation. In equilibrium catch curves the expected length composition is conditional on constant recruitment, so variation in cohort strength enters as apparent mortality. The FLicc analysis found that equilibrium SPR tracks stock status while recruitment follows spawning biomass, but a recruitment change not caused by spawning biomass (a regime shift or a strong year class) is indistinguishable from a change in mortality, as for Iberian hake. Kell and Sharma (2025) found that higher recruitment variability reduced the ability of length-based indicators and models to discriminate stock status. References: Kell, L.T. & Sharma, R. (2025) *Sustainability* 17: 4791, <https://doi.org/10.3390/su17114791>; FLicc manuscript (Winker *et al.*, in preparation).
+:::

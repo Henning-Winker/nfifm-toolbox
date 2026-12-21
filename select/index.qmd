@@ -64,7 +64,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 ```
 
 ```{=html}
-<div class="seltool"><div class="selbanner"><div class="selic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><div class="selbt"><h3>Method selector tool</h3><p>Seventeen questions in four groups. Results update automatically with every answer, so no button needs pressing.</p></div><button type="button" id="sel-reset" class="selreset">Reset to defaults</button></div><div class="selbody"><form id="selector" class="selector-grid" onsubmit="return false">
+<div class="seltool"><div class="selbanner"><div class="selic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></div><div class="selbt"><h3>Method selector tool</h3><p>Five groups of questions, most with a default. Results update with every answer, so no button needs pressing.</p></div><button type="button" id="sel-reset" class="selreset">Reset to defaults</button></div><div class="selbody"><form id="selector" class="selector-grid" onsubmit="return false">
 <fieldset class="selector-q"><legend>Catch and abundance data</legend>
 <div class="sel-field" data-q="catch"><div class="sel-label">Catch time series</div>
 <label><input type="radio" name="catch" id="q-catch-none" value="none"> No catch series</label>
@@ -111,15 +111,38 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 <label><input type="radio" name="lh" id="q-lh-proxy" value="proxy" checked> Proxies (e.g. FishBase, resilience)</label>
 <label><input type="radio" name="lh" id="q-lh-local" value="local"> Local estimates (growth, M, maturity)</label>
 </div>
-<div class="sel-field" data-q="lifehistory"><div class="sel-label">Stock traits: life history</div>
-<label><input type="radio" name="lifehistory" id="q-lifehistory-short-lived" value="short-lived"> Short-lived, early-maturing, recruitment-driven (maturity at 1–2 years, generation time under about 3 years; small pelagics, shrimp, squid)</label>
-<label><input type="radio" name="lifehistory" id="q-lifehistory-medium" value="medium" checked> Intermediate (maturity at about 2–4 years)</label>
-<label><input type="radio" name="lifehistory" id="q-lifehistory-long-lived" value="long-lived"> Long-lived, late-maturing (maturity at 5 years or more; many cohorts in the stock)</label>
+</fieldset>
+<fieldset class="selector-q"><legend>Stock traits and exploitation phase</legend>
+<p class="sel-note">Traits decide which assumptions are plausible for the same data. Leave <i>Unknown</i> where you are not sure: methods for which it matters are marked <i>Unresolved</i>. <a href="../learn/index.html">Why stock traits matter</a> · <a href="algorithm.html">How the selector decides</a></p>
+<div class="sel-field" data-q="lifehistory"><div class="sel-label">How fast does the population turn over?</div>
+<label><input type="radio" name="lifehistory" id="q-lifehistory-short-lived" value="short-lived"> Fast: maturity at 1–2 years, generation time under about 3 years (small pelagics, shrimp, squid)</label>
+<label><input type="radio" name="lifehistory" id="q-lifehistory-medium" value="medium" checked> Intermediate: maturity at about 2–4 years</label>
+<label><input type="radio" name="lifehistory" id="q-lifehistory-long-lived" value="long-lived"> Slow: maturity at 5 years or more, generation time over about 10 years</label>
+<label><input type="radio" name="lifehistory" id="q-lifehistory-unknown" value="unknown"> Unknown</label>
 </div>
-<div class="sel-field" data-q="selectivity"><div class="sel-label">Stock traits: gear selection relative to maturity</div>
+<div class="sel-field" data-q="recruitment"><div class="sel-label">How much does recruitment vary among years?</div>
+<label><input type="radio" name="recruitment" id="q-recruitment-stable" value="stable"> Fairly stable</label>
+<label><input type="radio" name="recruitment" id="q-recruitment-variable" value="variable" checked> Variable</label>
+<label><input type="radio" name="recruitment" id="q-recruitment-episodic" value="episodic"> Strongly episodic (a few strong year classes dominate)</label>
+<label><input type="radio" name="recruitment" id="q-recruitment-unknown" value="unknown"> Unknown</label>
+</div>
+<div class="sel-field" data-q="selectivity"><div class="sel-label">Which fish are mainly caught?</div>
 <label><input type="radio" name="selectivity" id="q-selectivity-before" value="before" checked> Juveniles and adults (selected before maturity)</label>
 <label><input type="radio" name="selectivity" id="q-selectivity-after" value="after"> Mainly adults (selected at or after maturity)</label>
 <label><input type="radio" name="selectivity" id="q-selectivity-dome" value="dome"> Dome-shaped (large fish escape the main gears)</label>
+<label><input type="radio" name="selectivity" id="q-selectivity-unknown" value="unknown"> Unknown</label>
+</div>
+<div class="sel-field" data-q="dynamics"><div class="sel-label">Exploitation phase</div>
+<label><input type="radio" name="dynamics" id="q-dynamics-stable" value="stable" checked> Fairly stable F and recruitment</label>
+<label><input type="radio" name="dynamics" id="q-dynamics-fishing-down" value="fishing down"> Fishing down (F increasing)</label>
+<label><input type="radio" name="dynamics" id="q-dynamics-rebuilding" value="rebuilding"> Rebuilding (F reduced)</label>
+<label><input type="radio" name="dynamics" id="q-dynamics-recruitment-shift" value="recruitment shift"> Recruitment shift not caused by fishing (regime shift, strong year classes)</label>
+<label><input type="radio" name="dynamics" id="q-dynamics-unknown" value="unknown"> Unknown</label>
+</div>
+<div class="sel-field" data-q="special"><div class="sel-label">Special cases (tick any that apply)</div>
+<label><input type="checkbox" name="special_seasonal" id="q-special-seasonal" value="yes"> Strong seasonality in recruitment, growth or sampling</label>
+<label><input type="checkbox" name="special_dimorphism" id="q-special-dimorphism" value="yes"> Growth or mortality differ strongly between sexes</label>
+<label><input type="checkbox" name="special_sexchange" id="q-special-sexchange" value="yes"> Sex change (e.g. protandry)</label>
 </div>
 </fieldset>
 <fieldset class="selector-q"><legend>Fishery and purpose</legend>
@@ -130,12 +153,6 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 <div class="sel-field" data-q="species"><div class="sel-label">Fishery</div>
 <label><input type="radio" name="species" id="q-species-single" value="single" checked> Single stock</label>
 <label><input type="radio" name="species" id="q-species-mixed" value="mixed"> Mixed or multispecies fishery</label>
-</div>
-<div class="sel-field" data-q="dynamics"><div class="sel-label">Exploitation phase</div>
-<label><input type="radio" name="dynamics" id="q-dynamics-stable" value="stable" checked> Fairly stable F and recruitment</label>
-<label><input type="radio" name="dynamics" id="q-dynamics-fishing-down" value="fishing down"> Fishing down (F increasing)</label>
-<label><input type="radio" name="dynamics" id="q-dynamics-rebuilding" value="rebuilding"> Rebuilding (F reduced)</label>
-<label><input type="radio" name="dynamics" id="q-dynamics-recruitment-shift" value="recruitment shift"> Recruitment shift not caused by fishing (regime shift, strong year classes)</label>
 </div>
 <div class="sel-field" data-q="capacity"><div class="sel-label">Analyst setup</div>
 <label><input type="radio" name="capacity" id="q-capacity-r" value="r" checked> Can run R scripts</label>
@@ -201,6 +218,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     var a = {};
     form.querySelectorAll('input[type="radio"]:checked').forEach(function (el) { a[el.name] = el.value; });
     a.index = +a.index;
+    form.querySelectorAll('input[type="checkbox"]').forEach(function (el) { a[el.name] = el.checked ? "yes" : "no"; });
     form.querySelectorAll('input[name="catch_pattern"]').forEach(function (el) { el.disabled = a.catch === "none"; });
     if (a.catch === "none") a.catch_pattern = "none";
     form.querySelectorAll('input[name="age_source"]').forEach(function (el) { el.disabled = a.age !== "yes"; });
@@ -216,14 +234,35 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     var out = [];
     if (m.req_catch === "reliable" && a.catch === "none") out.push("a catch time series");
     if (+m.req_index > a.index) out.push(+m.req_index === 1 ? "an abundance index" : "two or more indices");
-    if (lvl.length[m.req_length] > lvl.length[a.length]) out.push(m.req_length === "annual" ? "representative annual length data" : "length composition data");
+    var agesOK = (m.id === "flacc" || m.id === "ss3") && a.age === "yes" && a.age_source === "direct";
+    if (!agesOK && lvl.length[m.req_length] > lvl.length[a.length]) out.push(m.req_length === "annual" ? "representative annual length data" : "length composition data");
     if (m.req_age === "yes" && a.age !== "yes") out.push("catch-at-age data");
     if (lvl.lh[m.req_lh] > lvl.lh[a.lh]) out.push(m.req_lh === "local" ? "local life-history estimates" : "life-history proxies");
     if (m.species === "mixed" && a.species !== "mixed") out.push("a mixed or multispecies fishery");
     return out;
   }
+  var QLAB = {lifehistory: "Population turnover", recruitment: "Recruitment variability", selectivity: "Selection relative to maturity", dynamics: "Exploitation phase"};
+  function cond(a, q, v) { if (!q) return true; var x = String(a[q]); return x === "unknown" ? null : x === v; }
   function warns(m, a) {
-    return rules.filter(function (r) { return (r.methods === "*" || r.methods.split("|").indexOf(m.id) >= 0) && String(a[r.question]) === r.value; });
+    var out = [], seen = {};
+    rules.forEach(function (r) {
+      if (!(r.methods === "*" || r.methods.split("|").indexOf(m.id) >= 0)) return;
+      var c1 = cond(a, r.question, r.value), c2 = cond(a, r.question2, r.value2);
+      if (c1 === false || c2 === false) return;              // a known false condition: rule does not apply
+      if (c1 === true && c2 === true) { out.push(r); return; }
+      if (r.severity === "config") return;                     // configuration notes need known answers
+      var q = c1 === null ? r.question : r.question2;          // an unknown answer that could change the guidance
+      if (seen[q]) return; seen[q] = 1;
+      out.push({severity: "unresolved", message: (QLAB[q] || q) + " is unknown, and it matters for this method.", action: r.action, helper: r.helper});
+    });
+    return out;
+  }
+  var SEV = {stop: "Do not use:", major: "Major limitation:", caution: "Caution:", config: "Configure:", unresolved: "Unresolved:"};
+  function warnList(w) {
+    if (!w.length) return "";
+    var order = {stop: 0, major: 1, caution: 2, unresolved: 3, config: 4};
+    return '<ul class="sel-warn">' + w.slice().sort(function (p, q) { return order[p.severity] - order[q.severity]; }).map(function (x) {
+      return '<li class="sw-' + x.severity + '"><b>' + SEV[x.severity] + "</b> " + esc(x.message) + (x.action ? ' <span class="sel-act"><b>What to do:</b> ' + esc(x.action) + "</span>" : "") + (x.helper ? ' <a href="../learn/' + x.helper + '.html">Why?</a>' : "") + "</li>"; }).join("") + "</ul>";
   }
   function href(m) { return "../" + m.page.replace(/\.qmd$/, ".html"); }
   function card(m, cls, pill, body) {
@@ -235,7 +274,8 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
       var w = warns(m, a);
       if (a.capacity === "nocode" && !m.app) w = w.concat([{severity: "caution", message: "No no-code app yet: running this method needs R. See Training and apps for options."}]);
       if (a.capacity === "nocode" && /unavailable|planned/.test(m.app)) w = w.concat([{severity: "caution", message: "App status: " + m.app + "."}]);
-      return {m: m, miss: missing(m, a), w: w, stops: w.filter(function (x) { return x.severity === "stop"; }).length, cautions: w.filter(function (x) { return x.severity === "caution"; }).length};
+      function n(s) { return w.filter(function (x) { return x.severity === s; }).length; }
+      return {m: m, miss: missing(m, a), w: w, stops: n("stop"), majors: n("major"), cautions: n("caution"), unres: n("unresolved")};
     });
     function dataUse(m) {
       // weights: indices and age data carry more information than life-history proxies
@@ -243,27 +283,28 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
       var opt = {flacc: 1, ss3: 1, ssdl: 1}[m.id];
       var idx = opt ? Math.max(+m.req_index || 0, Math.min(a.index, 2)) : (+m.req_index || 0);
       var len = opt ? Math.max(lvl.length[m.req_length] || 0, lvl.length[a.length] || 0) : (lvl.length[m.req_length] || 0);
-      var age = (m.req_age === "yes" || (opt && a.age === "yes")) ? 2 : 0;
+      var age = (m.req_age === "yes" || (opt && a.age === "yes" && a.age_source === "direct")) ? 2 : 0;
       return (m.req_catch === "reliable" ? 1 : 0) + 2 * idx + len + age + 0.5 * (lvl.lh[m.req_lh] || 0);
     }
     function isInd(m) { return m.class === "Empirical indicators" ? 1 : 0; }
     function gearMiss(m) { return (a.gears === "multiple" && m.gears === "single") ? 1 : 0; }
-    // rank: usable first; model-based before indicators; methods using more of the data first; then fewer cautions
+    // rank: no "Do not use", then no major limitation; model-based before indicators; methods using more of the data first; then fewer cautions
     var fit = ass.filter(function (x) { return !x.miss.length; }).sort(function (p, q) {
-      return p.stops - q.stops || isInd(p.m) - isInd(q.m) || gearMiss(p.m) - gearMiss(q.m) || dataUse(q.m) - dataUse(p.m) || p.cautions - q.cautions; });
+      return p.stops - q.stops || p.majors - q.majors || isInd(p.m) - isInd(q.m) || gearMiss(p.m) - gearMiss(q.m) || dataUse(q.m) - dataUse(p.m) || p.cautions - q.cautions; });
     var nofit = ass.filter(function (x) { return x.miss.length; });
-    var ok = fit.filter(function (x) { return !x.stops; }).length;
-    document.getElementById("sel-summary").innerHTML = '<span class="sel-count">' + ok + '</span> candidate methods · <span class="sel-count">' + (fit.length - ok) + '</span> not recommended for your data · <span class="sel-count">' + nofit.length + "</span> need data you don't have";
+    var ok = fit.filter(function (x) { return !x.stops; }).length, maj = fit.filter(function (x) { return !x.stops && x.majors; }).length;
+    document.getElementById("sel-summary").innerHTML = '<span class="sel-count">' + ok + '</span> candidate methods' + (maj ? ' (<span class="sel-count">' + maj + '</span> with a major limitation)' : '') + ' · <span class="sel-count">' + (fit.length - ok) + '</span> not recommended for your data · <span class="sel-count">' + nofit.length + "</span> need data you don't have";
     if (a.species === "mixed") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px">The toolbox has no multispecies assessment tool yet. Assess the main stocks one by one with the methods below and report technical interactions as a caveat. Joint reference points and effort caps for the mixed fishery are evaluated afterwards with <a href="../methods/multispecies/mmsyfm.html">mmsyFM</a> on the <a href="../mse/index.html">Harvest strategy evaluation</a> subtab, which uses these single-stock assessments as inputs.</p>';
-    if (a.lifehistory === "short-lived") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Short-lived, recruitment-driven stock.</b> The length composition holds few cohorts, and recruitment that varies independently of spawning biomass is read as a change in mortality, so equilibrium length-based methods are not a basis for advice. Production models work but remain optimistic for early-maturing stocks (B/B<sub>MSY</sub> about +0.2 to +0.3 in simulation, even with a production lag and autocorrelated process error). Prefer a dynamic model that resolves cohorts (FLacc with recruitment deviations, seasonal where growth within the year matters), and report production-model status as an upper bound.</p>';
-    if (a.dynamics === "rebuilding" || (a.lifehistory === "long-lived" && a.dynamics !== "stable")) document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Lags in rebuilding.</b> Production responds to the biomass of several years earlier, and the lag grows with generation time. Surplus production models with independent process error overestimated B/B<sub>MSY</sub> by 25–40% during rebuilding and classified about two thirds of stocks still below B<sub>MSY</sub> as rebuilt. In JABBA3, use the production lag at the age at maturity with AR(1) process error (&rho; = exp(&minus;2.25/GT)). Equilibrium length-based SPR lags the change in F by up to the generation time (about eight years for species with maximum ages near 20 years): it describes the stock structure that past F has shaped, not the current F.</p>';
+    if (a.lifehistory === "short-lived" && a.recruitment === "episodic") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Fast turnover with episodic recruitment.</b> The length composition holds few cohorts, and a strong or weak year class is read as a change in mortality, so equilibrium length-based methods are not a basis for absolute status. Production models work but tend to overestimate status for such stocks. Prefer a dynamic model that resolves cohorts (FLacc with recruitment deviations, seasonal where growth within the year matters) and report production-model status as an upper bound. <a href="../learn/recruitment.html">Why?</a></p>';
+    else if (a.lifehistory === "short-lived") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Fast turnover.</b> Status depends on how variable recruitment is: set the recruitment question, or leave it as Unknown to see where it matters. <a href="../learn/turnover.html">Why?</a></p>';
+    if (a.dynamics === "rebuilding" || (a.lifehistory === "long-lived" && a.dynamics !== "stable" && a.dynamics !== "unknown")) document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px"><b>Lags in rebuilding.</b> A stock responds to a cut in fishing only as new year classes grow up, and the delay is longer for slow-turnover species. Production models without a production lag tend to declare stocks rebuilt too early: in JABBA3, use the lag at age at maturity with autocorrelated process error. Length-based SPR also recovers more slowly than the current F: it describes the stock structure that past fishing has shaped. <a href="../learn/spr-state-pressure.html">Why?</a></p>';
     if (a.goal === "short-term forecast") document.getElementById("sel-summary").innerHTML += '<p class="sel-note" style="margin-top:8px">Short-term forecasts project biomass and catch under alternative catch or F options, so they need a dynamic model fitted to a time series: catch-only and equilibrium per-recruit methods are marked <b>Do not use</b>, and indicators are shown as weight of evidence only. Forecasts are run with JABBA3, SPiCT, FLacc or Stock Synthesis and reported through <a href="../advice/index.html">FLRef</a> as catch options with their probabilities.</p>';
     var shown = expanded ? fit : fit.slice(0, CAP);
     document.getElementById("sel-fit").innerHTML = fit.length ? shown.map(function (x) {
-      var cls = x.stops ? "sel-stop" : (x.cautions ? "sel-caution" : "sel-ok");
-      var pill = x.stops ? "Do not use" : (x.cautions ? x.cautions + " caution" + (x.cautions > 1 ? "s" : "") : "No flags");
-      var body = (isInd(x.m) ? '<div class="sel-meta"><b>Complementary indicator</b></div>' : '') + '<div class="sel-meta">' + esc(x.m.class) + " · " + esc(x.m.application) + '</div><div class="sel-meta"><b>Gives:</b> ' + esc(x.m.outputs) + " · <b>Role:</b> " + esc(x.m.advice_role) + "</div>" + (x.m.app ? '<div class="sel-meta"><b>No-code app:</b> ' + esc(x.m.app) + "</div>" : "");
-      if (x.w.length) body += '<ul class="sel-warn">' + x.w.map(function (w) { return "<li><b>" + (w.severity === "stop" ? "Do not use:" : "Caution:") + "</b> " + esc(w.message) + "</li>"; }).join("") + "</ul>";
+      var cls = x.stops ? "sel-stop" : (x.majors ? "sel-major" : (x.cautions ? "sel-caution" : "sel-ok"));
+      var pill = x.stops ? "Do not use" : (x.majors ? "Major limitation" : (x.cautions ? x.cautions + " caution" + (x.cautions > 1 ? "s" : "") : "No flags")) + (x.unres ? " · " + x.unres + " unresolved" : "");
+      var body = (isInd(x.m) ? '<div class="sel-meta"><b>Complementary indicator</b></div>' : '') + '<div class="sel-meta">' + esc(x.m.class) + " · " + esc(x.m.application) + (x.m.estimand ? ' · <b>Estimates:</b> ' + esc(x.m.estimand) : '') + '</div><div class="sel-meta"><b>Gives:</b> ' + esc(x.m.outputs) + " · <b>Role:</b> " + esc(x.m.advice_role) + "</div>" + (x.m.app ? '<div class="sel-meta"><b>No-code app:</b> ' + esc(x.m.app) + "</div>" : "");
+      body += warnList(x.w);
       return card(x.m, cls, pill, body);
     }).join("") : '<p class="sel-none">No assessment method fits these data. See the table below for what each method would need.</p>';
     document.getElementById("sel-more").innerHTML = fit.length > CAP ? '<span>Showing the ' + shown.length + ' best-ranked of ' + fit.length + ' methods whose data requirements are met.</span><button type="button" id="sel-toggle">' + (expanded ? "Show fewer" : "Show all " + fit.length) + '</button>' : "";
@@ -279,7 +320,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     });
     document.getElementById("sel-advice").innerHTML = adv.length ? adv.map(function (m) {
       var w = warns(m, a).filter(function (r) { return r.methods !== "*"; }), body = '<div class="sel-meta">' + esc(m.outputs) + "</div>" + (m.app ? '<div class="sel-meta"><b>No-code app:</b> ' + esc(m.app) + "</div>" : "");
-      if (w.length) body += '<ul class="sel-warn">' + w.map(function (x) { return "<li><b>" + (x.severity === "stop" ? "Do not use:" : "Caution:") + "</b> " + esc(x.message) + "</li>"; }).join("") + "</ul>";
+      body += warnList(w.filter(function (x) { return x.severity !== "unresolved"; }));
       return card(m, "sel-advice", "Advice step", body); }).join("") : '<p class="sel-none">No candidate assessment yet, so no advice step.</p>';
     document.getElementById("sel-nofit").innerHTML = nofit.map(function (x) { return '<tr><td><a href="' + href(x.m) + '">' + esc(x.m.name) + "</a></td><td>" + esc(x.miss.join(", ")) + "</td></tr>"; }).join("");
   }
