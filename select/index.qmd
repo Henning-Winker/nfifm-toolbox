@@ -263,7 +263,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     });
     return out;
   }
-  var LVL = {Entry: "Few settings and one data type; results in hours", Intermediate: "Priors, several data sets, diagnostics and sensitivity runs", Advanced: "Integrated data, selectivity, data weighting and tuning; days to weeks"};
+  var LVL = {Entry: "Defaults or an app; one data type; results in hours", Intermediate: "Priors, several data sets, diagnostics and sensitivity runs; app or R scripts", Advanced: "Model options that change the structure (selectivity by fleet, lags, time blocks, priors) and their diagnostics; R scripting", Expert: "Integrated models with seasons, areas, sexes, discards, data weighting and tuning; days to weeks"};
   var SEV = {stop: "Do not use:", major: "Major limitation:", caution: "Caution:", config: "Configure:", unresolved: "Unresolved:"};
   function warnList(w) {
     if (!w.length) return "";
@@ -312,7 +312,7 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     document.getElementById("sel-fit").innerHTML = fit.length ? shown.map(function (x) {
       var cls = x.stops ? "sel-stop" : (x.majors ? "sel-major" : (x.cautions ? "sel-caution" : "sel-ok"));
       var pill = x.stops ? "Do not use" : (x.majors ? "Major limitation" : (x.cautions ? x.cautions + " caution" + (x.cautions > 1 ? "s" : "") : "No flags")) + (x.unres ? " · " + x.unres + " unresolved" : "");
-      var body = (isInd(x.m) ? '<div class="sel-meta"><b>Complementary indicator</b></div>' : '') + '<div class="sel-meta">' + esc(x.m.class) + " · " + esc(x.m.application) + (x.m.estimand ? ' · <b>Estimates:</b> ' + esc(x.m.estimand) : '') + '</div>' + (x.m.expertise ? '<div class="sel-meta"><span class="sel-lvl sel-lvl-' + x.m.expertise.toLowerCase() + '" title="' + esc(LVL[x.m.expertise] || '') + '">' + esc(x.m.expertise) + '</span>' + (x.m.step_up ? ' <b>Step up:</b> ' + esc(x.m.step_up) : '') + (+x.m.priority === 1 ? ' · <b>Toolbox core method</b>' : '') + '</div>' : '') + '<div class="sel-meta"><b>Gives:</b> ' + esc(x.m.outputs) + " · <b>Role:</b> " + esc(x.m.advice_role) + "</div>" + (x.m.app ? '<div class="sel-meta"><b>No-code app:</b> ' + esc(x.m.app) + "</div>" : "");
+      var body = (isInd(x.m) ? '<div class="sel-meta"><b>Complementary indicator</b></div>' : '') + '<div class="sel-meta">' + esc(x.m.class) + " · " + esc(x.m.application) + (x.m.estimand ? ' · <b>Estimates:</b> ' + esc(x.m.estimand) : '') + '</div>' + (x.m.expertise ? '<div class="sel-meta"><b>Start:</b> <span class="sel-lvl sel-lvl-' + x.m.expertise.toLowerCase() + '" title="' + esc(LVL[x.m.expertise] || '') + '">' + esc(x.m.expertise) + '</span>' + (x.m.expertise_options && x.m.expertise_options !== x.m.expertise ? '<b>Options up to:</b> <span class="sel-lvl sel-lvl-' + x.m.expertise_options.toLowerCase() + '" title="' + esc(LVL[x.m.expertise_options] || '') + '">' + esc(x.m.expertise_options) + '</span>' : '') + (x.m.step_up ? ' <b>Step up:</b> ' + esc(x.m.step_up) : '') + (+x.m.priority === 1 ? ' · <b>Toolbox core method</b>' : '') + '</div>' : '') + '<div class="sel-meta"><b>Gives:</b> ' + esc(x.m.outputs) + " · <b>Role:</b> " + esc(x.m.advice_role) + "</div>" + (x.m.app ? '<div class="sel-meta"><b>No-code app:</b> ' + esc(x.m.app) + "</div>" : "");
       body += warnList(x.w);
       return card(x.m, cls, pill, body);
     }).join("") : '<p class="sel-none">No assessment method fits these data. See the table below for what each method would need.</p>';
