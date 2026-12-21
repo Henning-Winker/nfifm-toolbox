@@ -44,7 +44,7 @@ Stock assessment methods
 
 #### Multispecies assessment
 
-- [No toolbox tool yet]{.app-label}<br>[Assess the main stocks one by one; joint rules are evaluated with [mmsyFM](../methods/multispecies/mmsyfm.qmd) under harvest strategy evaluation]{.method-label}
+- [MS-JABBA3 (in development)]{.app-label}<br>[Joint production fits linked by shared fleets and effort; until released, assess the main stocks one by one and evaluate joint rules with [mmsyFM](../methods/multispecies/mmsyfm.qmd)]{.method-label}
 :::
 :::
 
