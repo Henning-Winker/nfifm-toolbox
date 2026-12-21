@@ -36,7 +36,7 @@ Each row of `misuse_rules.csv` applies to one or more methods (`methods`, separa
 
 ## 3. Ranking
 
-Methods whose data requirements are met are sorted by, in order: no *Do not use*; no *Major limitation*; model-based before indicators; one selectivity for multi-gear data last; methods above the stated analyst experience after those within reach (this never lifts a method with a more serious flag); data used (catch 1, each index 2, length 1–2, ages 2, life history 0.5–1; FLacc, SS3 and SS-CL count optional indices, lengths and directly aged data, constructed ages give no credit; a recruitment or length-structured survey gives FLacc, SS3 and FLicc one point); toolbox support within a family (JABBA3 → SPiCT → BSM → CMSY+; FLicc → LBSPR → fishblicc → LBB; FLacc → SS3 → SS-CL); fewer cautions. There is no suitability score. Indicators are shown as complementary evidence. Each card states what the method estimates: trend, indicator, equilibrium SPR or per-recruit, dynamic state, forecast.
+Methods whose data requirements are met are sorted by, in order: no *Do not use*; no *Major limitation*; model-based before indicators; one selectivity for multi-gear data last; data used (catch 1, each index 2, length 1–2, ages 2, life history 0.5–1; FLacc, SS3 and SS-CL count optional indices, lengths and directly aged data, constructed ages give no credit; a recruitment or length-structured survey gives FLacc, SS3 and FLicc one point); toolbox support within a family (JABBA3 → SPiCT → BSM → CMSY+; FLicc → LBSPR → fishblicc → LBB; FLacc → SS3 → SS-CL); fewer cautions. There is no suitability score. Indicators are shown as complementary evidence. Each card states what the method estimates: trend, indicator, equilibrium SPR or per-recruit, dynamic state, forecast.
 
 
 ### Expertise level and step-up path
@@ -48,8 +48,6 @@ Each method card carries an expertise flag. It covers the model, the data it nee
 | Entry | Few settings and one data type; results in hours | LBIs, trend indicators, JARA2, CMSY+, LBSPR, LBB, YPR |
 | Intermediate | Priors, several data sets, diagnostics and sensitivity runs | JABBA3, SPiCT, BSM, FLicc, fishblicc, TropFishR, SS-CL (SAC tool) |
 | Advanced | Integrated data, selectivity, data weighting and tuning; days to weeks | FLacc, SS3, statistical catch-at-length |
-
-The questionnaire asks for the analyst's experience (new, some, experienced; default: some). A method above that level gets a caution to plan for training or a mentor, and ranks after methods with the same flags that are within reach.
 
 The **step-up path** names the next method when more data, time or experience become available: LBIs, LBSPR and LBB → FLicc; CMSY+, BSM and SPiCT → JABBA3; FLicc, fishblicc and JABBA3 → FLacc. JABBA3 with the Select option (life history and selectivity by fleet; Winker *et al.* 2020) sits between JABBA3 and FLacc: it separates exploitable from spawning biomass without needing length or age compositions.
 

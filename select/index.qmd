@@ -164,11 +164,6 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
 <label><input type="radio" name="capacity" id="q-capacity-r" value="r" checked> Can run R scripts</label>
 <label><input type="radio" name="capacity" id="q-capacity-nocode" value="nocode"> No-code apps only</label>
 </div>
-<div class="sel-field" data-q="experience"><div class="sel-label">Analyst experience</div>
-<label><input type="radio" name="experience" id="q-experience-new" value="new"> New to stock assessment</label>
-<label><input type="radio" name="experience" id="q-experience-some" value="some" checked> Some experience (priors, diagnostics, sensitivity runs)</label>
-<label><input type="radio" name="experience" id="q-experience-expert" value="expert"> Experienced (integrated models, selectivity, data weighting, tuning)</label>
-</div>
 <div class="sel-field" data-q="goal"><div class="sel-label">Purpose</div>
 <label><input type="radio" name="goal" id="q-goal-status" value="status" checked> Stock status</label>
 <label><input type="radio" name="goal" id="q-goal-catch-advice" value="catch advice"> Catch advice</label>
@@ -284,8 +279,6 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
     var a = answers();
     var ass = methods.filter(function (m) { return m.category === "Assessment"; }).map(function (m) {
       var w = warns(m, a);
-      var LV = {Entry: 1, Intermediate: 2, Advanced: 3}, UL = {"new": 1, some: 2, expert: 3};
-      if (m.expertise && LV[m.expertise] > (UL[a.experience] || 2)) w = w.concat([{severity: "caution", message: "Needs " + m.expertise.toLowerCase() + " experience (" + LVL[m.expertise].toLowerCase() + "). Plan for training or a mentor, or start with a simpler method and step up later."}]);
       if (a.capacity === "nocode" && !m.app) w = w.concat([{severity: "caution", message: "No no-code app yet: running this method needs R. See Training and apps for options."}]);
       if (a.capacity === "nocode" && /unavailable|planned/.test(m.app)) w = w.concat([{severity: "caution", message: "App status: " + m.app + "."}]);
       function n(s) { return w.filter(function (x) { return x.severity === s; }).length; }
@@ -301,12 +294,11 @@ cat("<script>window.NFIFM_CSV = {methods: ", csv("data/methods.csv"), ", rules: 
       var surv = (a.index > 0 && ((a.index_size === "juvenile" && (m.id === "flacc" || m.id === "ss3")) || (a.index_size === "lengths" && (m.id === "flacc" || m.id === "ss3" || m.id === "flicc")))) ? 1 : 0;
       return (m.req_catch === "reliable" ? 1 : 0) + 2 * idx + len + age + surv + 0.5 * (lvl.lh[m.req_lh] || 0);
     }
-    function gap(m) { var LV = {Entry: 1, Intermediate: 2, Advanced: 3}, UL = {"new": 1, some: 2, expert: 3}; return Math.max(0, (LV[m.expertise] || 1) - (UL[a.experience] || 2)); }
     function isInd(m) { return m.class === "Empirical indicators" ? 1 : 0; }
     function gearMiss(m) { return ((a.gears === "multiple" || a.gears === "multiple_dome") && m.gears === "single") ? 1 : 0; }
     // rank: no "Do not use", then no major limitation; model-based before indicators; methods using more of the data first; then fewer cautions
     var fit = ass.filter(function (x) { return !x.miss.length; }).sort(function (p, q) {
-      return p.stops - q.stops || p.majors - q.majors || isInd(p.m) - isInd(q.m) || gearMiss(p.m) - gearMiss(q.m) || gap(p.m) - gap(q.m) || dataUse(q.m) - dataUse(p.m) || (+p.m.priority || 9) - (+q.m.priority || 9) || p.cautions - q.cautions; });
+      return p.stops - q.stops || p.majors - q.majors || isInd(p.m) - isInd(q.m) || gearMiss(p.m) - gearMiss(q.m) || dataUse(q.m) - dataUse(p.m) || (+p.m.priority || 9) - (+q.m.priority || 9) || p.cautions - q.cautions; });
     var nofit = ass.filter(function (x) { return x.miss.length; });
     var ok = fit.filter(function (x) { return !x.stops; }).length, maj = fit.filter(function (x) { return !x.stops && x.majors; }).length;
     document.getElementById("sel-summary").innerHTML = '<span class="sel-count">' + ok + '</span> candidate methods' + (maj ? ' (<span class="sel-count">' + maj + '</span> with a major limitation)' : '') + ' · <span class="sel-count">' + (fit.length - ok) + '</span> not recommended for your data · <span class="sel-count">' + nofit.length + "</span> need data you don't have";
