@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-302464d6b05a1f56a2e7e5a3c603ecd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8873496c338a333869017affa732e5bf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-302464d6b05a1f56a2e7e5a3c603ecd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ce9f277e0c3119db339df154b60b7ded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b1a595a0ac4692ea109a3a0a88fe4c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ce9f277e0c3119db339df154b60b7ded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -856,8 +856,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#how-to-tell-whether-selectivity-is-dome-shaped" id="toc-how-to-tell-whether-selectivity-is-dome-shaped" class="nav-link active" data-scroll-target="#how-to-tell-whether-selectivity-is-dome-shaped">How to tell whether selectivity is dome-shaped</a></li>
+  <li><a href="#which-sizes-does-the-survey-cover" id="toc-which-sizes-does-the-survey-cover" class="nav-link" data-scroll-target="#which-sizes-does-the-survey-cover">Which sizes does the survey cover?</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/edit/main/learn/maturity-selectivity.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/blob/main/learn/maturity-selectivity.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
@@ -892,8 +899,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p><strong>Why does it matter?</strong> If only one gear is sampled, its length composition may not show the mortality that the other gears impose. A fleet that catches mainly adults misses the fishing on younger fish and overestimates spawning potential. A dome-shaped gear misses the largest fish, which a model can read as high mortality. Where fishing starts at or after maturity, production models also respond differently, and the standard correction for delayed production may not apply.</p>
 <p><strong>How can I recognise it?</strong> Length compositions that differ strongly between gears; few large fish in a sample from a gear that is known to avoid them; the smallest fish in the catch already mature.</p>
-<p><strong>Which methods are affected?</strong> Single-gear length methods (LBSPR, LBB) and any length method fitted to pooled gears; production models when selection starts at or after maturity or is dome-shaped.</p>
+<p><strong>Which methods are affected?</strong> Single-gear length methods (LBSPR, LBB) and any length method fitted to pooled gears; production models when selection starts at or after maturity, and most strongly when it is dome-shaped.</p>
 <p><strong>What can I do?</strong> Identify all important gears and their catch shares; keep length samples separate by gear and season; fit gears jointly in FLicc or FLacc, including one gear with asymptotic selectivity where it exists. For production models with selection after maturity, compare exploitable and spawning biomass and alternative lag assumptions.</p>
+<section id="how-to-tell-whether-selectivity-is-dome-shaped" class="level3">
+<h3 class="anchored" data-anchor-id="how-to-tell-whether-selectivity-is-dome-shaped">How to tell whether selectivity is dome-shaped</h3>
+<ul>
+<li><strong>Gear type.</strong> Gillnets, hooks and traps often catch fewer of the largest fish; trawls usually keep catching them (asymptotic selectivity).</li>
+<li><strong>Comparison with other sources.</strong> Large fish appear in a survey or another gear but are rare in the catch.</li>
+<li><strong>Largest fish in the catch.</strong> The largest fish caught are well below the asymptotic length (Linf), even in years of light fishing.</li>
+<li><strong>Behaviour and habitat.</strong> Large fish live deeper or farther offshore than the fishery operates.</li>
+</ul>
+<p><strong>What the selector does with it.</strong> Production models (JABBA3, SPiCT, BSM, CMSY+) and LBSPR or LBB get a <em>major limitation</em>; FLicc, fishblicc and FLacc are preferred, with a note to fit the dome. Without a gear or survey that catches the largest fish, the dome cannot be separated from fishing mortality: fix its descending limb from gear studies and run sensitivities.</p>
+</section>
+<section id="which-sizes-does-the-survey-cover" class="level3">
+<h3 class="anchored" data-anchor-id="which-sizes-does-the-survey-cover">Which sizes does the survey cover?</h3>
+<p>A <strong>recruitment or juvenile survey</strong> follows year classes before they reach the fishery. It is valuable for short-lived stocks, but it is not a biomass index: fit it as a recruitment index in FLacc or SS3, or lag it. A <strong>length-structured survey</strong> that catches all sizes is the best anchor for dome-shaped selectivity in the commercial gears.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -914,6 +934,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <!-- -->
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1516,14 +1537,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>**How can I recognise it?** Length compositions that differ strongly between gears; few large fish in a sample from a gear that is known to avoid them; the smallest fish in the catch already mature.</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>**Which methods are affected?** Single-gear length methods (LBSPR, LBB) and any length method fitted to pooled gears; production models when selection starts at or after maturity or is dome-shaped.</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>**Which methods are affected?** Single-gear length methods (LBSPR, LBB) and any length method fitted to pooled gears; production models when selection starts at or after maturity, and most strongly when it is dome-shaped.</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>**What can I do?** Identify all important gears and their catch shares; keep length samples separate by gear and season; fit gears jointly in FLicc or FLacc, including one gear with asymptotic selectivity where it exists. For production models with selection after maturity, compare exploitable and spawning biomass and alternative lag assumptions.</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Technical detail</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>Pons *et al.* (2019) showed for albacore that SPR from LBSPR and LIME depended on which fleet supplied the lengths and was overestimated with a fleet targeting adults. Dome-shaped selectivity biases SPR low because missing large fish are read as mortality (Hordyk *et al.*, 2015), and dome-shaped gears alone leave selectivity and F partly confounded; one asymptotic gear anchors F (FLicc manuscript). In the JABBA3 simulations, late-maturing stocks selected at or after maturity remained optimistic (B/B&lt;sub&gt;MSY&lt;/sub&gt; +0.19) and with dome-shaped selectivity +0.31, even with a production lag and AR(1) process error. Sources: Pons *et al.* (2019) and Hordyk *et al.* (2015), as reviewed in the FLicc manuscript; JABBA3 and FLicc manuscripts (Winker *et al.*, in preparation).</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">### How to tell whether selectivity is dome-shaped</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Gear type.** Gillnets, hooks and traps often catch fewer of the largest fish; trawls usually keep catching them (asymptotic selectivity).</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Comparison with other sources.** Large fish appear in a survey or another gear but are rare in the catch.</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Largest fish in the catch.** The largest fish caught are well below the asymptotic length (Linf), even in years of light fishing.</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Behaviour and habitat.** Large fish live deeper or farther offshore than the fishery operates.</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>**What the selector does with it.** Production models (JABBA3, SPiCT, BSM, CMSY+) and LBSPR or LBB get a *major limitation*; FLicc, fishblicc and FLacc are preferred, with a note to fit the dome. Without a gear or survey that catches the largest fish, the dome cannot be separated from fishing mortality: fix its descending limb from gear studies and run sensitivities.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">### Which sizes does the survey cover?</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>A **recruitment or juvenile survey** follows year classes before they reach the fishery. It is valuable for short-lived stocks, but it is not a biomass index: fit it as a recruitment index in FLacc or SS3, or lag it. A **length-structured survey** that catches all sizes is the best anchor for dome-shaped selectivity in the commercial gears.</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>::: {.callout-note collapse="true"}</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## Technical detail</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>Pons *et al.* (2019) showed for albacore that SPR from LBSPR and LIME depended on which fleet supplied the lengths and was overestimated with a fleet targeting adults. Dome-shaped selectivity biases SPR low because missing large fish are read as mortality (Hordyk *et al.*, 2015), and dome-shaped gears alone leave selectivity and F partly confounded; one asymptotic gear anchors F (FLicc manuscript). In the JABBA3 simulations, late-maturing stocks selected at or after maturity remained optimistic (B/B&lt;sub&gt;MSY&lt;/sub&gt; +0.19) and with dome-shaped selectivity +0.31, even with a production lag and AR(1) process error. Sources: Pons *et al.* (2019) and Hordyk *et al.* (2015), as reviewed in the FLicc manuscript; JABBA3 and FLicc manuscripts (Winker *et al.*, in preparation).</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 <footer class="footer">
@@ -1533,7 +1567,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/edit/main/learn/maturity-selectivity.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/blob/main/learn/maturity-selectivity.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/edit/main/learn/maturity-selectivity.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/blob/main/learn/maturity-selectivity.qmd" class="toc-action"><i class="bi empty"></i>View source</a></li><li><a href="https://github.com/Henning-Winker/nfifm-toolbox/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Content CC BY 4.0 · Code MIT</p>
 </div>

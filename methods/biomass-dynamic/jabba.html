@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-302464d6b05a1f56a2e7e5a3c603ecd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8873496c338a333869017affa732e5bf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-302464d6b05a1f56a2e7e5a3c603ecd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ce9f277e0c3119db339df154b60b7ded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-b1a595a0ac4692ea109a3a0a88fe4c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-ce9f277e0c3119db339df154b60b7ded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1239,11 +1239,12 @@ window.Quarto = {
 <li><strong>Caution:</strong> when <em>lifehistory = long-lived</em>: Production responds to the biomass of several years earlier. Without a production lag, status tends to be optimistic during rebuilding. <em>What to do:</em> Use the JABBA3 production lag at age at maturity with autocorrelated process error.</li>
 <li><strong>Caution:</strong> when <em>dynamics = rebuilding</em>: Production models without a production lag tend to overestimate status during rebuilding and to declare stocks rebuilt too early. <em>What to do:</em> Fit JABBA3 with the production lag at age at maturity and AR(1) process error; compare with the iid baseline.</li>
 <li><strong>Caution:</strong> when <em>selectivity = after</em>: When fishing starts at or after maturity, production models can remain optimistic even with a production lag. <em>What to do:</em> Compare exploitable and spawning biomass scales and alternative lag assumptions.</li>
-<li><strong>Caution:</strong> when <em>selectivity = dome</em>: With dome-shaped selectivity, production models can remain optimistic even with a production lag. <em>What to do:</em> Compare exploitable and spawning biomass scales and alternative lag assumptions.</li>
 <li><strong>Caution:</strong> when <em>goal = short-term forecast</em>: Forecasts from a production model without a lag tend to be optimistic. <em>What to do:</em> Use the production lag and autocorrelated process error for forecasts; check forecast skill with hindcasts.</li>
 <li><strong>Caution:</strong> when <em>lifehistory = short-lived and recruitment = episodic</em>: Episodic recruitment: the size of the year-to-year variation in production needs to be set from life history. <em>What to do:</em> Use the JABBA3 life-history prior for process error; compare with FLacc.</li>
 <li><strong>Caution:</strong> when <em>lifehistory = long-lived and dynamics = rebuilding</em>: Slow turnover and rebuilding: the standard model without a lag is optimistic. <em>What to do:</em> Use lag + autocorrelated process error as the base case and the standard model as a sensitivity; check with hindcasts.</li>
 <li><strong>Caution:</strong> when <em>special_seasonal = yes</em>: Strong seasonality: an annual production model averages within-year dynamics. <em>What to do:</em> Check index timing; consider a seasonal FLacc configuration.</li>
+<li><strong>Major limitation:</strong> when <em>selectivity = dome</em>: Dome-shaped selectivity: the largest spawners escape the fishery, so catch and CPUE track only part of the stock. Production models stay optimistic; in simulation B/BMSY was overestimated by about 0.3 even with a production lag and AR(1) process error. <em>What to do:</em> Prefer FLicc or fishblicc (dome-shaped selectivity by gear) or FLacc; report production-model status as an upper bound only.</li>
+<li><strong>Caution:</strong> when <em>index_size = juvenile</em>: A recruit or juvenile index leads stock biomass by about the time to maturity; fitted as a biomass index it adds noise and can bias status. <em>What to do:</em> In JABBA3, lag it or leave it out; better, fit it as a recruitment index in FLacc or SS3.</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>

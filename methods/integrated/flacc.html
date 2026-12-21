@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-302464d6b05a1f56a2e7e5a3c603ecd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8873496c338a333869017affa732e5bf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-302464d6b05a1f56a2e7e5a3c603ecd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ce9f277e0c3119db339df154b60b7ded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-b1a595a0ac4692ea109a3a0a88fe4c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-ce9f277e0c3119db339df154b60b7ded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1185,6 +1185,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Configure:</strong> when <em>special_seasonal = yes</em>: Use FLacc seasonal time steps and sampling timing where the data support them.</li>
 <li><strong>Configure:</strong> when <em>special_dimorphism = yes</em>: Fit two sexes with sex-specific growth and selectivity where sexed data exist.</li>
 <li><strong>Configure:</strong> when <em>special_sexchange = yes</em>: Use the sex-change module (protandrous sex change, as for blackspot seabream and northern shrimp).</li>
+<li><strong>Caution:</strong> when <em>selectivity = dome and gears = single</em>: A dome estimated without a gear or survey that catches the largest fish is confounded with fishing mortality. <em>What to do:</em> Use survey length data or gear studies to fix the descending limb; run sensitivities on it.</li>
+<li><strong>Caution:</strong> when <em>selectivity = dome and gears = multiple_dome</em>: All gears are likely dome-shaped, so no fleet shows the largest fish; the dome is confounded with fishing mortality. <em>What to do:</em> Use survey length data or gear studies to fix the descending limb; run sensitivities on it.</li>
+<li><strong>Configure:</strong> when <em>selectivity = dome</em>: Estimate dome-shaped selectivity for the fleets concerned. <em>What to do:</em> Keep at least one fleet or survey with asymptotic selectivity as the anchor.</li>
+<li><strong>Configure:</strong> when <em>index_size = juvenile</em>: Fit the survey as a recruitment index (age 0 or 1) with its own selectivity. <em>What to do:</em> With fast turnover, this index is the main information on recruitment deviations.</li>
+<li><strong>Configure:</strong> when <em>index_size = lengths</em>: Fit the survey length compositions as their own fleet. <em>What to do:</em> A survey that catches the largest fish anchors dome-shaped selectivity of the commercial gears.</li>
 </ul>
 <p>Rules are maintained in <code>data/misuse_rules.csv</code>.</p>
 </div>

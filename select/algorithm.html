@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-302464d6b05a1f56a2e7e5a3c603ecd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8873496c338a333869017affa732e5bf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-302464d6b05a1f56a2e7e5a3c603ecd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ce9f277e0c3119db339df154b60b7ded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-b1a595a0ac4692ea109a3a0a88fe4c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ce9f277e0c3119db339df154b60b7ded.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -1095,31 +1095,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>Process-error prior σ<sub>LH</sub> = σ<sub>R</sub> × min(0.9 H<sub>MSY</sub>, 1.15) (JABBA3 manuscript)</td>
 </tr>
 <tr class="odd">
-<td>Production models; selection after maturity, dome</td>
+<td>Production models; selection after maturity</td>
 <td>Caution</td>
-<td>Late maturers remain optimistic: +0.19 and +0.31 (JABBA3 manuscript)</td>
+<td>Late maturers selected at or after maturity remain optimistic: +0.19 (JABBA3 manuscript)</td>
 </tr>
 <tr class="even">
-<td>Length methods; selection after maturity, dome</td>
-<td>Caution</td>
-<td>Adult-selecting fleet overestimates SPR (Pons <em>et al.</em> 2019); dome biases SPR low (Hordyk <em>et al.</em> 2015)</td>
+<td>Production models; dome-shaped selectivity</td>
+<td>Major limitation</td>
+<td>Bias of +0.31 in B/BMSY remains with lag and AR(1) (JABBA3 manuscript); large spawners outside the fishery</td>
 </tr>
 <tr class="odd">
+<td>Length methods; selection after maturity</td>
+<td>Caution</td>
+<td>Adult-selecting fleet overestimates SPR (Pons <em>et al.</em> 2019)</td>
+</tr>
+<tr class="even">
+<td>LBSPR, LBB; dome-shaped selectivity</td>
+<td>Major limitation</td>
+<td>Logistic selectivity assumed; missing large fish read as high F, SPR biased low (Hordyk <em>et al.</em> 2015). FLicc, fishblicc and FLacc fit the dome (configuration note), with a caution if no gear or survey catches the largest fish</td>
+</tr>
+<tr class="odd">
+<td>Recruit or juvenile survey</td>
+<td>Caution (production models), configuration (FLacc, SS3, trends)</td>
+<td>Leads biomass by about the age at maturity; fit as a recruitment index</td>
+</tr>
+<tr class="even">
 <td>JABBA3; short-term forecast</td>
 <td>Caution</td>
 <td>Forecasts with independent process error optimistic: truth at the 11th percentile against 40th–45th with lag and AR(1) (JABBA3 manuscript)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Single-sex length methods; strong dimorphism or sex change</td>
 <td>Major limitation</td>
 <td>Growth, mortality and spawning potential differ by sex; sex-structured FLicc and FLacc models available</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Equilibrium length methods, production models; strong seasonality</td>
 <td>Caution</td>
 <td>Season of sampling and within-year growth change the length composition</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>FLacc, SS3, SS-CL; pooled key or sliced ages</td>
 <td>Caution</td>
 <td>Constructed age compositions repeat the length data and remove growth variability</td>
@@ -1207,50 +1222,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">lbspr, lbb</td>
+<td style="text-align: left;">gears = multiple_dome</td>
+<td style="text-align: left;">caution</td>
+<td style="text-align: left;">Single-fleet length methods assume one selectivity. Pooling gears with different selectivity biases SPR; use a multi-gear model (FLicc, fishblicc) or analyse gears separately.</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, ypr</td>
 <td style="text-align: left;">dynamics = fishing down</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Equilibrium per-recruit methods lag behind an increase in F by up to the generation time: SPR is overestimated while the stock is fished down. Read the result as the stock structure that past F has shaped.</td>
 <td style="text-align: left;">Read the estimate as the stock structure shaped by past F, and compare with a dynamic model (FLacc) or index trends.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">lbspr, flicc, fishblicc</td>
 <td style="text-align: left;">lh = proxy</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Results are most sensitive to Linf and M/k. Life-history proxies (e.g.&nbsp;from FishBase) require sensitivity runs over plausible ranges.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, scal</td>
 <td style="text-align: left;">length = some</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Check sample size per gear-year: fewer than about 50 fish or 10 length bins is a red flag. Pool or drop poorly sampled years.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc</td>
 <td style="text-align: left;">goal = catch advice</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Length-based per-recruit methods give status relative to F reference points, not biomass or catch levels. Catch advice needs an additional step (e.g.&nbsp;an indicator-based HCR).</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, ypr, scal</td>
 <td style="text-align: left;">species = mixed</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Single-stock per-recruit reference points ignore technical interactions between species caught together.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">*</td>
 <td style="text-align: left;">goal = HCR testing</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">An assessment fit alone does not test a harvest control rule. Use the assessment as the estimation model in closed-loop simulation with feedback control (harvest strategy evaluation; see FLR mse).</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">tropfishr</td>
 <td style="text-align: left;">gears = multiple</td>
+<td style="text-align: left;">caution</td>
+<td style="text-align: left;">ELEFAN and the catch curve assume one selectivity; pooled gears blur the growth modes and the catch curve. Analyse a single gear.</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tropfishr</td>
+<td style="text-align: left;">gears = multiple_dome</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">ELEFAN and the catch curve assume one selectivity; pooled gears blur the growth modes and the catch curve. Analyse a single gear.</td>
 <td style="text-align: left;"></td>
@@ -1277,339 +1306,339 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;"></td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;">lbi</td>
+<td style="text-align: left;">gears = multiple_dome</td>
+<td style="text-align: left;">caution</td>
+<td style="text-align: left;">Indicators from pooled gears mix selectivity patterns; compute them per gear or for the gear that dominates the catch.</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
 <td style="text-align: left;">exphist, trendind</td>
 <td style="text-align: left;">goal = catch advice</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Trends and development phase show direction, not a sustainable catch level. Pair them with an empirical rule or an assessment before setting catches.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">exphist</td>
 <td style="text-align: left;">catch = incomplete</td>
 <td style="text-align: left;">stop</td>
 <td style="text-align: left;">Development phase from catch history assumes catch tracks abundance; under-reporting, market or management changes produce false declines or recoveries.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">trendind</td>
 <td style="text-align: left;">index_type = commercial</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Nominal commercial CPUE can be hyperstable; standardise it (cpueTargeting) and check the timeline of events before reading a trend.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">psa</td>
 <td style="text-align: left;">goal = catch advice</td>
 <td style="text-align: left;">stop</td>
 <td style="text-align: left;">PSA ranks relative vulnerability for prioritisation; it is not an assessment and gives no status or catch level.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">psa</td>
 <td style="text-align: left;">goal = status</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">PSA does not estimate stock status. Use it to decide which stocks to assess first.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">cmsy</td>
 <td style="text-align: left;">catch_pattern = short</td>
 <td style="text-align: left;">stop</td>
 <td style="text-align: left;">Catch-only methods need at least about 20 years of catch covering development, peak and decline; shorter or flat series contain too little information on productivity (Gutierrez and Kleisner, 2018).</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">cmsy</td>
 <td style="text-align: left;">catch_pattern = increasing</td>
 <td style="text-align: left;">stop</td>
 <td style="text-align: left;">In a developing fishery with still-increasing catches the peak has not been reached, so carrying capacity cannot be bounded from the catch.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">cmsy</td>
 <td style="text-align: left;">catch_pattern = light</td>
 <td style="text-align: left;">stop</td>
 <td style="text-align: left;">Lightly exploited stocks: the catch series carries almost no information on productivity.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">bsm, jabba, spict</td>
 <td style="text-align: left;">catch_pattern = increasing</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">With catches still increasing and little contrast, productivity and depletion are weakly identified; rely on the index and informative priors, and test initial depletion.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">cmsy</td>
 <td style="text-align: left;">catch = reliable</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Depletion priors derived only from the ratio of recent to maximum catch are assumptions, not data; set them with expert input or length and CPUE evidence where possible.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">bsm, jabba, spict, trendind, flacc, ss3, ssdl</td>
 <td style="text-align: left;">index_behaviour = hyperstable</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">A hyperstable index (catch rates stay high while the stock declines, e.g.&nbsp;aggregating species or targeting on hotspots) hides depletion. Standardise for targeting (cpueTargeting) and run a hyperstability sensitivity, or down-weight the index.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">bsm, jabba, spict, trendind, flacc, ss3, ssdl</td>
 <td style="text-align: left;">index_behaviour = hyperdepletion</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">A hyperdepleting index exaggerates declines and gives pessimistic status. Check spatial coverage and gear changes, and run a sensitivity with a non-linear index–biomass relationship.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">bsm, jabba, spict, trendind, cpuetargeting, flacc, ss3, ssdl</td>
 <td style="text-align: left;">effort_creep = increasing</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Increasing fishing efficiency (new gear, engines, electronics) inflates CPUE. Include vessel and gear covariates in the standardisation, or apply an efficiency-creep correction (e.g.&nbsp;2% per year) as a sensitivity.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">flref</td>
 <td style="text-align: left;">measures = technical</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Catch limits are not feasible here: express advice as effort, size or area measures, and test them in simulation (FPAT App or FLR mse) before use.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">*</td>
 <td style="text-align: left;">goal = management options</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">An assessment fit alone does not compare management options. Use it to condition an operating model and compare options in simulation (FPAT App for screening, FLR mse for HCR testing).</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">fpat</td>
 <td style="text-align: left;">catch = incomplete</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">The FPAT operating model is reconstructed from the catch series. Correct for under-reporting first (App Question 9) or the projected yields and abundance are biased.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">fpat</td>
 <td style="text-align: left;">species = mixed</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">The FPAT App runs one species at a time. In a mixed fishery, run the main species separately and use mmsyFM for joint reference points and effort allocation.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">fpat</td>
 <td style="text-align: left;">goal = HCR testing</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">The FPAT App compares a fixed menu of management procedures with limited conditioning. For formal testing of a harvest control rule use FLR mse.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">fpi</td>
 <td style="text-align: left;">goal = catch advice</td>
 <td style="text-align: left;">stop</td>
 <td style="text-align: left;">FPI scores benchmark fishery performance and point to interventions; they give no stock status or catch level.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">fpi</td>
 <td style="text-align: left;">goal = status</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">FPI stock metrics are expert-scored (quality grade A–C). Use them as indicative context next to an assessment, not as stock status.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">jara</td>
 <td style="text-align: left;">goal = status</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">A trend is not stock status: it shows where the stock is heading, not how far biomass is from a reference point. Report the rate of change and P(growth) as trend evidence in the weight of evidence.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">jara</td>
 <td style="text-align: left;">goal = catch advice</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Trend analysis gives no catch level. Use an empirical rule tuned by simulation, or an assessment, for catch advice.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">jara</td>
 <td style="text-align: left;">dynamics = rebuilding</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Fit a time block at the year management changed, supported by management records or a STARS change point confirmed by the likelihood. A block at a short recruitment pulse can suggest a recovery that is not there.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">lbi</td>
 <td style="text-align: left;">goal = catch advice</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Length-based indicators flag the exploitation pattern; a catch level needs an indicator-based rule (e.g.&nbsp;FLicc lbi.hcr() or rfb) tested in closed-loop simulation.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">flacc</td>
 <td style="text-align: left;">catch = incomplete</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">FLacc scales the population with the catch. Under-reported catches underestimate biomass: set the catch uncertainty in the fleet table and compare with a length-only FLicc fit.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">flacc</td>
 <td style="text-align: left;">catch_pattern = short</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">With a short catch series, start the model where the lengths start and use a spin-up before the first data year; assuming an unfished start in a fished year biases status.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">flacc</td>
 <td style="text-align: left;">index = 0</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">With catch and lengths alone, status estimates are much less precise than with an index. Treat the result as weight of evidence unless tested for this stock type.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">flacc</td>
 <td style="text-align: left;">lh = proxy</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Growth and M from proxies drive length-based status. Estimate growth from age-length keys where they exist, or run sensitivities on Linf, k and M.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">flacc</td>
 <td style="text-align: left;">species = mixed</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">FLacc assesses one stock at a time. Assess the main stocks separately; joint rules for the mixed fishery are evaluated with mmsyFM.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">cmsy</td>
 <td style="text-align: left;">goal = short-term forecast</td>
 <td style="text-align: left;">stop</td>
 <td style="text-align: left;">Catch-only status is driven by priors on depletion and resilience; it does not support short-term forecasts of catch options.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ypr, lbspr, lbb, flicc, fishblicc, tropfishr</td>
 <td style="text-align: left;">goal = short-term forecast</td>
 <td style="text-align: left;">stop</td>
 <td style="text-align: left;">Equilibrium per-recruit methods give status against SPR or YPR targets, not projections of biomass and catch. Short-term forecasts need a dynamic model fitted to a time series (JABBA3, SPiCT, FLacc, SS3).</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">lbi, exphist, trendind, dashboard, psa, fpi</td>
 <td style="text-align: left;">goal = short-term forecast</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Indicators give no projection of catch or biomass. Use them as weight of evidence beside a dynamic model that provides the forecast.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">jara</td>
 <td style="text-align: left;">goal = short-term forecast</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">JARA2 projects the trend of an index, not catch options. Use it as weight of evidence beside a dynamic model.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ss3, ssdl</td>
 <td style="text-align: left;">catch = incomplete</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Stock Synthesis scales the population with the catch. Under-reported catches underestimate biomass; set catch uncertainty and run sensitivities.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ssdl</td>
 <td style="text-align: left;">index = 0</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Catch + length without an index: status and forecasts depend strongly on M, growth and steepness. Report the uncertainty and compare with FLacc on the same files.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">ss3, ssdl</td>
 <td style="text-align: left;">lh = proxy</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Growth and M from proxies drive length-based status in Stock Synthesis. Run sensitivities on Linf, k and M.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">ss3, ssdl</td>
 <td style="text-align: left;">species = mixed</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Stock Synthesis assesses one stock at a time. Assess the main stocks separately; joint rules for the mixed fishery are evaluated with mmsyFM.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">flacc, ss3, ssdl</td>
 <td style="text-align: left;">age_source = pooled</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Age compositions built from length frequencies with a key pooled over years repeat the length data and impose one age-length relation. Fit the length frequencies and the raw age-length key (conditional age at length) instead of the constructed age compositions.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">flacc, ss3, ssdl</td>
 <td style="text-align: left;">age_source = sliced</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Ages sliced from lengths are not observations: they smear cohorts and remove growth variability. Fit the length compositions directly and leave the sliced catch at age out.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, ypr</td>
 <td style="text-align: left;">dynamics = rebuilding</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Lengths still carry the effect of past fishing for years after F is reduced, so SPR from lengths recovers more slowly than the current F.</td>
 <td style="text-align: left;">Read the estimate as the stock structure shaped by past F, and compare with a dynamic model (FLacc) or index trends.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">jara</td>
 <td style="text-align: left;">dynamics = recruitment shift</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Fit a time block at a recruitment shift only where it is confirmed by a STARS change point and the likelihood; otherwise the shift is absorbed into the trend.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">jara</td>
 <td style="text-align: left;">dynamics = fishing down</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Fit a time block where management or effort changed, so that the current rate of change is not averaged with earlier periods.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">jabba, spict, bsm</td>
 <td style="text-align: left;">lifehistory = short-lived</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Production models work for fast-turnover stocks but tend to overestimate their status.</td>
 <td style="text-align: left;">Report status as an upper bound; compare with FLacc on the same data.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">jabba, bsm, spict</td>
 <td style="text-align: left;">lifehistory = long-lived</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Production responds to the biomass of several years earlier. Without a production lag, status tends to be optimistic during rebuilding.</td>
 <td style="text-align: left;">Use the JABBA3 production lag at age at maturity with autocorrelated process error.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, ypr</td>
 <td style="text-align: left;">lifehistory = long-lived</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">For slow-turnover stocks, SPR from lengths averages F over many ages and responds to changes in F only over several years.</td>
 <td style="text-align: left;">Check that effort was stable over the last generation; otherwise compare with FLacc.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">jabba, spict, bsm</td>
 <td style="text-align: left;">dynamics = rebuilding</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Production models without a production lag tend to overestimate status during rebuilding and to declare stocks rebuilt too early.</td>
 <td style="text-align: left;">Fit JABBA3 with the production lag at age at maturity and AR(1) process error; compare with the iid baseline.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">jabba, spict, bsm</td>
 <td style="text-align: left;">selectivity = after</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">When fishing starts at or after maturity, production models can remain optimistic even with a production lag.</td>
-<td style="text-align: left;">Compare exploitable and spawning biomass scales and alternative lag assumptions.</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">jabba, spict, bsm</td>
-<td style="text-align: left;">selectivity = dome</td>
-<td style="text-align: left;">caution</td>
-<td style="text-align: left;">With dome-shaped selectivity, production models can remain optimistic even with a production lag.</td>
 <td style="text-align: left;">Compare exploitable and spawning biomass scales and alternative lag assumptions.</td>
 </tr>
 <tr class="odd">
@@ -1620,137 +1649,214 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td style="text-align: left;">Fit all gears jointly in FLicc, with catch shares, including a gear that catches juveniles or has asymptotic selectivity.</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">lbspr, lbb, flicc, fishblicc</td>
-<td style="text-align: left;">selectivity = dome</td>
-<td style="text-align: left;">caution</td>
-<td style="text-align: left;">Dome-shaped selectivity alone is confounded with F and biases SPR low; include a gear with asymptotic selectivity to anchor F.</td>
-<td style="text-align: left;">Fit all gears jointly in FLicc, with catch shares, including a gear that catches juveniles or has asymptotic selectivity.</td>
-</tr>
-<tr class="odd">
 <td style="text-align: left;">jabba</td>
 <td style="text-align: left;">goal = short-term forecast</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Forecasts from a production model without a lag tend to be optimistic.</td>
 <td style="text-align: left;">Use the production lag and autocorrelated process error for forecasts; check forecast skill with hindcasts.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, ypr, tropfishr</td>
 <td style="text-align: left;">lifehistory = short-lived and recruitment = episodic</td>
 <td style="text-align: left;">major</td>
 <td style="text-align: left;">Fast turnover with strongly episodic recruitment: the length composition holds few cohorts, and a strong or weak year class is read as a change in mortality. Not a basis for absolute status or current F.</td>
 <td style="text-align: left;">Use length indicators for screening; compare same-season samples and abundance trends; assess status with FLacc (recruitment deviations) or a production model.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, ypr, tropfishr</td>
 <td style="text-align: left;">lifehistory = short-lived and recruitment = variable</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Short-lived stock with variable recruitment: year-class strength shifts the length composition. Status from a single year is uncertain.</td>
 <td style="text-align: left;">Fit several years jointly (FLicc) and compare with abundance trends.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, ypr</td>
 <td style="text-align: left;">dynamics = recruitment shift</td>
 <td style="text-align: left;">major</td>
 <td style="text-align: left;">A change in recruitment not caused by spawning biomass (regime shift, strong year class) is indistinguishable from a change in mortality in an equilibrium length composition, as for Iberian hake.</td>
 <td style="text-align: left;">Assess with a dynamic model with recruitment deviations (FLacc) or an index-based model; keep length indicators as context.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">lbi</td>
 <td style="text-align: left;">dynamics = recruitment shift</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Length indicators shift with recruitment as well as with fishing. Read changes alongside recruitment or survey information.</td>
 <td style="text-align: left;">Compare with survey or recruitment indices before attributing a change to fishing.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">spict, bsm</td>
 <td style="text-align: left;">lifehistory = short-lived and recruitment = episodic</td>
 <td style="text-align: left;">major</td>
 <td style="text-align: left;">Fast turnover with episodic recruitment: production varies more than these models allow, and status tends to be optimistic.</td>
 <td style="text-align: left;">Use JABBA3 with the life-history process-error prior, or FLacc with recruitment deviations.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">jabba</td>
 <td style="text-align: left;">lifehistory = short-lived and recruitment = episodic</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Episodic recruitment: the size of the year-to-year variation in production needs to be set from life history.</td>
 <td style="text-align: left;">Use the JABBA3 life-history prior for process error; compare with FLacc.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">spict, bsm</td>
 <td style="text-align: left;">lifehistory = long-lived and dynamics = rebuilding</td>
 <td style="text-align: left;">major</td>
 <td style="text-align: left;">Slow turnover and rebuilding: without a production lag, these models tend to declare the stock rebuilt too early.</td>
 <td style="text-align: left;">Use JABBA3 with the production lag and AR(1) process error, or FLacc.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">jabba</td>
 <td style="text-align: left;">lifehistory = long-lived and dynamics = rebuilding</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Slow turnover and rebuilding: the standard model without a lag is optimistic.</td>
 <td style="text-align: left;">Use lag + autocorrelated process error as the base case and the standard model as a sensitivity; check with hindcasts.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, ypr</td>
 <td style="text-align: left;">lifehistory = long-lived and dynamics = rebuilding</td>
 <td style="text-align: left;">major</td>
 <td style="text-align: left;">Long-lived stock in rebuilding: the length composition still carries the effect of past fishing for years after F was reduced, so SPR from lengths does not measure current F.</td>
 <td style="text-align: left;">Report SPR as stock structure, not current pressure; compare with FLacc or JABBA3 with lag.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">lbspr, lbb, flicc, fishblicc, ypr, tropfishr</td>
 <td style="text-align: left;">special_seasonal = yes</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Strong seasonality: recruitment and growth within the year change the length composition between seasons.</td>
 <td style="text-align: left;">Compare samples from the same season, or model sampling timing (FLicc, FLacc).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">jabba, spict, bsm</td>
 <td style="text-align: left;">special_seasonal = yes</td>
 <td style="text-align: left;">caution</td>
 <td style="text-align: left;">Strong seasonality: an annual production model averages within-year dynamics.</td>
 <td style="text-align: left;">Check index timing; consider a seasonal FLacc configuration.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">flacc</td>
 <td style="text-align: left;">special_seasonal = yes</td>
 <td style="text-align: left;">config</td>
 <td style="text-align: left;">Use FLacc seasonal time steps and sampling timing where the data support them.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">lbspr, lbb, fishblicc, tropfishr, ypr</td>
 <td style="text-align: left;">special_dimorphism = yes</td>
 <td style="text-align: left;">major</td>
 <td style="text-align: left;">Strong sexual dimorphism in a single-sex model: growth and mortality are averaged over the sexes, which biases SPR.</td>
 <td style="text-align: left;">Collect sexed samples; use the sex-structured FLicc or FLacc model.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">flicc</td>
 <td style="text-align: left;">special_dimorphism = yes</td>
 <td style="text-align: left;">config</td>
 <td style="text-align: left;">Use the sex-structured FLicc model where sexed samples cover the lengths at which the sexes diverge.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">flacc, ss3</td>
 <td style="text-align: left;">special_dimorphism = yes</td>
 <td style="text-align: left;">config</td>
 <td style="text-align: left;">Fit two sexes with sex-specific growth and selectivity where sexed data exist.</td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td style="text-align: left;">lbspr, lbb, fishblicc, flicc, tropfishr, ypr</td>
 <td style="text-align: left;">special_sexchange = yes</td>
 <td style="text-align: left;">major</td>
 <td style="text-align: left;">Sex change is not represented: spawning potential depends on the sex ratio at length, which per-recruit SPR from a single-sex model ignores.</td>
 <td style="text-align: left;">Use FLacc with the protandrous sex-change module, or SS3.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td style="text-align: left;">flacc, ss3</td>
 <td style="text-align: left;">special_sexchange = yes</td>
 <td style="text-align: left;">config</td>
 <td style="text-align: left;">Use the sex-change module (protandrous sex change, as for blackspot seabream and northern shrimp).</td>
 <td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jabba, spict, bsm, cmsy</td>
+<td style="text-align: left;">selectivity = dome</td>
+<td style="text-align: left;">major</td>
+<td style="text-align: left;">Dome-shaped selectivity: the largest spawners escape the fishery, so catch and CPUE track only part of the stock. Production models stay optimistic; in simulation B/BMSY was overestimated by about 0.3 even with a production lag and AR(1) process error.</td>
+<td style="text-align: left;">Prefer FLicc or fishblicc (dome-shaped selectivity by gear) or FLacc; report production-model status as an upper bound only.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lbspr, lbb</td>
+<td style="text-align: left;">selectivity = dome</td>
+<td style="text-align: left;">major</td>
+<td style="text-align: left;">LBSPR and LBB assume the gear keeps catching the largest fish. With a dome, the missing large fish are read as high fishing mortality, so SPR or B/B0 come out too low.</td>
+<td style="text-align: left;">Use FLicc or fishblicc, which fit dome-shaped selectivity by gear.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">flicc, fishblicc</td>
+<td style="text-align: left;">selectivity = dome</td>
+<td style="text-align: left;">config</td>
+<td style="text-align: left;">Fit a dome-shaped selectivity for the gears concerned.</td>
+<td style="text-align: left;">Anchor the dome with a gear or survey that catches the largest fish; with no such gear, fix the descending limb from gear studies and run sensitivities.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">flicc, fishblicc, flacc, ss3, ssdl</td>
+<td style="text-align: left;">selectivity = dome and gears = single</td>
+<td style="text-align: left;">caution</td>
+<td style="text-align: left;">A dome estimated without a gear or survey that catches the largest fish is confounded with fishing mortality.</td>
+<td style="text-align: left;">Use survey length data or gear studies to fix the descending limb; run sensitivities on it.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">flicc, fishblicc, flacc, ss3, ssdl</td>
+<td style="text-align: left;">selectivity = dome and gears = multiple_dome</td>
+<td style="text-align: left;">caution</td>
+<td style="text-align: left;">All gears are likely dome-shaped, so no fleet shows the largest fish; the dome is confounded with fishing mortality.</td>
+<td style="text-align: left;">Use survey length data or gear studies to fix the descending limb; run sensitivities on it.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">flacc, ss3, ssdl</td>
+<td style="text-align: left;">selectivity = dome</td>
+<td style="text-align: left;">config</td>
+<td style="text-align: left;">Estimate dome-shaped selectivity for the fleets concerned.</td>
+<td style="text-align: left;">Keep at least one fleet or survey with asymptotic selectivity as the anchor.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lbi</td>
+<td style="text-align: left;">selectivity = dome</td>
+<td style="text-align: left;">caution</td>
+<td style="text-align: left;">With a dome, large fish are missing from the catch, so Pmega and Lmean/Lopt look worse than the stock is.</td>
+<td style="text-align: left;">Compute the indicators from the gear or survey that catches the largest fish.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tropfishr, ypr</td>
+<td style="text-align: left;">selectivity = dome</td>
+<td style="text-align: left;">caution</td>
+<td style="text-align: left;">The catch curve assumes the largest fish stay fully selected; a dome inflates total mortality Z.</td>
+<td style="text-align: left;">Use FLicc or fishblicc with dome-shaped selectivity, or a gear that catches the largest fish.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jabba, spict, bsm</td>
+<td style="text-align: left;">index_size = juvenile</td>
+<td style="text-align: left;">caution</td>
+<td style="text-align: left;">A recruit or juvenile index leads stock biomass by about the time to maturity; fitted as a biomass index it adds noise and can bias status.</td>
+<td style="text-align: left;">In JABBA3, lag it or leave it out; better, fit it as a recruitment index in FLacc or SS3.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">trendind, jara</td>
+<td style="text-align: left;">index_size = juvenile</td>
+<td style="text-align: left;">config</td>
+<td style="text-align: left;">The index follows recruits, not the spawning stock.</td>
+<td style="text-align: left;">Report its trend as a recruitment trend; it signals strong or weak year classes before they reach the fishery.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">flacc, ss3</td>
+<td style="text-align: left;">index_size = juvenile</td>
+<td style="text-align: left;">config</td>
+<td style="text-align: left;">Fit the survey as a recruitment index (age 0 or 1) with its own selectivity.</td>
+<td style="text-align: left;">With fast turnover, this index is the main information on recruitment deviations.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">flacc, ss3, flicc</td>
+<td style="text-align: left;">index_size = lengths</td>
+<td style="text-align: left;">config</td>
+<td style="text-align: left;">Fit the survey length compositions as their own fleet.</td>
+<td style="text-align: left;">A survey that catches the largest fish anchors dome-shaped selectivity of the commercial gears.</td>
 </tr>
 </tbody>
 </table>
@@ -2423,31 +2529,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Production models; fast turnover <span class="pp">|</span> Caution <span class="pp">|</span> Early maturers remain optimistic even with lag and AR(1): sardine +0.28, shrimp +0.22 (JABBA3 manuscript) <span class="pp">|</span></span>
 <span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> SPiCT, BSM; fast turnover and episodic recruitment <span class="pp">|</span> Major limitation <span class="pp">|</span> Process variation larger than the models allow (JABBA3 manuscript) <span class="pp">|</span></span>
 <span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> JABBA3; fast turnover and episodic recruitment <span class="pp">|</span> Caution <span class="pp">|</span> Process-error prior σ<span class="dt">&lt;</span><span class="kw">sub</span><span class="dt">&gt;</span>LH<span class="dt">&lt;/</span><span class="kw">sub</span><span class="dt">&gt;</span> = σ<span class="dt">&lt;</span><span class="kw">sub</span><span class="dt">&gt;</span>R<span class="dt">&lt;/</span><span class="kw">sub</span><span class="dt">&gt;</span> × min(0.9 H<span class="dt">&lt;</span><span class="kw">sub</span><span class="dt">&gt;</span>MSY<span class="dt">&lt;/</span><span class="kw">sub</span><span class="dt">&gt;</span>, 1.15) (JABBA3 manuscript) <span class="pp">|</span></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Production models; selection after maturity, dome <span class="pp">|</span> Caution <span class="pp">|</span> Late maturers remain optimistic: +0.19 and +0.31 (JABBA3 manuscript) <span class="pp">|</span></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Length methods; selection after maturity, dome <span class="pp">|</span> Caution <span class="pp">|</span> Adult-selecting fleet overestimates SPR (Pons *et al.* 2019); dome biases SPR low (Hordyk *et al.* 2015) <span class="pp">|</span></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> JABBA3; short-term forecast <span class="pp">|</span> Caution <span class="pp">|</span> Forecasts with independent process error optimistic: truth at the 11th percentile against 40th–45th with lag and AR(1) (JABBA3 manuscript) <span class="pp">|</span></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Single-sex length methods; strong dimorphism or sex change <span class="pp">|</span> Major limitation <span class="pp">|</span> Growth, mortality and spawning potential differ by sex; sex-structured FLicc and FLacc models available <span class="pp">|</span></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Equilibrium length methods, production models; strong seasonality <span class="pp">|</span> Caution <span class="pp">|</span> Season of sampling and within-year growth change the length composition <span class="pp">|</span></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> FLacc, SS3, SS-CL; pooled key or sliced ages <span class="pp">|</span> Caution <span class="pp">|</span> Constructed age compositions repeat the length data and remove growth variability <span class="pp">|</span></span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>Draft results are from the FLicc and JABBA3 manuscripts (Winker *et al.*, in preparation) and will be updated on publication. The severities and classes are expert judgement, to be refined with working groups. Kell, L.T. &amp; Sharma, R. (2025) *Sustainability* 17: 4791, <span class="ot">&lt;https://doi.org/10.3390/su17114791&gt;</span>.</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. All rules</span></span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/misuse_rules.csv"</span>, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>r[<span class="fu">is.na</span>(r)] <span class="ot">&lt;-</span> <span class="st">""</span></span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>when <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">nzchar</span>(r<span class="sc">$</span>question2), <span class="fu">paste0</span>(r<span class="sc">$</span>question, <span class="st">" = "</span>, r<span class="sc">$</span>value, <span class="st">" and "</span>, r<span class="sc">$</span>question2, <span class="st">" = "</span>, r<span class="sc">$</span>value2), <span class="fu">paste0</span>(r<span class="sc">$</span>question, <span class="st">" = "</span>, r<span class="sc">$</span>value))</span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">Methods =</span> <span class="fu">gsub</span>(<span class="st">"|"</span>, <span class="st">", "</span>, r<span class="sc">$</span>methods, <span class="at">fixed =</span> <span class="cn">TRUE</span>), <span class="at">When =</span> when, <span class="at">Severity =</span> r<span class="sc">$</span>severity, <span class="at">Message =</span> r<span class="sc">$</span>message, <span class="st">`</span><span class="at">What to do</span><span class="st">`</span> <span class="ot">=</span> r<span class="sc">$</span>action, <span class="at">check.names =</span> <span class="cn">FALSE</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. Adding or changing a rule</span></span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Add a row to <span class="in">`data/misuse_rules.csv`</span> with the method ids from <span class="in">`data/methods.csv`</span>, the question names and answer values used in the selector (for example <span class="in">`lifehistory = short-lived`</span>, <span class="in">`recruitment = episodic`</span>, <span class="in">`dynamics = rebuilding`</span>, <span class="in">`selectivity = after`</span>, <span class="in">`special_seasonal = yes`</span>), a severity, a short plain-language message, an action, and a helper page id (<span class="in">`turnover`</span>, <span class="in">`recruitment`</span>, <span class="in">`spr-state-pressure`</span>, <span class="in">`process-error`</span>, <span class="in">`maturity-selectivity`</span>).</span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Quote fields that contain commas.</span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Add the evidence to section 5 of this page.</span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Check the result in the selector before publishing.</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Production models; selection after maturity <span class="pp">|</span> Caution <span class="pp">|</span> Late maturers selected at or after maturity remain optimistic: +0.19 (JABBA3 manuscript) <span class="pp">|</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Production models; dome-shaped selectivity <span class="pp">|</span> Major limitation <span class="pp">|</span> Bias of +0.31 in B/BMSY remains with lag and AR(1) (JABBA3 manuscript); large spawners outside the fishery <span class="pp">|</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Length methods; selection after maturity <span class="pp">|</span> Caution <span class="pp">|</span> Adult-selecting fleet overestimates SPR (Pons *et al.* 2019) <span class="pp">|</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> LBSPR, LBB; dome-shaped selectivity <span class="pp">|</span> Major limitation <span class="pp">|</span> Logistic selectivity assumed; missing large fish read as high F, SPR biased low (Hordyk *et al.* 2015). FLicc, fishblicc and FLacc fit the dome (configuration note), with a caution if no gear or survey catches the largest fish <span class="pp">|</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Recruit or juvenile survey <span class="pp">|</span> Caution (production models), configuration (FLacc, SS3, trends) <span class="pp">|</span> Leads biomass by about the age at maturity; fit as a recruitment index <span class="pp">|</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> JABBA3; short-term forecast <span class="pp">|</span> Caution <span class="pp">|</span> Forecasts with independent process error optimistic: truth at the 11th percentile against 40th–45th with lag and AR(1) (JABBA3 manuscript) <span class="pp">|</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Single-sex length methods; strong dimorphism or sex change <span class="pp">|</span> Major limitation <span class="pp">|</span> Growth, mortality and spawning potential differ by sex; sex-structured FLicc and FLacc models available <span class="pp">|</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Equilibrium length methods, production models; strong seasonality <span class="pp">|</span> Caution <span class="pp">|</span> Season of sampling and within-year growth change the length composition <span class="pp">|</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> FLacc, SS3, SS-CL; pooled key or sliced ages <span class="pp">|</span> Caution <span class="pp">|</span> Constructed age compositions repeat the length data and remove growth variability <span class="pp">|</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>Draft results are from the FLicc and JABBA3 manuscripts (Winker *et al.*, in preparation) and will be updated on publication. The severities and classes are expert judgement, to be refined with working groups. Kell, L.T. &amp; Sharma, R. (2025) *Sustainability* 17: 4791, <span class="ot">&lt;https://doi.org/10.3390/su17114791&gt;</span>.</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. All rules</span></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>r <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/misuse_rules.csv"</span>, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>r[<span class="fu">is.na</span>(r)] <span class="ot">&lt;-</span> <span class="st">""</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>when <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">nzchar</span>(r<span class="sc">$</span>question2), <span class="fu">paste0</span>(r<span class="sc">$</span>question, <span class="st">" = "</span>, r<span class="sc">$</span>value, <span class="st">" and "</span>, r<span class="sc">$</span>question2, <span class="st">" = "</span>, r<span class="sc">$</span>value2), <span class="fu">paste0</span>(r<span class="sc">$</span>question, <span class="st">" = "</span>, r<span class="sc">$</span>value))</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(<span class="fu">data.frame</span>(<span class="at">Methods =</span> <span class="fu">gsub</span>(<span class="st">"|"</span>, <span class="st">", "</span>, r<span class="sc">$</span>methods, <span class="at">fixed =</span> <span class="cn">TRUE</span>), <span class="at">When =</span> when, <span class="at">Severity =</span> r<span class="sc">$</span>severity, <span class="at">Message =</span> r<span class="sc">$</span>message, <span class="st">`</span><span class="at">What to do</span><span class="st">`</span> <span class="ot">=</span> r<span class="sc">$</span>action, <span class="at">check.names =</span> <span class="cn">FALSE</span>), <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a><span class="fu">## 7. Adding or changing a rule</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Add a row to <span class="in">`data/misuse_rules.csv`</span> with the method ids from <span class="in">`data/methods.csv`</span>, the question names and answer values used in the selector (for example <span class="in">`lifehistory = short-lived`</span>, <span class="in">`recruitment = episodic`</span>, <span class="in">`dynamics = rebuilding`</span>, <span class="in">`selectivity = after`</span>, <span class="in">`special_seasonal = yes`</span>), a severity, a short plain-language message, an action, and a helper page id (<span class="in">`turnover`</span>, <span class="in">`recruitment`</span>, <span class="in">`spr-state-pressure`</span>, <span class="in">`process-error`</span>, <span class="in">`maturity-selectivity`</span>).</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Quote fields that contain commas.</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Add the evidence to section 5 of this page.</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Check the result in the selector before publishing.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
