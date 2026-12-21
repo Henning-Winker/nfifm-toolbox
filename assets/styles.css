@@ -150,8 +150,8 @@ grid-template-columns: 1fr;
 .quarto-dark .method-label { color:#ced4da; }
 
 /* --- method selector --- */
-:root { --sel-ok:#2e7d4f; --sel-caution:#b7791f; --sel-stop:#b23b3b; --sel-data:#1f6a8a; --sel-advice:#6b4fa0; --sel-bg:#f7f9fb; --sel-line:#dde4ea; --sel-muted:#55636e; }
-.quarto-dark { --sel-ok:#5fc48a; --sel-caution:#e0a94a; --sel-stop:#e57373; --sel-data:#6fb6d6; --sel-advice:#a993d6; --sel-bg:#22292f; --sel-line:#36414a; --sel-muted:#a5b3bd; }
+:root { --sel-ok:#2e7d4f; --sel-caution:#b7791f; --sel-stop:#b23b3b; --sel-major:#c0582b; --sel-data:#1f6a8a; --sel-advice:#6b4fa0; --sel-bg:#f7f9fb; --sel-line:#dde4ea; --sel-muted:#55636e; }
+.quarto-dark { --sel-ok:#5fc48a; --sel-caution:#e0a94a; --sel-stop:#e57373; --sel-major:#f0915e; --sel-data:#6fb6d6; --sel-advice:#a993d6; --sel-bg:#22292f; --sel-line:#36414a; --sel-muted:#a5b3bd; }
 .selector-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:18px; margin:1em 0 1.5em; }
 .selector-q { background:var(--sel-bg); border:1px solid var(--sel-line); border-radius:10px; padding:14px 16px; min-width:0; }
 .selector-q h4 { margin-top:0; font-size:.95rem; text-transform:uppercase; letter-spacing:.04em; color:var(--sel-muted); }
@@ -162,6 +162,11 @@ grid-template-columns: 1fr;
 .sel-card { border:1px solid var(--sel-line); border-left:5px solid var(--sel-ok); border-radius:8px; padding:12px 14px; background:var(--sel-bg); min-width:0; }
 .sel-card.sel-caution { border-left-color:var(--sel-caution); }
 .sel-card.sel-stop { border-left-color:var(--sel-stop); opacity:.9; }
+.sel-card.sel-major { border-left-color:var(--sel-major); }
+.sel-major .sel-pill { color:var(--sel-major); }
+.sel-warn li.sw-unresolved, .sel-warn li.sw-config { color:var(--sel-muted); }
+.sel-warn .sel-act { display:block; margin-top:1px; }
+.sel-warn a { white-space:nowrap; }
 .sel-card.sel-data { border-left-color:var(--sel-data); }
 .sel-card.sel-advice { border-left-color:var(--sel-advice); }
 .sel-head { display:flex; justify-content:space-between; gap:8px; align-items:baseline; font-weight:700; font-size:1.05rem; }
